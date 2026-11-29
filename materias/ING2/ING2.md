@@ -79,7 +79,7 @@ Conviene practicar ambos: el final libre evalúa el programa completo.
     5 for and against, 6 opinion. Duran 3 h, más que el examen real. Los audios
   se regeneran desde las transcripciones con `python3 scripts/ing2/tts-listening.py <simulacro-N/audio/x.txt>`.
 - Material oficial para simular: práctica para libres (completa con audio), armada para imprimir en
-  `estudio/final-libre/practica-oficial/` (PDF con instrucciones + `audio/`; la KEY queda en `fuentes/`),
+  `estudio/final-libre/practica-oficial/` (mismo formato que los simulacros: `practica-oficial.md` + PDF, `-key.md` con la KEY oficial y `audio/`),
   y final 14-11-2023 (sin audio de listening).
 
 #### Dudas / pendientes
@@ -526,3 +526,4 @@ integrate, automate, immersion, artificiality*.
 - 2026-11-25: simulacros 3 a 6 (todos los tipos de consigna, listening difícil con trampas, los tres tipos de ensayo). Unidad 1: sección Práctica.
 - 2026-11-25: `estudio/final-libre/` reordenado: una carpeta por simulacro (`simulacro-N/` con PDF, consigna, clave y `audio/`); `resumen-writing` queda suelto.
 - 2026-11-29: `estudio/final-libre/practica-oficial/`: la práctica oficial para libres en un solo PDF imprimible (instrucciones + listening + reading y writing) con sus dos audios.
+- 2026-11-29: práctica oficial rehecha en el formato de los simulacros (sin foto ni relleno, diagramas transcriptos como tablas) + `practica-oficial-key.md`.
