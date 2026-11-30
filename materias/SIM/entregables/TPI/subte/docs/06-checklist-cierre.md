@@ -102,7 +102,7 @@ utilizaciones se exportan como fracción entre 0 y 1; la planilla las muestra co
 Desde la raíz del repositorio:
 
 ```bash
-python3 materias/SIM/entregables/TPI/subte/verificar_modelo.py
+python3 materias/SIM/entregables/TPI/subte/verificacion/verificar_modelo.py
 ```
 
 Después se abre `SubteConstitucion.alp` en AnyLogic 8.9.9, se ejecuta **Build model** y se realizan los

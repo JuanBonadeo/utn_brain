@@ -14,18 +14,19 @@ import csv, math, statistics as st, sys
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
+MODELO = AQUI.parent  # carpeta del .alp: ahí escribe AnyLogic las corridas y viven datos/ e informe/
 VENTANAS = ['07:00', '07:15', '07:30', '07:45', '08:00', '08:15', '08:30', '08:45', '09:00', '09:15']
 
 
 def cv_sbase():
-    filas = list(csv.DictReader(open(AQUI / 'datos' / 'sbase_molinetes.csv', encoding='utf-8'), delimiter=';'))
+    filas = list(csv.DictReader(open(MODELO / 'datos' / 'sbase_molinetes.csv', encoding='utf-8'), delimiter=';'))
     # Mismo criterio que scripts/sim/sbase-perfil.py: molinetes con participación >= 0,5 % (tráfico real).
     x = [float(f['pax_franja_media_dia']) for f in filas if float(f['participacion']) >= 0.005]
     m = st.fmean(x)
     return math.sqrt(sum((v - m) ** 2 for v in x) / len(x)) / m, len(x), max(x) / min(x)
 
 
-def main(archivo='corridas_peatonales.csv'):
+def main(archivo=str(MODELO / 'corridas_peatonales.csv')):
     ruta = Path(archivo)
     ventanas = ruta.with_name(ruta.stem + '_ventanas.csv')
     # El archivo se escribe en modo append: si se relanzó el experimento sin borrarlo, cada (escenario, semilla)

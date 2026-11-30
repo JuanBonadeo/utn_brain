@@ -22,7 +22,7 @@ no verificado contra los materiales de la materia).
 
 ## Preparación (hoy a la noche, ~30 min)
 
-1. **Protocolo del `.alp`** ([02-modelo-anylogic.md](02-modelo-anylogic.md) §1): `git status` limpio del `.alp`;
+1. **Protocolo del `.alp`** ([02-modelo-anylogic.md](../../docs/02-modelo-anylogic.md) §1): `git status` limpio del `.alp`;
    si existe `SubteConstitucion.alp.autosave`, renombrarlo a `.autosave.bak`; al abrir el IDE, responder **No**
    a restaurar el autosave.
 2. **Figuras 3D**: en esta máquina no existe `entregables/TPI/subte/3d/`. Sin esas figuras el modelo abre pero
@@ -54,7 +54,7 @@ no verificado contra los materiales de la materia).
 
 ## Preguntas para el docente (en orden de importancia)
 
-Salen de [08-consulta-catedra.md](08-consulta-catedra.md) más el aviso del 28/10. **No sé si la consulta se
+Salen de [08-consulta-catedra.md](../../docs/08-consulta-catedra.md) más el aviso del 28/10. **No sé si la consulta se
 llegó a enviar** (el borrador dice que la manda Juan); si no se mandó, esta reunión la reemplaza.
 
 1. **Formato del informe.** El aviso del 28/10 pide paper (abstract, objetivos, metodología, resultados y
@@ -92,6 +92,6 @@ Orden por riesgo, no por gusto:
 3. **Informe:** pasos 7 a 10 vacíos (`[PENDIENTE: T5.4]`) + reestructurar a formato paper si el docente lo confirma.
 4. **Link de AnyLogic Cloud** (puede bloquear, ver pregunta 5).
 5. **Video ≤ 3 min** con ambos en cámara y sin editar: reemplazar `[RESULTADO]` en
-   [05-guion-video.md](05-guion-video.md) y la presentación, que sigue diciendo 20 vs 28.
-6. Actualizar [06-checklist-cierre.md](06-checklist-cierre.md) y la sección del subte de `SIM.md`
+   [05-guion-video.md](../2026-11-11-defensa/05-guion-video.md) y la presentación, que sigue diciendo 20 vs 28.
+6. Actualizar [06-checklist-cierre.md](../../docs/06-checklist-cierre.md) y la sección del subte de `SIM.md`
    (siguen en el estado de septiembre).

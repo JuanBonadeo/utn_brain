@@ -1,7 +1,7 @@
 # Informe LaTeX del TPI subte
 
 Fuente del informe final (consigna: "generado en LaTeX"). Se compila en **Overleaf** (decisión D6 del
-[plan](../07-plan-tpi.md)); no hay TeX instalado localmente.
+[plan](../docs/07-plan-tpi.md)); no hay TeX instalado localmente.
 
 - `tpi-subte.tex`: documento principal (article, A4, 11 pt, `babel` en castellano, `siunitx` con coma
   decimal, `biblatex-apa` + Biber).

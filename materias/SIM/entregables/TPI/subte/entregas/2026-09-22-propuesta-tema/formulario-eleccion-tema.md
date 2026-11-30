@@ -4,9 +4,9 @@
 > por mail el 2026-09-20 ("Vamos con lo del subte… Completen el formulario con este tema. Editen su
 > último envío.") y pidió llegar al miércoles 23/09 con el caso definido.
 > El respaldo completo, con el perfilado del dataset, está en
-> [`01-definicion-del-caso.md`](01-definicion-del-caso.md).
+> [`01-definicion-del-caso.md`](../../docs/01-definicion-del-caso.md).
 > Versión entregable en Word: [`TPI_Simulacion_Propuesta_de_Tema.docx`](TPI_Simulacion_Propuesta_de_Tema.docx)
-> — regenerado con este contenido (script [`scripts/sim/build-tpi-formulario-docx.py`](../../../../../scripts/sim/build-tpi-formulario-docx.py)).
+> — regenerado con este contenido (script [`scripts/sim/build-tpi-formulario-docx.py`](../../../../../../../scripts/sim/build-tpi-formulario-docx.py)).
 
 ---
 
@@ -87,7 +87,7 @@ Comisión 401 — Facultad Regional Rosario.
 | **Tiempo de servicio del molinete** | no existe en ningún dataset | ⏳ **Medición en campo pendiente** |
 | **Estructura de las tandas** | el agregado de 15 min la borra | ⏳ **Medición en campo pendiente** |
 
-Reproducible con [`scripts/sim/sbase-perfil.py`](../../../../../scripts/sim/sbase-perfil.py). Los CSV no se commitean.
+Reproducible con [`scripts/sim/sbase-perfil.py`](../../../../../../../scripts/sim/sbase-perfil.py). Los CSV no se commitean.
 
 ### Limitaciones a declarar en el informe
 

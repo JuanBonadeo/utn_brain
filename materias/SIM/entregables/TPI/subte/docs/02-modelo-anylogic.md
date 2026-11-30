@@ -2,7 +2,7 @@
 
 **2026-09-20 · preparación para el miércoles 23/09.**
 
-Archivo: [`SubteConstitucion.alp`](SubteConstitucion.alp), todavía en formato **AnyLogic 8.9.9**. El 2026-09-24 el
+Archivo: [`SubteConstitucion.alp`](../SubteConstitucion.alp), todavía en formato **AnyLogic 8.9.9**. El 2026-09-24 el
 IDE local se actualizó a 8.9.10: abre el modelo convirtiéndolo en memoria y deja una copia `*.original.alp`
 (ignorada por Git). La migración es deliberada (T1.2 del [plan](07-plan-tpi.md)): se guarda una vez desde el
 IDE, se commitea el formato nuevo y se corre el verificador, que ya admite ambos formatos. Matías debe instalar
@@ -20,7 +20,7 @@ El modo de demostración usa valores sintéticos explícitos; sus salidas no son
 2. Con el IDE abierto nadie edita el `.alp` desde afuera, ni Claude ni scripts. Claude edita el XML solo con
    el IDE cerrado.
 3. Si el IDE ofrece restaurar un autosave, responder **No**, salvo que el cambio perdido sea propio y reciente.
-4. Al cerrar: `git diff --stat` del `.alp`, `python3 materias/SIM/entregables/TPI/subte/verificar_modelo.py` y
+4. Al cerrar: `git diff --stat` del `.alp`, `python3 materias/SIM/entregables/TPI/subte/verificacion/verificar_modelo.py` y
    commit con mensaje. Si el diff es inesperado, `git restore` y avisar.
 5. Los CSV de corridas se renombran con fecha antes de relanzar: el experimento agrega filas al final.
 
@@ -46,7 +46,7 @@ espacial de peatones.
 Para repetir las verificaciones realizadas, desde la raíz del repositorio:
 
 ```sh
-python3 materias/SIM/entregables/TPI/subte/verificar_modelo.py
+python3 materias/SIM/entregables/TPI/subte/verificacion/verificar_modelo.py
 ```
 
 El verificador usa el JDK y las bibliotecas de `/Applications/AnyLogic 8 PLE.app`; no modifica el modelo.
@@ -307,7 +307,7 @@ orientados en sentido contrario al flujo y con una sola cola compartida. Se reem
 | Molinetes cerrados en E0 | Los 8 del extremo sur (21-28) |
 | Molinetes cerrados en E1 | Los 6 de la ampliación hipotética (23-28) |
 
-![Plano hipotético: acceso a la izquierda, 28 molinetes en dos bancos y escaleras a la derecha; en rojo, los molinetes cerrados en E0](../../../figs/tpi-subte-plano-hipotetico.png)
+![Plano hipotético: acceso a la izquierda, 28 molinetes en dos bancos y escaleras a la derecha; en rojo, los molinetes cerrados en E0](../../../../figs/tpi-subte-plano-hipotetico.png)
 
 **Elección de cola.** `PedService` usa una regla propia (`elegirColaPed`): cada pasajero elige, entre los
 molinetes habilitados, la cola que minimiza el desvío lateral recorrido a 1,3 m/s más la espera estimada por
@@ -560,9 +560,9 @@ el archivo anterior. El cargador rechaza una misma semilla y escenario con valor
 encuentra filas idénticas repetidas. La transferencia a la planilla se hace con:
 
 ```sh
-python3 materias/SIM/entregables/TPI/subte/cargar_corridas.py \
+python3 materias/SIM/entregables/TPI/subte/analisis/cargar_corridas.py \
   materias/SIM/entregables/TPI/subte/corridas_peatonales.csv          # solo valida
-python3 materias/SIM/entregables/TPI/subte/cargar_corridas.py \
+python3 materias/SIM/entregables/TPI/subte/analisis/cargar_corridas.py \
   materias/SIM/entregables/TPI/subte/corridas_peatonales.csv --escribir
 ```
 
@@ -740,7 +740,7 @@ cada par el perfil de un día hábil real de los 80 de marzo-junio, o hacer la s
 ### Reproducción en otra máquina (2026-10-09)
 
 Se volvió a correr `PeatonalCorridasApareadas` en Windows con AnyLogic PLE, con el mismo `.alp` y las mismas
-semillas. El archivo es [`verificacion/corridas_peatonales_reproduccion-windows-2026-10-09.csv`](verificacion/corridas_peatonales_reproduccion-windows-2026-10-09.csv)
+semillas. El archivo es [`verificacion/corridas_peatonales_reproduccion-windows-2026-10-09.csv`](../verificacion/corridas_peatonales_reproduccion-windows-2026-10-09.csv)
 y no se carga en la planilla: la producción oficial sigue siendo `corridas_peatonales.csv` del 05/10.
 
 | Medida primaria | D 05/10 | D 09/10 (Windows) | IC 09/10 (98,33 %) |

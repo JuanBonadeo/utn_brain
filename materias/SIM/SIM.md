@@ -2846,13 +2846,13 @@ actual puede validarse el caudal agregado, pero no la espera ni la cola real.
 
 **Archivos de trabajo:**
 
-- Formulario v2: [`entregables/TPI/subte/formulario-eleccion-tema.md`](entregables/TPI/subte/formulario-eleccion-tema.md)
-- Definición del caso: [`entregables/TPI/subte/01-definicion-del-caso.md`](entregables/TPI/subte/01-definicion-del-caso.md)
+- Formulario v2: [`entregables/TPI/subte/formulario-eleccion-tema.md`](entregables/TPI/subte/entregas/2026-09-22-propuesta-tema/formulario-eleccion-tema.md)
+- Definición del caso: [`entregables/TPI/subte/docs/01-definicion-del-caso.md`](entregables/TPI/subte/docs/01-definicion-del-caso.md)
 - Modelo inicial: [`entregables/TPI/subte/SubteConstitucion.alp`](entregables/TPI/subte/SubteConstitucion.alp)
-- Guía del modelo: [`entregables/TPI/subte/02-modelo-anylogic.md`](entregables/TPI/subte/02-modelo-anylogic.md)
-- Informe técnico en construcción: [`entregables/TPI/subte/03-informe-tpi.md`](entregables/TPI/subte/03-informe-tpi.md)
-- Ficha para la reunión: [`entregables/TPI/subte/TPI_Subte_Definicion_y_Modelo_Inicial.docx`](entregables/TPI/subte/TPI_Subte_Definicion_y_Modelo_Inicial.docx)
-- Versión PDF: [`entregables/TPI/subte/TPI_Subte_Definicion_y_Modelo_Inicial.pdf`](entregables/TPI/subte/TPI_Subte_Definicion_y_Modelo_Inicial.pdf)
+- Guía del modelo: [`entregables/TPI/subte/docs/02-modelo-anylogic.md`](entregables/TPI/subte/docs/02-modelo-anylogic.md)
+- Informe técnico en construcción: [`entregables/TPI/subte/docs/03-informe-tpi.md`](entregables/TPI/subte/docs/03-informe-tpi.md)
+- Ficha para la reunión: [`entregables/TPI/subte/entregas/2026-09-23-definicion-caso/TPI_Subte_Definicion_y_Modelo_Inicial.docx`](entregables/TPI/subte/entregas/2026-09-23-definicion-caso/TPI_Subte_Definicion_y_Modelo_Inicial.docx)
+- Versión PDF: [`entregables/TPI/subte/entregas/2026-09-23-definicion-caso/TPI_Subte_Definicion_y_Modelo_Inicial.pdf`](entregables/TPI/subte/entregas/2026-09-23-definicion-caso/TPI_Subte_Definicion_y_Modelo_Inicial.pdf)
 
 #### Skills disponibles para trabajar con AnyLogic
 
@@ -2905,14 +2905,14 @@ validación contactless EMV/QR (la estación ya tiene un molinete así).
 **Medidas de rendimiento**: espera en cola (media y **percentil 90**), **proporción con espera > 30 s**,
 **tiempo de disipación de la tanda**; secundarias Lq, utilización por molinete y throughput.
 
-**Archivos de trabajo**: [`03-informe-tpi.md`](entregables/TPI/subte/03-informe-tpi.md) contiene el borrador
-del informe y [`04-resultados-corridas.xlsx`](entregables/TPI/subte/04-resultados-corridas.xlsx) registra los
+**Archivos de trabajo**: [`03-informe-tpi.md`](entregables/TPI/subte/docs/03-informe-tpi.md) contiene el borrador
+del informe y [`04-resultados-corridas.xlsx`](entregables/TPI/subte/analisis/04-resultados-corridas.xlsx) registra los
 30 pares E0-E1 y calcula el análisis apareado. La planilla está deliberadamente vacía hasta contar con
-corridas calibradas. [`05-guion-video.md`](entregables/TPI/subte/05-guion-video.md) organiza una exposición
+corridas calibradas. [`05-guion-video.md`](entregables/TPI/subte/entregas/2026-11-11-defensa/05-guion-video.md) organiza una exposición
 de 2 min 45 s, con participación de ambos integrantes y un tramo en vivo de AnyLogic.
-[`06-checklist-cierre.md`](entregables/TPI/subte/06-checklist-cierre.md) separa lo terminado de los bloqueos
+[`06-checklist-cierre.md`](entregables/TPI/subte/docs/06-checklist-cierre.md) separa lo terminado de los bloqueos
 externos y documenta el orden exacto de la salida `CSV_PEATONAL`. La presentación editable
-[`TPI_Subte_Presentacion.pptx`](entregables/TPI/subte/TPI_Subte_Presentacion.pptx) sigue el guion en seis
+[`TPI_Subte_Presentacion.pptx`](entregables/TPI/subte/entregas/2026-11-11-defensa/TPI_Subte_Presentacion.pptx) sigue el guion en seis
 diapositivas y deja explícitos los resultados que todavía no pueden completarse.
 
 **Trampas del dataset, ya detectadas**: el campo de hora cambia de formato según el mes (03 y 04/2026 usan
@@ -2934,7 +2934,7 @@ subte, y sobre la misma estación.
 
 #### Antecedentes: papers leídos (2026-10-05)
 
-Detalle en `entregables/TPI/subte/10-antecedentes.md`. Originales en `fuentes/papers-tpi-subte/`.
+Detalle en `entregables/TPI/subte/docs/10-antecedentes.md`. Originales en `fuentes/papers-tpi-subte/`.
 
 | Supuesto | Modelo | Literatura | Fuente |
 |---|---|---|---|
@@ -2978,7 +2978,7 @@ Conclusiones:
 - **Solicitudes de datos**: correos enviados el 2026-09-23 a SBASE, Emova y Trenes Argentinos. Al 05/10 solo
   respondió Trenes Argentinos (25/09), pidiendo que el pedido entre por TAD. Los dos trámites formales (TAD y
   Ley 104 a SBASE, con los planos primero, como pidió la cátedra) tienen texto listo en
-  `entregables/TPI/subte/09-pedidos-de-datos.md`. **Ingresados el 05/10**: Ley 104 n.º 01084412/26 y TAD
+  `entregables/TPI/subte/docs/09-pedidos-de-datos.md`. **Ingresados el 05/10**: Ley 104 n.º 01084412/26 y TAD
   EX-2026-96962531- -APN-DNPAIP#AAIP (SOFSE). Vencen ≈ 27/10; seguimiento en el mail y en el buzón de TAD.
 - La validación remota puede contrastar caudales agregados contra SBASE, pero no la espera ni el largo de cola
   reales. No presentar resultados condicionales como mediciones del sistema actual.
@@ -2990,7 +2990,7 @@ Conclusiones:
 ### Fuentes
 
 - `fuentes/TPI Simulación - Enunciado.md`
-- Perfilado de datos propio (2026-07-29), ver anexo de `entregables/TPI/subte/formulario-eleccion-tema.md`
+- Perfilado de datos propio (2026-07-29), ver anexo de `entregables/TPI/subte/entregas/2026-09-22-propuesta-tema/formulario-eleccion-tema.md`
 
 ---
 
@@ -3022,6 +3022,7 @@ Conclusiones:
 ---
 
 ## Log
+- **2026-11-30** (2): TPI subte, carpeta reorganizada. En la raíz queda sólo el modelo y lo que AnyLogic resuelve relativo al `.alp` (`3d/`, `datos/`, el `.dxf` y los `corridas_peatonales*.csv`); el resto pasa a `docs/` (documentación de trabajo), `analisis/` (scripts y planilla), `verificacion/` (verificador), `corridas-descartadas/` y `entregas/<fecha-hito>/`. Índice en `entregables/TPI/subte/README.md`. Rutas corregidas en los scripts, en `scripts/sim/` y en los enlaces; el log anterior conserva las rutas viejas.
 - **2026-11-30**: TPI subte, avance del 30/11 (formulario con video ≤ 4 min, caras de los dos). El docente pidió un mínimo de 30 réplicas: hoy hay 6 días × 4 escenarios, así que los resultados pasan a preliminares y faltan 96 corridas (~16 h). Armados el guion `14-guion-avance-30-11.md` (3:07 de texto, ~3:30 con pausas: hecho, falta, consultas), las 8 diapositivas `TPI_Subte_Avance_2026-11-30.pptx` (`scripts/sim/subte-avance-pptx.js`), el documento `TPI_Subte_Avance_2026-11-30.docx` (`scripts/sim/build-tpi-subte-avance-30-11-docx.py`, suma plan y consultas) y los textos del formulario (`15-formulario-avance-30-11.md`).
 - **2026-11-11**: TPI subte, documento de estado para el docente (`TPI_Subte_Estado_2026-11-11.docx`, generado con `scripts/sim/build-tpi-subte-estado-docx.py`): foto completa del trabajo (problema, datos, modelo, diseño, verificación, validación, resultados de 6 días, limitaciones y estado de los entregables).
 - **2026-11-09**: TPI Caser listo para entregar: paper con encabezado institucional, links de Cloud y YouTube; animación pulida (escenarios en vivo sin reiniciar contadores, montos en miles, PML en escalera); video grabado; guion y deck con logos y fotos del horno.

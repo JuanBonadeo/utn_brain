@@ -18,6 +18,7 @@ import argparse, functools, math, statistics as st, sys
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
+MODELO = AQUI.parent  # carpeta del .alp: ahí escribe AnyLogic las corridas y viven datos/ e informe/
 sys.path.insert(0, str(AQUI))
 import analisis_corridas as ac  # noqa: E402
 from analisis_corridas import CAMPOS, MEDIDAS, ALTERNATIVAS  # noqa: E402
@@ -424,14 +425,14 @@ def FuncFormatterMiles():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('csv', nargs='?', default=str(AQUI / 'corridas_peatonales.csv'))
+    ap.add_argument('csv', nargs='?', default=str(MODELO / 'corridas_peatonales.csv'))
     ap.add_argument('--salida-dir', help='escribir en DIR/generado y DIR/figs (para pruebas)')
     a = ap.parse_args()
     ruta = Path(a.csv)
     if a.salida_dir:
         gen, figs = Path(a.salida_dir) / 'generado', Path(a.salida_dir) / 'figs'
     else:
-        gen, figs = AQUI / 'informe' / 'generado', AQUI.parents[2] / 'figs'
+        gen, figs = MODELO / 'informe' / 'generado', MODELO.parents[2] / 'figs'
     if not ruta.exists():
         print(f'No existe {ruta}; nada que hacer.'); return 1
     d = leer_corridas(ruta)

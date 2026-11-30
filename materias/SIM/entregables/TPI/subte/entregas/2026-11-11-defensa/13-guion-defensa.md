@@ -8,7 +8,7 @@ status: "Diapositivas: TPI_Subte_Defensa.pptx (scripts/sim/subte-defensa-pptx.js
 
 Objetivo: **2 min 50 s**. El bloque de AnyLogic tiene 50 s reservados. Las notas de cada diapositiva de
 `TPI_Subte_Defensa.pptx` son estas secciones. Medir con
-`.venv/bin/python scripts/guion-timing.py materias/SIM/entregables/TPI/subte/13-guion-defensa.md`.
+`.venv/bin/python scripts/guion-timing.py materias/SIM/entregables/TPI/subte/entregas/2026-11-11-defensa/13-guion-defensa.md`.
 
 ## 0:00 · Juan · Diapositiva 1: el problema
 

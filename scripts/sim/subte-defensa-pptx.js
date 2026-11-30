@@ -1,7 +1,7 @@
 // Presentación de la defensa del TPI Subte Constitución (Simulación 2026): 7 diapositivas, máximo 3 minutos,
 // con 50 s reservados para mostrar el modelo funcionando en AnyLogic (diapositiva 5).
 // Uso, desde la raíz del repo:  node scripts/sim/subte-defensa-pptx.js
-// Sale en materias/SIM/entregables/TPI/subte/TPI_Subte_Defensa.pptx. Las notas de cada diapositiva son el guion
+// Sale en materias/SIM/entregables/TPI/subte/entregas/2026-11-11-defensa/TPI_Subte_Defensa.pptx. Las notas de cada diapositiva son el guion
 // de 13-guion-defensa.md. Los números de resultados salen de informe/generado/valores.tex (resultados_informe.py);
 // si todavía no existe, la diapositiva de resultados queda marcada como pendiente. Volver a correr después de la
 // producción.
@@ -13,7 +13,8 @@ const RAIZ = path.resolve(__dirname, "..", "..");
 const SIM = path.join(RAIZ, "materias", "SIM");
 const TPI = path.join(SIM, "entregables", "TPI", "subte");
 const FIGS = path.join(SIM, "figs");
-const SALIDA = path.join(TPI, "TPI_Subte_Defensa.pptx");
+const ENTREGA = path.join(TPI, "entregas", "2026-11-11-defensa");
+const SALIDA = path.join(ENTREGA, "TPI_Subte_Defensa.pptx");
 const LOGO_UTN = path.join(SIM, "entregables", "TPI", "caser", "video", "img", "logo-utn.png"); // 1227 x 319 px
 const fig = (n) => path.join(FIGS, n);
 const existe = (p) => fs.existsSync(p);
@@ -44,7 +45,7 @@ function leerValores() {
 
 function leerGuion() {
   // Secciones "## m:ss · Quién · Diapositiva N: ..." de 13-guion-defensa.md (con sus indicaciones ">").
-  const txt = fs.readFileSync(path.join(TPI, "13-guion-defensa.md"), "utf8");
+  const txt = fs.readFileSync(path.join(ENTREGA, "13-guion-defensa.md"), "utf8");
   const partes = txt.split(/^## /m).slice(1).filter((s) => /^\d:\d\d/.test(s));
   return partes.map((s) => {
     const [cab, ...resto] = s.split("\n");

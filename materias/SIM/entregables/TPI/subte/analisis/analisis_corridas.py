@@ -8,6 +8,9 @@ Uso: python3 analisis_corridas.py [corridas_peatonales.csv]
 Sin dependencias externas: el cuantil t se obtiene por integración numérica (Simpson) y bisección.
 """
 import math, statistics as st, sys
+from pathlib import Path
+
+MODELO = Path(__file__).resolve().parents[1]  # carpeta del .alp, donde AnyLogic escribe las corridas
 
 CAMPOS = ['generados', 'desviados', 'proc_corte', 'proc_drenaje', 'espera_media', 'p90', 'prop30', 'Lq',
           'qmax', 'drenaje_final', 'util', 'disp_util', 'pico_n', 'pico_media', 'pico_p90', 'dia',
@@ -37,7 +40,7 @@ def tinv(p, v):
     return (lo + hi) / 2
 
 
-def main(archivo='corridas_peatonales.csv', alfa=0.05):
+def main(archivo=str(MODELO / 'corridas_peatonales.csv'), alfa=0.05):
     d = {}
     for linea in open(archivo, encoding='utf-8'):
         if linea.startswith('CSV_PEATONAL;'):

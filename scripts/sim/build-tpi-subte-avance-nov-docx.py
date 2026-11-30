@@ -8,7 +8,7 @@ from html import escape
 
 
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = ROOT / "materias/SIM/entregables/TPI/subte/TPI_Subte_Avance_2026-11-11.docx"
+OUTPUT = ROOT / "materias/SIM/entregables/TPI/subte/entregas/2026-11-11-defensa/TPI_Subte_Avance_2026-11-11.docx"
 
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"

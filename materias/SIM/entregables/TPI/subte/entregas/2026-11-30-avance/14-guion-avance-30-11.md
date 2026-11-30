@@ -12,7 +12,7 @@ puede apoyar en Google Slides y mostrar AnyLogic.
 
 Objetivo: **3 min 30 s** (3:07 de texto a 145 palabras/min más pausas y el cambio a AnyLogic), con 30 s de margen. El bloque de AnyLogic tiene 40 s. Las notas de cada diapositiva
 de `TPI_Subte_Avance_2026-11-30.pptx` son estas secciones. Medir con
-`.venv/bin/python scripts/guion-timing.py materias/SIM/entregables/TPI/subte/14-guion-avance-30-11.md`.
+`.venv/bin/python scripts/guion-timing.py materias/SIM/entregables/TPI/subte/entregas/2026-11-30-avance/14-guion-avance-30-11.md`.
 
 Los números salen de las 24 corridas de `corridas_peatonales.csv` (6 días × 4 escenarios, 11/11) y de
 `informe/generado/valores.tex`. Se presentan como **preliminares**: el docente pidió llegar a 30 réplicas.

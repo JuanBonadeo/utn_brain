@@ -241,7 +241,7 @@ El experimento `PeatonalCorridasApareadas` ejecuta en secuencia los 30 pares, co
 drenadas y ausencia de filas de demostración) y recién entonces las transfiere a la planilla, sin
 transcripción manual.
 
-La planilla [`04-resultados-corridas.xlsx`](04-resultados-corridas.xlsx) deja preparado el registro de los
+La planilla [`04-resultados-corridas.xlsx`](../analisis/04-resultados-corridas.xlsx) deja preparado el registro de los
 30 pares iniciales. Cada fila conserva una semilla común para E0 y E1, calcula la diferencia `E1 - E0` y
 separa las entradas de producción de las columnas calculadas. La hoja `Resumen` permanece en estado
 `Sin corridas cargadas` hasta recibir resultados calibrados.
@@ -278,7 +278,7 @@ visual E0-E1 y una conclusión limitada a la evidencia estadística obtenida.
 
 El video tendrá una duración máxima de tres minutos y mostrará a ambos integrantes. No se utilizará la
 animación como evidencia cuantitativa: los resultados provendrán de las corridas exportadas. El guion
-cronometrado y sus campos pendientes están en [`05-guion-video.md`](05-guion-video.md).
+cronometrado y sus campos pendientes están en [`05-guion-video.md`](../entregas/2026-11-11-defensa/05-guion-video.md).
 
 ## 12. Conclusiones preliminares y trabajo pendiente
 

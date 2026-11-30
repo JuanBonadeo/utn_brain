@@ -8,7 +8,7 @@ import xml.etree.ElementTree as E
 import subprocess, sys
 # Uso: verificar_modelo.py [archivo.alp]. Sin argumento verifica SubteConstitucion.alp. Admite el formato
 # que escribe AnyLogic 8.9.9 y el que escribe 8.9.10 al guardar desde el IDE (CDATA, Id=0 en datasets, "900.0").
-p=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).with_name('SubteConstitucion.alp')
+p=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).resolve().parents[1] / 'SubteConstitucion.alp'
 r=E.parse(p).getroot();a=r.find('Model/ActiveObjectClasses/ActiveObjectClass')
 fields=[]
 for v in a.findall('Variables/Variable'):
@@ -467,7 +467,7 @@ usa={f.findtext('ResourceReference/ClassName') for f in figs_v}
 assert sum(f.findtext('ResourceReference/ClassName')=='3d/turnstile_open.dae' for f in figs_v)==30
 recursos={x.findtext('Path') for x in r.findall('Model/ModelResources/Resource')} if r.find('Model/ModelResources') is not None else {x.findtext('Path') for x in r.iter('Resource')}
 assert usa <= recursos, usa-recursos
-copia=open(Path(__file__).resolve().parent/'datos'/'copiar_figuras_3d.py',encoding='utf-8').read()
+copia=open(p.parent/'datos'/'copiar_figuras_3d.py',encoding='utf-8').read()
 assert all(u.split('/')[-1] in copia for u in usa)
 bajada={p.findtext('Name'):p.findtext('Value/Code') for p in ped.find("EmbeddedObjects/EmbeddedObject[Name='bajadaHall']").findall('Parameters/Parameter')}
 assert bajada['exitLine']=='ped.accesoNortePed ? bocaNorteHall : bocaSurHall' and bajada['entryLine']=='ped.accesoNortePed ? bocaNortePlaza : bocaSurPlaza'
@@ -675,7 +675,7 @@ print('OK: XML, unique IDs, clean presentations, pedestrian KPIs, hypothetical p
 # The CSV schema, the workbook and the loader share one field order.
 # T1.5: n de pares variable (planilla generada por construir_planilla.py) y primarias D4.
 import sys, shutil
-sys.path.insert(0, str(p.parent))
+sys.path.insert(0, str(p.parent/'analisis'))
 import cargar_corridas as cc
 import openpyxl
 book=openpyxl.load_workbook(cc.PLANILLA_OFICIAL)
@@ -702,7 +702,7 @@ with tempfile.TemporaryDirectory(prefix='subte-carga-') as tmp, contextlib.redir
  assert cc.main([str(log)])==1, 'demo no puede cargarse como producción'
  # La planilla oficial ya tiene la producción: la prueba de escritura parte de una planilla vacía regenerada.
  vacia=tmp/'vacia.xlsx'
- subprocess.run([sys.executable,str(p.parent/'construir_planilla.py'),'--salida',str(vacia)],check=True,capture_output=True)
+ subprocess.run([sys.executable,str(p.parent/'analisis'/'construir_planilla.py'),'--salida',str(vacia)],check=True,capture_output=True)
  assert cc.main([str(log),'--demo','--escribir','--planilla',str(vacia),'--salida',str(copia)])==0
  hoja=openpyxl.load_workbook(copia)[cc.HOJA]
  assert hoja['C8'].value==480 and hoja['O8'].value==40.5 and hoja['P8'].value==20.5 and hoja['Q8'].value=='=IF(OR(O8="",P8=""),"",P8-O8)'
@@ -821,7 +821,7 @@ else:
    tmp2=Path(tmp2); log2=tmp2/'consola.txt'; copia2=tmp2/'copia.xlsx'; salida_csv=tmp2/'csv'
    log2.write_text('\n'.join(filas)+'\n')
    vacia2=tmp2/'vacia.xlsx'
-   subprocess.run([sys.executable,str(p.parent/'construir_planilla.py'),'--salida',str(vacia2)],check=True,capture_output=True)
+   subprocess.run([sys.executable,str(p.parent/'analisis'/'construir_planilla.py'),'--salida',str(vacia2)],check=True,capture_output=True)
    assert cc.main([str(log2),'--demo','--escribir','--planilla',str(vacia2),'--salida',str(copia2)])==0
    resultado=subprocess.run(['soffice','--headless','--convert-to','csv',str(copia2),'--outdir',str(salida_csv)],
                              capture_output=True, text=True, timeout=120)

@@ -2,7 +2,7 @@
 // máximo 4 minutos, con 40 s para mostrar el modelo en AnyLogic (diapositiva 4). Guía de la cátedra: qué hicimos,
 // qué nos falta y qué nos bloquea.
 // Uso, desde la raíz del repo:  node scripts/sim/subte-avance-pptx.js
-// Sale en materias/SIM/entregables/TPI/subte/TPI_Subte_Avance_2026-11-30.pptx. Las notas de cada diapositiva son el
+// Sale en materias/SIM/entregables/TPI/subte/entregas/2026-11-30-avance/TPI_Subte_Avance_2026-11-30.pptx. Las notas de cada diapositiva son el
 // guion de 14-guion-avance-30-11.md. Los resultados salen de informe/generado/valores.tex (resultados_informe.py),
 // hoy con 6 días: se muestran como preliminares.
 const fs = require("fs");
@@ -13,7 +13,8 @@ const RAIZ = path.resolve(__dirname, "..", "..");
 const SIM = path.join(RAIZ, "materias", "SIM");
 const TPI = path.join(SIM, "entregables", "TPI", "subte");
 const FIGS = path.join(SIM, "figs");
-const SALIDA = path.join(TPI, "TPI_Subte_Avance_2026-11-30.pptx");
+const ENTREGA = path.join(TPI, "entregas", "2026-11-30-avance");
+const SALIDA = path.join(ENTREGA, "TPI_Subte_Avance_2026-11-30.pptx");
 const LOGO_UTN = path.join(SIM, "entregables", "TPI", "caser", "video", "img", "logo-utn.png"); // 1227 x 319 px
 const fig = (n) => path.join(FIGS, n);
 const existe = (p) => fs.existsSync(p);
@@ -41,7 +42,7 @@ function leerValores() {
 
 function leerGuion() {
   // Secciones "## m:ss · Quién · Diapositiva N: ..." de 14-guion-avance-30-11.md (con sus indicaciones ">").
-  const txt = fs.readFileSync(path.join(TPI, "14-guion-avance-30-11.md"), "utf8");
+  const txt = fs.readFileSync(path.join(ENTREGA, "14-guion-avance-30-11.md"), "utf8");
   const partes = txt.split(/^## /m).slice(1).filter((s) => /^\d:\d\d/.test(s));
   return partes.map((s) => {
     const [cab, ...resto] = s.split("\n");

@@ -6,7 +6,7 @@ status: "Para la defensa del 10-11/11/2026; los números se completan con la pro
 
 # Guía de defensa
 
-Todo sale de los archivos de esta carpeta: [02-modelo-anylogic.md](02-modelo-anylogic.md), el informe
+Todo sale de los archivos de esta carpeta: [02-modelo-anylogic.md](../../docs/02-modelo-anylogic.md), el informe
 (`informe/`) y los scripts. Lo marcado *[general]* es conocimiento general, no verificado contra los
 materiales de la materia.
 
