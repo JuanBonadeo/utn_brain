@@ -36,7 +36,7 @@ experimentos.
 Desde la raíz del repo:
 
 ```sh
-python3 materias/SIM/entregables/TPI/subte/verificacion/verificar_modelo.py      # antes y después de tocar el .alp
+.venv/bin/python materias/SIM/entregables/TPI/subte/verificacion/verificar_modelo.py  # antes y después de tocar el .alp (necesita openpyxl: venv)
 .venv/bin/python materias/SIM/entregables/TPI/subte/analisis/cargar_corridas.py \
   materias/SIM/entregables/TPI/subte/corridas_peatonales.csv [--escribir]        # valida / carga la planilla
 .venv/bin/python materias/SIM/entregables/TPI/subte/analisis/resultados_informe.py  # tablas y figuras del informe
