@@ -3022,6 +3022,7 @@ Conclusiones:
 ---
 
 ## Log
+- **2026-11-30**: TPI subte, avance del 30/11 (formulario con video ≤ 4 min, caras de los dos). El docente pidió un mínimo de 30 réplicas: hoy hay 6 días × 4 escenarios, así que los resultados pasan a preliminares y faltan 96 corridas (~16 h). Armados el guion `14-guion-avance-30-11.md` (3:07 de texto, ~3:30 con pausas: hecho, falta, consultas), las 8 diapositivas `TPI_Subte_Avance_2026-11-30.pptx` (`scripts/sim/subte-avance-pptx.js`), el documento `TPI_Subte_Avance_2026-11-30.docx` (`scripts/sim/build-tpi-subte-avance-30-11-docx.py`, suma plan y consultas) y los textos del formulario (`15-formulario-avance-30-11.md`).
 - **2026-11-11**: TPI subte, documento de estado para el docente (`TPI_Subte_Estado_2026-11-11.docx`, generado con `scripts/sim/build-tpi-subte-estado-docx.py`): foto completa del trabajo (problema, datos, modelo, diseño, verificación, validación, resultados de 6 días, limitaciones y estado de los entregables).
 - **2026-11-09**: TPI Caser listo para entregar: paper con encabezado institucional, links de Cloud y YouTube; animación pulida (escenarios en vivo sin reiniciar contadores, montos en miles, PML en escalera); video grabado; guion y deck con logos y fotos del horno.
 - **2026-11-09**: TPI subte, guion del video reescrito al modelo actual (E0/E1/E3/E13, E1 = 22, día real, Bonferroni k = 9; 2:32 sin los corchetes). Pendiente para grabar: repetir el piloto con los accesos nuevos, correr las 40 corridas y cargar resultados; la presentación sigue vieja.
