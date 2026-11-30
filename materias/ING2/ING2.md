@@ -527,3 +527,4 @@ integrate, automate, immersion, artificiality*.
 - 2026-11-25: `estudio/final-libre/` reordenado: una carpeta por simulacro (`simulacro-N/` con PDF, consigna, clave y `audio/`); `resumen-writing` queda suelto.
 - 2026-11-29: `estudio/final-libre/practica-oficial/`: la práctica oficial para libres en un solo PDF imprimible (instrucciones + listening + reading y writing) con sus dos audios.
 - 2026-11-29: práctica oficial rehecha en el formato de los simulacros (sin foto ni relleno, diagramas transcriptos como tablas) + `practica-oficial-key.md`.
+- 2026-11-30: `estudio/final-libre/final-2023/`: el final real del 14-11-2023 (reading + writing) en el formato de los simulacros, con su KEY oficial.
