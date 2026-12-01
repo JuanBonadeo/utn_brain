@@ -533,3 +533,4 @@ integrate, automate, immersion, artificiality*.
 - 2026-12-01: `estudio/final-libre/machete-writing` (+ PDF): machete de una carilla (plantillas por tipo, conectores, revisión final con errores típicos). Unidad 5: link.
 - 2026-12-01: `estudio/final-libre/esqueletos-writing` (+ PDF): los tres esqueletos de ensayo en una carilla. Unidad 5: link.
 - 2026-12-01: `estudio/final-libre/practica-reading.html` (artifact https://claude.ai/artifact/5RHpd3Go9aBEexoSdmXvVw): práctica interactiva de preguntas abiertas, conectores y armar preguntas, con corrección de Claude.
+- 2026-12-01: `estudio/final-libre/frases-debate` (+ PDF): frases para el oral en una carilla, por momento del debate (las ★ son las más seguras). Unidad 6.
