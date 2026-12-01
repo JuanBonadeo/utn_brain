@@ -532,3 +532,4 @@ integrate, automate, immersion, artificiality*.
 - 2026-11-30: `estudio/final-libre/final-2023/`: el final real del 14-11-2023 (reading + writing) en el formato de los simulacros, con su KEY oficial.
 - 2026-12-01: `estudio/final-libre/machete-writing` (+ PDF): machete de una carilla (plantillas por tipo, conectores, revisión final con errores típicos). Unidad 5: link.
 - 2026-12-01: `estudio/final-libre/esqueletos-writing` (+ PDF): los tres esqueletos de ensayo en una carilla. Unidad 5: link.
+- 2026-12-01: `estudio/final-libre/practica-reading.html` (artifact https://claude.ai/artifact/5RHpd3Go9aBEexoSdmXvVw): práctica interactiva de preguntas abiertas, conectores y armar preguntas, con corrección de Claude.

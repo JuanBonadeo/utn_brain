@@ -1,0 +1,261 @@
+<title>Práctica de reading</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Literata:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: study tool for one student before an exam
+   IDEA an exam answer sheet marked in red pen: the student writes in blue, the corrector marks in red
+   PICTURE the exercise card itself: text on the left, the question, the answer box and the red marking
+   COLOUR white paper, near-black ink, ballpoint blue for the student, marking red, a quiet green for points won
+   TYPE Instrument Sans titles and UI + Literata for the reading passages
+   LAYOUT laptop: title and score strip, tabs, then passage | question side by side; phone: stacked, passage folded */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121318);--ink:light-dark(#17181c,#ececf0);--soft:light-dark(#5b5f6b,#a4a8b4);--paper:light-dark(#f3f4f6,#1b1d24);--line:light-dark(#dfe1e6,#2c2f39);--blue:light-dark(#2448c9,#8ea6ff);--red:light-dark(#c8312a,#ff7d71);--green:light-dark(#1d7a4c,#62d39d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font:700 clamp(30px,4vw,44px)/1.05 "Instrument Sans",sans-serif;letter-spacing:-.02em;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.sub{color:var(--soft);margin:6px 0 0;max-width:60ch}
+.tally{display:flex;gap:20px;flex-wrap:wrap}
+.tally div{font-size:13px;color:var(--soft)}
+.tally b{display:block;font:700 26px/1.1 "Instrument Sans",sans-serif;color:var(--ink);white-space:nowrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:24px 0 14px;border-bottom:1px solid var(--line)}
+.tab{font:600 15px "Instrument Sans",sans-serif;background:none;border:0;border-bottom:3px solid transparent;color:var(--soft);padding:10px 12px 9px;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.chip{min-width:44px;height:36px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "Instrument Sans",sans-serif;cursor:pointer;padding:0 10px;white-space:nowrap}
+.chip.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.chip.done{color:var(--green);border-color:var(--green)}
+.chip.low{color:var(--red);border-color:var(--red)}
+.card{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:900px){.card.withText{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}.passage{position:sticky;top:12px}}
+.passage{background:var(--paper);border-radius:10px;padding:18px 20px;font:16px/1.6 Literata,Georgia,serif}
+.passage h3{font:600 17px/1.3 "Instrument Sans",sans-serif;margin:0 0 4px}
+.passage .by{font:13px "Instrument Sans",sans-serif;color:var(--soft);margin:0 0 10px}
+.passage p{margin:0 0 10px}
+.passage p b{font-family:"Instrument Sans",sans-serif;margin-right:4px}
+details.passage summary{cursor:pointer;font:600 15px "Instrument Sans",sans-serif}
+.q{font-weight:600;font-size:17px;margin:0 0 6px}
+.meta{color:var(--soft);font-size:13px;margin:0 0 12px}
+.box{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.box span{border:1px solid var(--line);border-radius:6px;padding:3px 9px;font-size:14px;font-style:italic}
+.pair{font:16px/1.6 Literata,Georgia,serif;background:var(--paper);border-radius:10px;padding:12px 16px;margin:0 0 14px}
+textarea{width:100%;min-height:120px;font:16px/1.5 "Instrument Sans",sans-serif;color:var(--blue);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;resize:vertical}
+textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+button.act{min-height:44px;padding:0 18px;border-radius:22px;font:600 15px "Instrument Sans",sans-serif;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+button.ghost{background:var(--bg);color:var(--ink)}
+button.act:disabled{opacity:.5;cursor:wait}
+.mark{border-top:1px solid var(--line);padding-top:12px;margin-top:8px}
+.score{font:700 28px/1 "Instrument Sans",sans-serif;color:var(--red)}
+.score.ok{color:var(--green)}
+.mark h4{font:600 14px "Instrument Sans",sans-serif;margin:12px 0 4px;color:var(--soft)}
+.mark ul{margin:0;padding-left:20px}
+.fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 14px;font-size:15px}
+.fix s{color:var(--red)}
+.fix span{color:var(--green)}
+.model{font:16px/1.6 Literata,Georgia,serif;background:var(--paper);border-radius:10px;padding:12px 16px}
+.note{font-size:13px;color:var(--soft);margin-top:28px}
+.nav{display:flex;justify-content:space-between;margin-top:18px}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Reading: lo difícil</h1>
+      <p class="sub">Preguntas abiertas, conectores y armar preguntas, con criterio de la clave de la cátedra. Escribí, corregí, compará con la respuesta modelo.</p>
+    </div>
+    <div class="tally" id="tally"></div>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="chips" id="chips"></div>
+  <div id="view"></div>
+  <div class="nav"><button class="act ghost" id="prev">← Anterior</button><button class="act ghost" id="next">Siguiente →</button></div>
+  <p class="note" id="note">Textos escritos para practicar con el formato del final; algunos datos son ilustrativos. La corrección automática usa tu cuenta de Claude y pide permiso la primera vez.</p>
+</div>
+
+<script>
+{
+const P = {
+ cars: {title:"Should cities ban cars from their centres?", by:"by Laura Méndez, urban planner", paras:[
+  ["A","Over the past decade, more than two hundred European cities have introduced low-traffic zones, areas where private cars are either banned or heavily restricted. The idea is simple: fewer cars mean cleaner air, quieter streets and safer conditions for pedestrians and cyclists."],
+  ["B","Supporters point to the case of Pontevedra, a small Spanish city that closed most of its centre to traffic in 1999. Since then, its central population has grown, local shops have reopened and, according to the city council, no pedestrian has died in a traffic accident there for over a decade."],
+  ["C","Not everyone is convinced. Martin Grey, who represents a national association of retailers, argues that \"customers who cannot park near a shop simply go to a shopping centre on the edge of town\". In his view, car bans protect the air but kill the high street."],
+  ["D","The evidence, however, points in another direction. A study of fifteen European cities found that shops in pedestrianised streets increased their sales by an average of 30 per cent, because people who walk or cycle visit more often, even if they spend less on each visit."],
+  ["E","So, should every city ban cars from its centre? Not overnight. A sudden ban punishes people who have no alternative, such as elderly residents or workers who start before public transport runs. Cities need to offer cheap, frequent buses and safe cycle lanes first. Only then does a car-free centre become a fair goal rather than a privilege for those who already live nearby."]]},
+ ai: {title:"The hidden energy cost of AI", by:"by Tom Reyes, energy analyst", paras:[
+  ["A","Every time someone asks a chatbot a question, a data centre somewhere does the work. Training a large language model can consume as much electricity as thousands of homes use in a year, and answering millions of daily questions adds a constant demand on top of that."],
+  ["B","Technology companies argue that this demand is temporary. Chips are becoming more efficient every year, they say, so each answer will soon require only a fraction of the energy it needs today."],
+  ["C","Economists call the problem with this argument the rebound effect: when a technology becomes cheaper and more efficient to use, people use it so much more that total consumption rises instead of falling. In the nineteenth century, more efficient steam engines did not reduce Britain's coal consumption; they multiplied it."],
+  ["D","Recent figures seem to confirm the pattern. Over the last few years, the energy needed per AI query fell sharply, yet the total electricity consumed by data centres in several countries kept rising, because the number of queries grew even faster."],
+  ["E","Does this mean we should use AI less? Not necessarily. The real issue is not the technology but the energy behind it. If data centres are powered by renewable sources and companies are required to publish their consumption, efficiency gains can finally become real savings."]]}
+};
+
+const OPEN = [
+ {p:"cars",q:"With information from paragraph A, write a definition of “low-traffic zone”.",max:4,model:"A low-traffic zone is an area of a city where private cars are banned or heavily restricted, in order to have cleaner air, quieter streets and safer conditions for pedestrians and cyclists.",crit:"2 p. la idea central (zona donde los autos particulares están prohibidos o muy restringidos); 2 p. el desarrollo (para qué: aire más limpio, menos ruido, más seguridad)."},
+ {p:"cars",q:"Is Martin Grey's view (paragraph C) supported or contradicted by the study in paragraph D? Account for your answer.",max:4,model:"Contradicted. Grey says that car bans kill local shops because customers go to shopping centres instead, but the study of fifteen European cities found that shops in pedestrianised streets increased their sales by about 30 per cent, because people who walk or cycle visit them more often.",crit:"\"Contradicted\" sin dato del texto vale como máximo 1 p. Trampa: decir \"supported\" porque gastan menos por visita."},
+ {p:"cars",q:"According to paragraph B, what changes has Pontevedra experienced since it closed its centre to traffic?",max:3,model:"Its central population has grown, local shops have reopened and, according to the city council, no pedestrian has died in a traffic accident there for over a decade.",crit:"1 p. por cada uno de los tres cambios, parafraseados."},
+ {p:"cars",q:"What is the author's answer to the question in paragraph E? Account for your answer.",max:4,model:"Not overnight. A sudden ban would punish people who have no alternative, such as elderly residents or workers who start before public transport runs, so cities must first offer cheap, frequent buses and safe cycle lanes. Only then is a car-free centre a fair goal.",crit:"\"No\" a secas vale 1 p. Hace falta el matiz (no de golpe), la razón (perjudica a quienes no tienen alternativa) y la propuesta (primero transporte y ciclovías)."},
+ {p:"ai",q:"With information from paragraph C, write a definition of “the rebound effect”.",max:4,model:"The rebound effect is the situation in which a technology becomes cheaper and more efficient, so people use it so much more that total consumption rises instead of falling. For example, more efficient steam engines multiplied Britain's coal consumption.",crit:"2 p. la idea (más eficiencia → mucho más uso → el consumo total sube); 2 p. el desarrollo o ejemplo (máquinas de vapor y carbón)."},
+ {p:"ai",q:"Is the technology companies' view (paragraph B) supported or contradicted by the figures in paragraph D? Account for your answer.",max:4,model:"Contradicted. The companies say the demand is temporary because chips are becoming more efficient, but although the energy per query fell sharply, the total electricity consumed by data centres kept rising, because the number of queries grew even faster.",crit:"\"Contradicted\" + el dato: bajó la energía por consulta pero subió el consumo total porque crecieron más las consultas."},
+ {p:"ai",q:"What is the author's answer to the question in paragraph E? Account for your answer.",max:4,model:"Not necessarily. The author thinks the problem is not AI itself but the energy behind it. If data centres use renewable energy and companies must publish their consumption, efficiency gains will become real savings.",crit:"\"No\" a secas vale 1 p. Hace falta la idea (el problema es la energía, no la tecnología) y la propuesta (renovables + publicar el consumo)."}
+];
+
+const BOX = ["although","because","as a result","whereas","so that","unless","in addition","despite","which","however"];
+const CON = [
+ {a:"Chips are becoming more efficient every year.",b:"Total electricity consumption keeps rising.",model:"Although chips are becoming more efficient every year, total electricity consumption keeps rising.",use:"although"},
+ {a:"Shops in pedestrian streets sell more.",b:"People who walk visit them more often.",model:"Shops in pedestrian streets sell more because people who walk visit them more often.",use:"because"},
+ {a:"Pontevedra closed its centre to traffic in 1999.",b:"Its central population has grown.",model:"Pontevedra closed its centre to traffic in 1999. As a result, its central population has grown.",use:"as a result"},
+ {a:"Martin Grey thinks car bans kill local shops.",b:"The study shows that their sales increased.",model:"Martin Grey thinks car bans kill local shops, whereas the study shows that their sales increased.",use:"whereas"},
+ {a:"Cities must offer cheap buses first.",b:"People without cars can still reach the centre.",model:"Cities must offer cheap buses first so that people without cars can still reach the centre.",use:"so that"},
+ {a:"A car-free centre is not fair.",b:"Public transport must be cheap and frequent.",model:"A car-free centre is not fair unless public transport is cheap and frequent.",use:"unless"},
+ {a:"Training a model consumes a lot of electricity.",b:"Answering millions of questions adds a constant demand.",model:"Training a model consumes a lot of electricity. In addition, answering millions of questions adds a constant demand.",use:"in addition"},
+ {a:"The energy per query fell sharply.",b:"Total consumption kept rising.",model:"Despite the sharp fall in the energy per query, total consumption kept rising.",use:"despite"},
+ {a:"Data centres use a lot of water.",b:"This is a problem in dry regions.",model:"Data centres use a lot of water, which is a problem in dry regions.",use:"which"}
+];
+
+const QS = [
+ {p:"cars",s:"“In 1999.”",model:"When did Pontevedra close most of its centre to traffic?"},
+ {p:"cars",s:"“Because customers who cannot park near a shop go to a shopping centre.”",model:"Why does Martin Grey think car bans are bad for shops?"},
+ {p:"cars",s:"“By an average of 30 per cent.”",model:"How much did sales increase in pedestrianised streets?"},
+ {p:"cars",s:"“Elderly residents and workers who start before public transport runs.”",model:"Who would a sudden car ban punish?"},
+ {p:"ai",s:"“As much electricity as thousands of homes use in a year.”",model:"How much electricity can training a large language model consume?"},
+ {p:"ai",s:"“Because the number of queries grew even faster.”",model:"Why did the total electricity consumed by data centres keep rising?"},
+ {p:"ai",s:"“Britain's coal consumption.”",model:"What did more efficient steam engines multiply?"},
+ {p:"ai",s:"“Renewable energy and companies publishing their consumption.”",model:"What does the author think is needed for efficiency gains to become real savings?"}
+];
+
+const SETS = {
+ open:{label:"Preguntas abiertas",items:OPEN,max:i=>i.max},
+ con:{label:"Conectores",items:CON,max:()=>2},
+ qs:{label:"Armar la pregunta",items:QS,max:()=>1}
+};
+
+let st = {tab:"open", idx:{open:0,con:0,qs:0}, ans:{}, res:{}};
+try { const s = JSON.parse(localStorage.getItem("ing2-reading")||"null"); if (s) st = Object.assign(st, s); } catch(e) {}
+const save = () => { try { localStorage.setItem("ing2-reading", JSON.stringify(st)); } catch(e) {} };
+const key = (t,i) => t+"-"+i;
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+
+let sample = null;
+const grader = window.claude ? window.claude.use("sample").then(s => { sample = s; render(); }).catch(() => {}) : null;
+
+function passageNode(pk, folded) {
+  const p = P[pk];
+  const box = el(folded ? "details" : "div", "passage");
+  if (folded) box.append(el("summary", null, "Ver texto: " + p.title));
+  box.append(el("h3", null, p.title), el("p", "by", p.by));
+  for (const [l, t] of p.paras) { const pr = el("p"); pr.append(el("b", null, l), t); box.append(pr); }
+  return box;
+}
+
+function tally() {
+  const t = $("tally"); t.textContent = "";
+  for (const [k, s] of Object.entries(SETS)) {
+    let got = 0, max = 0, n = 0;
+    s.items.forEach((it, i) => { const r = st.res[key(k,i)]; if (r && typeof r.score === "number") { got += r.score; max += s.max(it); n++; } });
+    const d = el("div"); d.append(el("b", null, n ? fmt(got) + " / " + fmt(max) : "—"), s.label + (n ? " · " + n + " corregidas" : ""));
+    t.append(d);
+  }
+}
+const fmt = x => (Math.round(x*10)/10).toString().replace(".", ",");
+
+function render() {
+  tally();
+  const tabs = $("tabs"); tabs.textContent = "";
+  for (const [k, s] of Object.entries(SETS)) {
+    const b = el("button", "tab", s.label); b.setAttribute("role","tab"); b.setAttribute("aria-selected", st.tab === k);
+    b.onclick = () => { st.tab = k; save(); render(); }; tabs.append(b);
+  }
+  const set = SETS[st.tab], i = st.idx[st.tab], it = set.items[i], k = key(st.tab, i);
+  const chips = $("chips"); chips.textContent = "";
+  set.items.forEach((x, j) => {
+    const r = st.res[key(st.tab,j)], c = el("button", "chip", r && typeof r.score === "number" ? fmt(r.score) + "/" + set.max(x) : String(j+1));
+    if (j === i) c.classList.add("on");
+    if (r && typeof r.score === "number") c.classList.add(r.score >= set.max(x)*0.75 ? "done" : "low");
+    c.onclick = () => { st.idx[st.tab] = j; save(); render(); }; chips.append(c);
+  });
+
+  const view = $("view"); view.textContent = "";
+  const card = el("div", "card" + (it.p ? " withText" : ""));
+  if (st.tab === "open") card.append(passageNode(it.p, matchMedia("(max-width:899px)").matches));
+  if (st.tab === "qs") card.append(passageNode(it.p, true));
+  const side = el("div");
+  if (st.tab === "open") { side.append(el("p","q",it.q), el("p","meta",it.max + " p. · " + it.crit)); }
+  if (st.tab === "con") {
+    side.append(el("p","q","Uní las dos oraciones con un conector del recuadro. Hacé los cambios necesarios."));
+    const bx = el("div","box"); BOX.forEach(w => bx.append(el("span",null,w))); side.append(bx);
+    const pr = el("div","pair"); pr.append(el("div",null,it.a), el("div",null,it.b)); side.append(pr);
+    side.append(el("p","meta","2 p.: 1 por el conector que corresponde, 1 por la oración bien reescrita."));
+  }
+  if (st.tab === "qs") {
+    side.append(el("p","q","¿Qué pregunta sobre el texto responde esta afirmación?"));
+    side.append(el("div","pair",it.s), el("p","meta","1 p.: 0,5 por apuntar a la oración correcta, 0,5 por la forma (Wh- + auxiliar + sujeto + verbo)."));
+  }
+  const ta = el("textarea"); ta.id = "ans-" + k; ta.value = st.ans[k] || ""; ta.placeholder = "Write your answer in English…";
+  if (st.tab !== "open") ta.style.minHeight = "80px";
+  ta.oninput = () => { st.ans[k] = ta.value; save(); };
+  side.append(ta);
+  const btns = el("div","btns");
+  const go = el("button","act","Corregir con Claude"), sm = el("button","act ghost","Ver respuesta modelo");
+  go.hidden = !sample;
+  go.onclick = () => grade(st.tab, i, go);
+  sm.onclick = () => { const r = st.res[k] || {}; r.showModel = !r.showModel; st.res[k] = r; save(); render(); };
+  btns.append(go, sm); side.append(btns);
+  const r = st.res[k];
+  if (r) side.append(markNode(r, it));
+  card.append(side); view.append(card);
+  $("prev").disabled = i === 0; $("next").disabled = i === set.items.length - 1;
+}
+
+function markNode(r, it) {
+  const m = el("div");
+  if (r.busy) { m.append(el("div","mark","Corrigiendo… (puede tardar unos segundos)")); return m; }
+  if (r.error) m.append(el("div","mark",r.error));
+  if (typeof r.score === "number") {
+    const mk = el("div","mark"), max = SETS[st.tab].max(it);
+    mk.append(el("div","score" + (r.score >= max*0.75 ? " ok" : ""), fmt(r.score) + " / " + max));
+    if (r.veredicto) mk.append(el("p",null,r.veredicto));
+    const list = (title, arr) => { if (!arr || !arr.length) return; mk.append(el("h4",null,title)); const u = el("ul"); arr.forEach(x => u.append(el("li",null,String(x)))); mk.append(u); };
+    list("Bien", r.bien); list("Falta o está mal", r.falta);
+    if (r.ingles && r.ingles.length) { mk.append(el("h4",null,"Inglés")); const f = el("div","fix"); r.ingles.forEach(x => { f.append(el("s",null,String(x.mal||""))); f.append(el("span",null,String(x.bien||""))); }); mk.append(f); }
+    if (r.version) { mk.append(el("h4",null,"Tu respuesta, mejorada")); mk.append(el("div","model",r.version)); }
+    m.append(mk);
+  }
+  if (r.showModel) { m.append(el("h4",null,"Respuesta modelo")); m.append(el("div","model",it.model)); }
+  return m;
+}
+
+async function grade(tab, i, btn) {
+  const it = SETS[tab].items[i], k = key(tab,i), ans = (st.ans[k]||"").trim();
+  if (!ans) { st.res[k] = Object.assign(st.res[k]||{}, {error:"Escribí una respuesta primero."}); render(); return; }
+  const text = it.p ? P[it.p].title + "\n" + P[it.p].paras.map(([l,t]) => l + ". " + t).join("\n") : "";
+  let task;
+  if (tab === "open") task = `Pregunta abierta de comprensión (máximo ${it.max} p.).\nPregunta: ${it.q}\nCriterio de la clave: ${it.crit}\nRespuesta modelo: ${it.model}`;
+  if (tab === "con") task = `Ejercicio de conectores (máximo 2 p.). Unir: "${it.a}" + "${it.b}" con un conector del recuadro: ${BOX.join(", ")}. El esperado es "${it.use}", pero acepto otro del recuadro si la relación lógica y la gramática son correctas. 1 p. por conector adecuado, 1 p. por la oración reescrita sin errores (puntuación, despite + sustantivo/-ing, although + oración, etc.).\nRespuesta modelo: ${it.model}`;
+  if (tab === "qs") task = `Ejercicio "What question does this statement answer?" (máximo 1 p.). Afirmación: ${it.s}\n0,5 p. si la pregunta apunta a la oración correcta del texto (y no contiene la respuesta); 0,5 p. si la forma es correcta (Wh- + auxiliar + sujeto + verbo base; con be o modal, inversión; sin auxiliar si se pregunta por el sujeto). Aceptá cualquier pregunta equivalente.\nRespuesta modelo: ${it.model}`;
+  const prompt = `Sos corrector de Inglés II (UTN FRRo, final libre). Corregí la respuesta de un alumno con el criterio de la cátedra: se premia la idea del texto parafraseada, no las inferencias propias; las respuestas "supported/contradicted" necesitan el dato del texto; las de "author's answer" necesitan la propuesta del autor. Sé exigente pero justo, puntaje en pasos de 0,5. Escribí el feedback en castellano rioplatense, breve.\n\n${text ? "TEXTO:\n" + text + "\n\n" : ""}EJERCICIO:\n${task}\n\nRESPUESTA DEL ALUMNO:\n${ans}\n\nRespondé SOLO con un objeto JSON: {"score": número, "veredicto": "una oración", "bien": ["..."], "falta": ["..."], "ingles": [{"mal": "fragmento con error", "bien": "corrección"}], "version": "la respuesta del alumno corregida y completada, en inglés, breve"}. Listas vacías si no hay nada.`;
+  st.res[k] = Object.assign(st.res[k]||{}, {busy:true, error:null}); render();
+  try {
+    const out = await sample.json(prompt);
+    const max = SETS[tab].max(it);
+    const sc = Math.max(0, Math.min(max, Number(out && out.score)));
+    st.res[k] = {score: isFinite(sc) ? sc : 0, veredicto: String(out.veredicto||""), bien: Array.isArray(out.bien)?out.bien:[], falta: Array.isArray(out.falta)?out.falta:[], ingles: Array.isArray(out.ingles)?out.ingles:[], version: String(out.version||""), showModel: (st.res[k]||{}).showModel};
+  } catch (e) {
+    const c = e && e.code;
+    if (c === "not_granted" || c === "sampling_disabled" || c === "not_declared") { sample = null; st.res[k] = {error:"La corrección automática no está habilitada acá. Usá la respuesta modelo para comparar."}; }
+    else if (c === "rate_limited") st.res[k] = {error:"Muchas correcciones seguidas. Esperá un rato y probá de nuevo."};
+    else st.res[k] = {error:"No se pudo corregir esta vez. Probá de nuevo en un momento."};
+  }
+  save(); render();
+}
+
+$("prev").onclick = () => { if (st.idx[st.tab] > 0) { st.idx[st.tab]--; save(); render(); } };
+$("next").onclick = () => { if (st.idx[st.tab] < SETS[st.tab].items.length - 1) { st.idx[st.tab]++; save(); render(); } };
+for (const k of Object.keys(st.res)) if (st.res[k] && st.res[k].busy) delete st.res[k];
+render();
+}
+</script>
