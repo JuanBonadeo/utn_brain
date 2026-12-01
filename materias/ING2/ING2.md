@@ -361,7 +361,8 @@ Sirve en el oral para preguntarle al otro equipo o al moderador.
 
 > Hoja de repaso corta (claves, formatos y un ejemplo de cada tipo):
 > `estudio/final-libre/resumen-writing.md` (+ PDF). Machete de una carilla para pasar en limpio:
-> `estudio/final-libre/machete-writing.md` (+ PDF).
+> `estudio/final-libre/machete-writing.md` (+ PDF). Los tres esqueletos párrafo por párrafo:
+> `estudio/final-libre/esqueletos-writing.md` (+ PDF).
 
 #### Desarrollo: for and against (4 párrafos)
 
@@ -530,3 +531,4 @@ integrate, automate, immersion, artificiality*.
 - 2026-11-29: práctica oficial rehecha en el formato de los simulacros (sin foto ni relleno, diagramas transcriptos como tablas) + `practica-oficial-key.md`.
 - 2026-11-30: `estudio/final-libre/final-2023/`: el final real del 14-11-2023 (reading + writing) en el formato de los simulacros, con su KEY oficial.
 - 2026-12-01: `estudio/final-libre/machete-writing` (+ PDF): machete de una carilla (plantillas por tipo, conectores, revisión final con errores típicos). Unidad 5: link.
+- 2026-12-01: `estudio/final-libre/esqueletos-writing` (+ PDF): los tres esqueletos de ensayo en una carilla. Unidad 5: link.
