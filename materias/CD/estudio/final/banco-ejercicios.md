@@ -15,6 +15,8 @@ Ampliado con las prácticas de la **cursada 2025 (com. 303: práctica Baró, teo
 
 ## Tabla de frecuencia
 
+> **Mesas 2025–2026** (consulta de nov. 2026; resueltas en `finales-2025-2026.md`): **08/2025** trama PCM 30+2 (28,16 MHz), multinivel 30×128 (656,25 kbps) y canal binario no simétrico (I = 0,125). **08/05/2026** trama PCM 10+2 (3,36 MHz), multinivel 1 binario + 13×9 niveles (1,51 Mbps) y router M/M/1 **inestable** (ρ = 15,45). El patrón PCM + multinivel + (colas o canal binario) se mantiene.
+
 | Tipo de ejercicio | Finales 2011–2025 | Finales viejos (plan anterior) | Total finales | Cursada 2025 (com. 303) |
 |---|---|---|---|---|
 | §1. Transmisión multinivel ($M(T)$, $I$, $R$, $r$, $s$, duplicar $R$) | 18/02/2011, 09/03/2012, 13/03/2015, 15/02/2017, 28/08/2020, 23/10/2020, 20/11/2020, 18/12/2020, 10/09/2021, 19/11/2021, 17/12/2021, **04/04/2025** | F2, F6, F9 (×2), F10, 29/11/2002, ¿07/02/2005?, 25/02/2005, 23/09/2005, 22/12/2005, 03/03/2006 | **23** | Práctica Baró (11 ej., 1er parcial) + ejemplo de la teleimpresora |
