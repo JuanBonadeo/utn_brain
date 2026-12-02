@@ -4,13 +4,19 @@
 
 **Tipos.** Los bits **modulan una portadora analógica senoidal de alta frecuencia**, cambiando uno de sus parámetros:
 
-| Técnica | Qué varía | Cómo distingue el 1 del 0 |
-|---|---|---|
-| **ASK** | la **amplitud** | hay portadora / no hay. Muy sensible al ruido |
-| **FSK** | la **frecuencia** | una frecuencia para cada valor |
-| **PSK** | la **fase** | salto de 180° en cada cambio. Más información que FSK en el mismo ancho de banda |
-| **QPSK** | la fase, con 4 valores | 2 bits por símbolo |
-| **QAM** | la fase **y** la amplitud | 4 fases × 2 amplitudes = 8 estados = 3 bits por símbolo |
+La portadora es una onda senoidal cortada en intervalos iguales, uno por bit. En cada intervalo se le cambia **una sola característica** según el bit, y el receptor mira esa característica para decidir:
+
+| Técnica | Qué varía | 1 | 0 | El receptor se pregunta |
+|---|---|---|---|---|
+| **ASK** | la **amplitud** | hay onda (amplitud A) | no hay onda: línea plana | ¿hay señal? |
+| **FSK** | la **frecuencia** | onda rápida $f_1$: muchos ciclos | onda lenta $f_0$: pocos ciclos | ¿rápida o lenta? |
+| **PSK** | la **fase** | onda normal (0°): arranca subiendo | onda invertida (180°): arranca bajando | ¿derecha o dada vuelta? |
+
+- **ASK:** es como prender y apagar una linterna. El ruido también cambia la amplitud, así que es la más sensible al ruido; la cátedra dice que "actualmente no se usa".
+- **FSK:** la amplitud es siempre la misma, así que el ruido la afecta menos. El receptor usa dos filtros, uno en cada frecuencia: equivale a dos ASK superpuestas.
+- **PSK:** la frecuencia y la amplitud no cambian. Donde el bit cambia, la onda pega un **salto de 180°**. Como las dos ondas se ven iguales, el receptor necesita una portadora de referencia: se demodula sólo en forma coherente. Da más información que FSK en el mismo ancho de banda.
+- **QPSK:** usa **4 fases** (0°, 90°, 180° y 270°), y cada una representa **2 bits** (00, 01, 11 y 10).
+- **QAM:** combina **fase y amplitud**. Con 4 fases × 2 amplitudes = 8 estados, cada intervalo lleva **3 bits**.
 
 ![Una misma secuencia de bits modulada en ASK, FSK y PSK](../../figs/cd-modulaciones.png)
 
