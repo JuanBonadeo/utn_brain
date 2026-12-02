@@ -973,10 +973,57 @@ def fig_mm1():
     save(fig, "cd-mm1.png")
 
 
+def fig_canal_binario_generico():
+    """Versión general del CBS para dibujar en el examen: 1 − p y p, más la matriz."""
+    fig, ax = canvas(8.2, 3.6)
+    xa, xb = 1.3, 4.3
+    y1, y2 = 2.85, 0.75
+    r = 0.32
+    for y, t in [(y1, "$a_1$"), (y2, "$a_2$")]:
+        ax.add_patch(Circle((xa, y), r, fc=BLUE_L, ec=BLUE, lw=1.5))
+        ax.text(xa, y, t, ha="center", va="center", fontsize=12)
+    for y, t in [(y1, "$b_1$"), (y2, "$b_2$")]:
+        ax.add_patch(Circle((xb, y), r, fc=GREEN_L, ec=GREEN, lw=1.5))
+        ax.text(xb, y, t, ha="center", va="center", fontsize=12)
+    arrow(ax, (xa + r, y1), (xb - r, y1), color=INK, lw=1.8)
+    arrow(ax, (xa + r, y2), (xb - r, y2), color=INK, lw=1.8)
+    arrow(ax, (xa + r * 0.8, y1 - r * 0.6), (xb - r * 0.8, y2 + r * 0.6), color=RED, lw=1.4)
+    arrow(ax, (xa + r * 0.8, y2 + r * 0.6), (xb - r * 0.8, y1 - r * 0.6), color=RED, lw=1.4)
+    xm = (xa + xb) / 2
+    ax.text(xm, y1 + 0.12, "$1-p$  (acierto)", ha="center", va="bottom", fontsize=10)
+    ax.text(xm, y2 - 0.12, "$1-p$  (acierto)", ha="center", va="top", fontsize=10)
+    ax.text(xa + 1.05, 2.45, "$p$  (error)", ha="left", va="center", fontsize=10,
+            color=RED)
+    ax.text(xa + 1.05, 1.15, "$p$  (error)", ha="left", va="center", fontsize=10,
+            color=RED)
+    ax.text(xa, 3.45, "Entrada A", ha="center", fontsize=9.5, weight="bold", color=BLUE)
+    ax.text(xb, 3.45, "Salida B", ha="center", fontsize=9.5, weight="bold", color=GREEN)
+    # matriz del canal
+    x0, yt = 5.55, 2.95
+    ax.text(x0 + 1.25, yt + 0.42, "Matriz del canal  $P(b_j/a_i)$", ha="center", fontsize=9.5,
+            weight="bold")
+    cols = [x0 + 1.05, x0 + 2.05]
+    ax.text(cols[0], yt, "$b_1$", ha="center", fontsize=10.5, color=GREEN)
+    ax.text(cols[1], yt, "$b_2$", ha="center", fontsize=10.5, color=GREEN)
+    for k, (lab, v1, v2, c1, c2) in enumerate([("$a_1$", "$1-p$", "$p$", INK, RED),
+                                                ("$a_2$", "$p$", "$1-p$", RED, INK)]):
+        yy = yt - 0.6 - k * 0.6
+        ax.text(x0 + 0.25, yy, lab, ha="center", fontsize=10.5, color=BLUE)
+        ax.text(cols[0], yy, v1, ha="center", fontsize=10.5, color=c1)
+        ax.text(cols[1], yy, v2, ha="center", fontsize=10.5, color=c2)
+    ax.add_patch(Rectangle((x0 + 0.6, yt - 1.45), 1.9, 1.3, fc="none", ec=MUTED, lw=1.0))
+    ax.text(x0 + 1.25, 0.95, "Simétrico: la probabilidad de error $p$\nes la misma para los dos símbolos.\nCada fila suma 1.",
+            ha="center", va="top", fontsize=9, color=MUTED)
+    ax.set_xlim(0.6, 8.6)
+    ax.set_ylim(0.2, 3.75)
+    save(fig, "cd-canal-binario-generico.png")
+
+
 if __name__ == "__main__":
     print("Figuras →", OUT)
     fig_sistema()
     fig_canal_binario()
+    fig_canal_binario_generico()
     fig_entropias()
     fig_multinivel()
     fig_jerarquia()
