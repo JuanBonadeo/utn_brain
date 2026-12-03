@@ -1019,6 +1019,67 @@ def fig_canal_binario_generico():
     save(fig, "cd-canal-binario-generico.png")
 
 
+def fig_pcm_ejercicio_2025():
+    """Los 4 gráficos del ejercicio PCM del 04/04/2025 (25 + 2 muestras, 7 dígitos, 3500 Hz)."""
+    fig, ax = canvas(8.0, 11.0)
+    x0, x1 = 0.7, 7.3
+
+    def titulo(y, t):
+        ax.text(x0 - 0.3, y, t, fontsize=11.5, weight="bold", ha="left", va="center")
+
+    # 1. señal muestreada
+    titulo(10.75, "1. Señal muestreada")
+    yb = 8.75
+    f = lambda x: yb + 0.85 + 0.45 * np.sin(1.25 * x) + 0.2 * np.sin(2.3 * x + 0.6)
+    xs = np.linspace(x0 + 0.1, x1 - 0.2, 400)
+    ax.plot(xs, f(xs), color=BLUE, lw=1.8)
+    arrow(ax, (x0, yb), (x1 + 0.2, yb), color=INK)
+    arrow(ax, (x0, yb), (x0, yb + 1.7), color=INK)
+    ax.text(x1 + 0.25, yb, "t", va="center", fontsize=10.5)
+    ax.text(x0 + 0.12, yb + 1.65, "amplitud", va="center", fontsize=9.5)
+    for x in np.arange(x0 + 0.5, x1 - 0.2, 1.1):
+        ax.plot([x, x], [yb, f(x)], color=ORANGE, lw=2)
+        ax.plot([x], [f(x)], "o", color=ORANGE, ms=5)
+    dim(ax, x0 + 1.6, x0 + 2.7, yb - 0.2, "$T_s$ = 142,86 µs", above=False)
+
+    # 2. trama
+    titulo(7.6, "2. Trama TDM: 25 muestras de información + 2 de control")
+    w, h, yt = 0.94, 0.6, 6.15
+    for k, t in enumerate(["1", "2", "3", "…", "25", "control", "control"]):
+        c = t == "control"
+        ax.add_patch(Rectangle((x0 + k * w, yt), w, h, fc=ORANGE_L if c else BLUE_L,
+                               ec=ORANGE if c else BLUE, lw=1.4))
+        ax.text(x0 + (k + 0.5) * w, yt + h / 2, t, ha="center", va="center", fontsize=10)
+    dim(ax, x0, x0 + 7 * w, yt + h + 0.2, "$T_s$ = 142,86 µs", above=True)
+    dim(ax, x0 + w, x0 + 2 * w, yt - 0.2, "$T_M$ = 5,29 µs", above=False)
+
+    # 3. una muestra
+    titulo(5.2, "3. Una muestra: 7 dígitos (PCM)")
+    yd = 3.85
+    for k, b in enumerate("1011001"):
+        ax.add_patch(Rectangle((x0 + k * w, yd), w, h, fc=GREEN_L if b == "1" else "white",
+                               ec=GREEN, lw=1.4))
+        ax.text(x0 + (k + 0.5) * w, yd + h / 2, b, ha="center", va="center", fontsize=11.5)
+    dim(ax, x0, x0 + 7 * w, yd + h + 0.18, "$T_M$ = 5,29 µs", above=True)
+    dim(ax, x0, x0 + w, yd - 0.2, "$\\tau$ = 0,756 µs", above=False)
+
+    # 4. espectro
+    titulo(2.85, "4. Espectro: ancho de banda")
+    ye, u = 0.75, 2.6
+    xf = np.linspace(0, 2.35, 500)
+    e = 1.45 * np.abs(np.sinc(xf))
+    m = xf <= 1
+    ax.fill_between(x0 + u * xf[m], ye, ye + e[m], color=BLUE_L)
+    ax.plot(x0 + u * xf, ye + e, color=BLUE, lw=1.8)
+    arrow(ax, (x0, ye), (x1 + 0.2, ye), color=INK)
+    arrow(ax, (x0, ye), (x0, ye + 1.8), color=INK)
+    ax.text(x1 + 0.25, ye, "f", va="center", fontsize=10.5)
+    dim(ax, x0, x0 + u, ye - 0.2, "$B_w$ = 1/$\\tau$ = 1323 kHz", above=False)
+    ax.set_xlim(0.2, 7.9)
+    ax.set_ylim(0.0, 11.0)
+    save(fig, "cd-pcm-ejercicio-2025.png")
+
+
 if __name__ == "__main__":
     print("Figuras →", OUT)
     fig_sistema()
@@ -1035,6 +1096,7 @@ if __name__ == "__main__":
     fig_constelacion()
     fig_pcm()
     fig_trama_tdm()
+    fig_pcm_ejercicio_2025()
     fig_espectro()
     fig_fdm_tdm_adsl()
     fig_medio_acceso()
