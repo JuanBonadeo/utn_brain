@@ -8,17 +8,21 @@
   * { box-sizing: border-box; }
   body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.35; color: #111; }
   h1 { font-size: 13pt; text-align: center; margin: 0 0 3mm; }
-  .grid { display: grid; width: calc(100% - 1mm); grid-template-columns: minmax(0,1fr) minmax(0,1fr); border-top: 1.2px solid #111; border-left: 1.2px solid #111; }
+  .grid { display: grid; width: calc(100% - 1mm); grid-template-columns: minmax(0,9fr) minmax(0,11fr); border-top: 1.2px solid #111; border-left: 1.2px solid #111; }
   .box { border-right: 1.2px solid #111; border-bottom: 1.2px solid #111; padding: 2.5mm 3.5mm 3mm; break-inside: avoid; }
   h2 { font-size: 11.5pt; margin: 0 0 1.5mm; }
   .datos { font-size: 9pt; color: #333; margin: 0 0 2mm; }
   table { border-collapse: collapse; width: 100%; }
   td { padding: 1.1mm 0; vertical-align: middle; border-bottom: .6px solid #ccc; }
   td:first-child { width: 31%; font-size: 9pt; padding-right: 2mm; }
+  td.u { font-size: 8.5pt; color: #555; text-align: right; white-space: nowrap; padding-left: 2mm; }
   tr.r td { font-weight: bold; border-bottom: none; }
   .ojo { font-size: 9pt; margin: 2mm 0 0; padding-left: 4mm; }
   .ojo li { margin-bottom: .6mm; }
   .katex { font-size: 1.05em; }
+  .canal td:first-child { width: 20%; }
+  .canal td.u { font-size: 8pt; padding-left: 1mm; }
+  .canal td .katex { font-size: 1em; }
 </style>
 </head>
 <body>
@@ -27,12 +31,12 @@
 
 <div class="box">
   <h2>1. Multinivel</h2>
-  <p class="datos">\(\mu\): niveles · \(n\): pulsos de información · \(N\): pulsos totales (con arranque y stop) · \(\tau\): duración del pulso</p>
+  <p class="datos">\(\mu\): niveles · \(n\): pulsos de información · \(N\): pulsos totales (con arranque y stop) · \(\tau\): duración del pulso [s]</p>
   <table>
-    <tr><td>Duración total</td><td>\(T = N \cdot \tau\)</td></tr>
-    <tr><td>Mensajes</td><td>\(M(T) = \mu^{n}\)</td></tr>
-    <tr><td>Información</td><td>\(I_x = n \cdot \log_2 \mu\)</td></tr>
-    <tr class="r"><td>Tasa de información</td><td>\(R = I_x / T\)</td></tr>
+    <tr><td>Duración total</td><td>\(T = N \cdot \tau\)</td><td class="u">s</td></tr>
+    <tr><td>Mensajes</td><td>\(M(T) = \mu^{n}\)</td><td class="u">mensajes</td></tr>
+    <tr><td>Información</td><td>\(I_x = n \cdot \log_2 \mu\)</td><td class="u">bit</td></tr>
+    <tr class="r"><td>Tasa de información</td><td>\(R = I_x / T\)</td><td class="u">bit/s</td></tr>
   </table>
   <ul class="ojo">
     <li>Distintos niveles: \(I_x = n_1 \log_2 \mu_1 + n_2 \log_2 \mu_2\)</li>
@@ -43,13 +47,13 @@
 
 <div class="box">
   <h2>2. Trama PCM</h2>
-  <p class="datos">\(N\): muestras totales (con las de control) · \(n\): dígitos por muestra · \(f_{max}\): frecuencia máxima</p>
+  <p class="datos">\(N\): muestras totales (con las de control) · \(n\): dígitos por muestra · \(f_{max}\): frecuencia máxima [Hz]</p>
   <table>
-    <tr><td>Muestreo</td><td>\(f_s = 2 \cdot f_{max}\)</td></tr>
-    <tr><td>Trama</td><td>\(T_s = 1 / f_s\)</td></tr>
-    <tr><td>Muestra</td><td>\(T_M = T_s / N\)</td></tr>
-    <tr><td>Dígito</td><td>\(\tau = T_M / n\)</td></tr>
-    <tr class="r"><td>Ancho de banda</td><td>\(B_w = 1 / \tau = N \cdot n \cdot 2 f_{max}\)</td></tr>
+    <tr><td>Muestreo</td><td>\(f_s = 2 \cdot f_{max}\)</td><td class="u">Hz</td></tr>
+    <tr><td>Trama</td><td>\(T_s = 1 / f_s\)</td><td class="u">s</td></tr>
+    <tr><td>Muestra</td><td>\(T_M = T_s / N\)</td><td class="u">s</td></tr>
+    <tr><td>Dígito</td><td>\(\tau = T_M / n\)</td><td class="u">s</td></tr>
+    <tr class="r"><td>Ancho de banda</td><td>\(B_w = 1 / \tau = N \cdot n \cdot 2 f_{max}\)</td><td class="u">Hz</td></tr>
   </table>
   <ul class="ojo">
     <li>La \(f_{min}\) no se usa</li>
@@ -61,27 +65,27 @@
   <h2>3. Colas M/M/1</h2>
   <p class="datos">\(\lambda\): llegadas por unidad de tiempo · \(\mu\): atenciones por unidad de tiempo</p>
   <table>
-    <tr><td>Utilización</td><td>\(\rho = \lambda / \mu\)</td></tr>
-    <tr><td>Tiempo en el sistema</td><td>\(W = 1 / (\mu - \lambda)\)</td></tr>
-    <tr><td>Tiempo en la cola</td><td>\(W_q = W - 1/\mu\)</td></tr>
-    <tr><td>Clientes en el sistema</td><td>\(L = \lambda \cdot W\)</td></tr>
-    <tr><td>Clientes en la cola</td><td>\(L_q = \lambda \cdot W_q\)</td></tr>
+    <tr><td>Utilización</td><td>\(\rho = \lambda / \mu\)</td><td class="u">—</td></tr>
+    <tr><td>Tiempo en el sistema</td><td>\(W = 1 / (\mu - \lambda)\)</td><td class="u">tiempo</td></tr>
+    <tr><td>Tiempo en la cola</td><td>\(W_q = W - 1/\mu\)</td><td class="u">tiempo</td></tr>
+    <tr><td>Clientes en el sistema</td><td>\(L = \lambda \cdot W\)</td><td class="u">clientes</td></tr>
+    <tr><td>Clientes en la cola</td><td>\(L_q = \lambda \cdot W_q\)</td><td class="u">clientes</td></tr>
   </table>
   <ul class="ojo">
-    <li>\(\lambda\) y \(\mu\) en la misma unidad</li>
+    <li>\(\lambda\) y \(\mu\) en la misma unidad: por hora dan \(W\) en horas</li>
     <li>Si \(\rho \ge 1\): inestable, no se calcula más</li>
   </ul>
 </div>
 
-<div class="box">
+<div class="box canal">
   <h2>4. Canal binario</h2>
   <p class="datos">Cada fila de la matriz suma 1 · \(H(x;y) = x \log_2 \frac{1}{x} + y \log_2 \frac{1}{y}\)</p>
   <table>
-    <tr><td>Salida</td><td>\(P(b_1) = P(a_1)P(b_1/a_1) + P(a_2)P(b_1/a_2)\)</td></tr>
-    <tr><td></td><td>\(P(b_2) = 1 - P(b_1)\)</td></tr>
-    <tr><td>Entropía de salida</td><td>\(H(B) = H(P(b_1);\,P(b_2))\)</td></tr>
-    <tr><td>Entropía del canal</td><td>\(H(B/A) = P(a_1)H(\text{fila}_1) + P(a_2)H(\text{fila}_2)\)</td></tr>
-    <tr class="r"><td>Información mutua</td><td>\(I(A,B) = H(B) - H(B/A)\)</td></tr>
+    <tr><td>Salida</td><td>\(P(b_1) = P(a_1)P(b_1/a_1) + P(a_2)P(b_1/a_2)\)</td><td class="u">—</td></tr>
+    <tr><td></td><td>\(P(b_2) = 1 - P(b_1)\)</td><td class="u">—</td></tr>
+    <tr><td>Entropía de salida</td><td>\(H(B) = H(P(b_1);\,P(b_2))\)</td><td class="u">bit/símb</td></tr>
+    <tr><td>Entropía del canal</td><td>\(H(B/A) = P(a_1)H(\text{fila}_1) + P(a_2)H(\text{fila}_2)\)</td><td class="u">bit/símb</td></tr>
+    <tr class="r"><td>Información mutua</td><td>\(I(A,B) = H(B) - H(B/A)\)</td><td class="u">bit/símb</td></tr>
   </table>
   <ul class="ojo">
     <li>Simétrico: \(H(B/A) = H(\text{fila})\)</li>
