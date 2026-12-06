@@ -46,6 +46,7 @@ MATERIAS = {
     "IYS": ("1V-QfFznBzNwUVzWgURqLYvRBMOq_Mxz4", "2° AÑO/Ingeniería y Sociedad"),
     "ING2": ("10XtuY3ND_g2iI6-PoVtc99WYugjMXoIz", "2° AÑO/Inglés II"),
     "CD":  ("1C0S_oyZCdtVUfv_EFP4pJjQrNLNSToUu", "3º AÑO/Comunicación de Datos"),
+    "PYE": ("16GOflZM7fyfR_o09aaCSVOWmZhmdQ3ee", "3º AÑO/Probabilidad y Estadística"),
     "IPP": ("1ofC3BJb8651rZIN6nvlS6nesNMhdQR3l", "Electivas/Introducción a la Práctica Profesional (IPP)"),
     "SGD": ("1rGbGb7_Vspbf98t-ggGYeP08QGIGxF9n", "Electivas/Soporte a la Gestión de Datos con Programación Visual"),
 }
