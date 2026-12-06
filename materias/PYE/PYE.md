@@ -1,6 +1,6 @@
 # Probabilidad y Estadística — Wiki
 
-> Materia de 3° (pendiente: se rinde el final). **Mesa: martes 15/12/2026.** Plan de preparación en [[plan-final-15-12]] (`estudio/final/plan-final-15-12.md`).
+> Materia de 3° (pendiente: se rinde el final). **Mesa: martes 15/12/2026.** Plan de preparación en [[plan-final-15-12]] (`estudio/final/plan-final-15-12.md`). Teoría con respuestas modelo en [[banco-preguntas-teoria]].
 >
 > **Formato del final (2023–2026):** 4 o 5 problemas, con la teoría adentro (un ejercicio de V/F o "Responda"). Casi siempre arranca con U1 (histograma o boxplot). Siempre trae una suma de v.a. (normales o TCL), y casi siempre pruebas de hipótesis de media y de proporción con la región de rechazo graficada. Piden mucho definir población, variable y parámetro. Inferencia (U5) entró en los 34 finales del Drive (2010–2026). Desde 2020, Bayes aparece poco.
 
@@ -37,3 +37,4 @@
 
 ## Log
 - 2026-12-06: alta de la materia. Se bajó el Drive de la facu a `archivo/`. A `fuentes/` se copiaron los finales 2020–2026, la teoría de finales y las tablas, y se sumó el resumen compartido (Google Doc). Se clasificaron por tema los 34 finales de práctica (2010–2026) y se armó el plan para la mesa del 15/12.
+- 2026-12-06: banco de preguntas de teoría con respuestas modelo (`estudio/final/banco-preguntas-teoria.md` + PDF). Junta la teoría de los finales 2020–2026, los *Fundamentos teóricos de Exámenes* y la *Autoevaluación* de la cátedra (50 puntos).

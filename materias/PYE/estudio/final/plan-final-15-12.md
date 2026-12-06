@@ -154,7 +154,7 @@ Cada día son dos bloques de unos 90 min: **(A)** leer el tema en el resumen y a
 - A la mañana, el simulacro: sólo los ítems de ISI.
 - A la tarde:
   1. Rehacer los ejercicios del tema que más falló en los simulacros 1 y 2.
-  2. **Lista de teoría**: escribir 3 líneas de respuesta para cada pregunta de la lista de abajo.
+  2. **Teoría** con el [banco de preguntas](banco-preguntas-teoria.md): tapar la respuesta, contestar y comparar. Las ★★★ primero.
 
 ### Lun 14 — Simulacro 3 (2025-03-11) + cierre
 - A la mañana, el simulacro, que incluye V/F. Ojo: el #4 tiene el enunciado inconsistente (12 trámites / 10).
@@ -165,6 +165,9 @@ Cada día son dos bloques de unos 90 min: **(A)** leer el tema en el resumen y a
 - 30 min de hoja de fórmulas y lista de teoría. Nada nuevo.
 
 ## Lista de teoría (por frecuencia)
+
+Las respuestas modelo están en [`banco-preguntas-teoria.md`](banco-preguntas-teoria.md) (y en PDF).
+
 1. Sucesos excluyentes vs independientes.
 2. Precisión del IC: amplitud, nivel, n, error; qué significa "95 %".
 3. Parámetro (fijo) vs estadístico (variable); estimador y su distribución.
