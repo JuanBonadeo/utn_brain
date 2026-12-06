@@ -34,7 +34,12 @@ Uniforme                                       6          5             ← en a
 
 ## Calendario
 
-Cada día son dos bloques de unos 90 min: **(A)** leer el tema en el resumen y armar las fórmulas en la hoja; **(B)** ejercicios de finales sin mirar la solución. La hoja de fórmulas se va completando día a día.
+Cada día de estudio tiene tres bloques:
+- **(A) Teoría y fórmulas, 90 min:** leer el tema en el resumen y pasar las fórmulas a la hoja, que se va completando día a día.
+- **(B) Práctica, 90 min:** ejercicios de finales viejos, sin mirar la solución.
+- **(C) Preguntas de teoría, 30 min:** las del [banco](banco-preguntas-teoria.md) que corresponden al tema del día. Tapar la respuesta, contestar y comparar.
+
+Así la teoría se va estudiando junto con cada unidad y no queda toda para el final.
 
 | Día | Tema | Peso |
 |---|---|---|
@@ -45,7 +50,7 @@ Cada día son dos bloques de unos 90 min: **(A)** leer el tema en el resumen y a
 | Jue 10 | U5 Distribuciones muestrales + intervalos de confianza | muy alto |
 | Vie 11 | U5 Pruebas de hipótesis | máximo |
 | Sáb 12 (gradu Joaco) | **Simulacro 1**: 2026-09-29 (a la mañana) | — |
-| Dom 13 | **Simulacro 2**: 2025-05-20 + teoría + repaso de errores | — |
+| Dom 13 | **Simulacro 2**: 2025-05-20 + vuelta completa al banco de teoría | — |
 | Lun 14 (licencia 14:00) | **Simulacro 3**: 2025-03-11 (a la mañana) + hoja final | — |
 | **Mar 15** | **Final** | — |
 
@@ -58,7 +63,7 @@ Cada día son dos bloques de unos 90 min: **(A)** leer el tema en el resumen y a
   - 2023-11-28 #1
   - 2023-02-14 #3a
   - 2021-05-18 #1, que tiene solución
-- **Teoría:** media vs mediana ante atípicos; CV invariante a cambios de escala; parámetro fijo vs estadístico variable.
+- **(C) Banco:** 1.1 a 1.10. Primero 1.1 ★★★ (población, variable, parámetro vs estadístico), 1.2 y 1.3.
 
 ### Lun 7 — U2 Probabilidad (rápido) + U3 discretas
 - **U2, sólo lo que entra (~40 min):**
@@ -75,7 +80,9 @@ Cada día son dos bloques de unos 90 min: **(A)** leer el tema en el resumen y a
   - 2024-03-05 #2
   - 2021-03-09 #2
   - 2021-08-24 #2: sólo la parte de la discreta; el TCL queda para el miércoles
-- **Teoría:** supuestos de la Binomial; por qué Binomial y no hipergeométrica (población grande).
+- **(C) Banco:**
+  - U2: 2.1 a 2.6. Primero 2.1 ★★★ (excluyentes vs independientes, con la prueba).
+  - U3 discretas: 3.1, 3.3, 3.4, 3.5, 3.7, 3.12 y 3.13.
 
 ### Mar 8 — U3 continuas
 - **Normal:** estandarizar, y **Normal inversa**, es decir, despejar μ, σ o un percentil. La inversa entró en 2023, 2025 y 2026.
@@ -89,7 +96,7 @@ Cada día son dos bloques de unos 90 min: **(A)** leer el tema en el resumen y a
   - 2020-12-01 #2
   - 2023-02-14 #2
   - 2021-02-24 #2
-- **Teoría:** F de la uniforme en (a+b)/2; P(X > a) = 1 − F(a); por qué el histograma de una exponencial no es simétrico.
+- **(C) Banco:** 3.2, 3.6, 3.8, 3.9, 3.10 y 3.11. Primero 3.6 (Poisson ↔ Exponencial) y 3.8 (uniforme).
 
 ### Mié 9 — U4 Sumas, combinación lineal y TCL (6 de los últimos 6 finales)
 - **Foco:**
@@ -105,7 +112,7 @@ Cada día son dos bloques de unos 90 min: **(A)** leer el tema en el resumen y a
   - 2021-03-09 #3
   - 2021-05-18 #3, con solución
   - 2020-12-15 #3
-- **Teoría:** enunciar el TCL y decir dónde lo aplicaste; Cov = 0 no implica independencia (sólo como V/F).
+- **(C) Banco:** 4.1 a 4.6. Primero 4.1 ★★★ (propiedades de E y V) y 4.4 ★★★ (TCL: enunciado y aplicación).
 - **Se saltea:** tabla conjunta y covarianza (sólo si sobra tiempo: 2020-12-15 #1).
 
 ### Jue 10 — U5a Distribuciones muestrales + intervalos de confianza
@@ -122,11 +129,7 @@ Cada día son dos bloques de unos 90 min: **(A)** leer el tema en el resumen y a
   - 2021-02-24 #3
   - 2023-11-28 #3 (distribución de x̄ + IC con χ²)
   - 2020-12-01 #4b
-- **Teoría:**
-  - Qué significa "95 % de confianza".
-  - Cómo cambia la amplitud con n y con el nivel.
-  - Cómo reducir el error.
-  - Estimador de p y su distribución.
+- **(C) Banco:** 5.1 a 5.10. Primero 5.1, 5.4 y 5.5, que son ★★★ (parámetro vs estadístico, qué significa el 95 %, amplitud y precisión).
 
 ### Vie 11 — U5b Pruebas de hipótesis (el tema que más entra)
 - **Procedimiento de 5 pasos:** H₀/H₁, estadístico y su distribución, región de rechazo **graficada**, decisión y conclusión en el contexto del problema.
@@ -145,6 +148,7 @@ Cada día son dos bloques de unos 90 min: **(A)** leer el tema en el resumen y a
   - 2024-03-05 #4
   - 2021-02-09 #3d
 - **Si sobra tiempo:** p-valor y β (2013-03-11 #3 es la prueba completa clásica).
+- **(C) Banco:** 5.11 a 5.17. Primero 5.11 ★★★ (no rechazar H₀ ≠ aceptarla) y 5.12 (los 5 pasos).
 
 ### Sáb 12 — Simulacro 1 (2026-09-29)
 - A la mañana, cronometrado, sin el resumen, con la tabla y la hoja de fórmulas si la dejan usar. Son 5 ejercicios: U1 con boxplot, Exponencial, suma de normales + Binomial, IC inverso + PH, y PH de proporción.
@@ -154,35 +158,15 @@ Cada día son dos bloques de unos 90 min: **(A)** leer el tema en el resumen y a
 - A la mañana, el simulacro: sólo los ítems de ISI.
 - A la tarde:
   1. Rehacer los ejercicios del tema que más falló en los simulacros 1 y 2.
-  2. **Teoría** con el [banco de preguntas](banco-preguntas-teoria.md): tapar la respuesta, contestar y comparar. Las ★★★ primero.
+  2. **Vuelta completa al banco**, sólo las ★★★ y ★★, tapando la respuesta. Las que no salgan, marcarlas para el lunes.
 
 ### Lun 14 — Simulacro 3 (2025-03-11) + cierre
 - A la mañana, el simulacro, que incluye V/F. Ojo: el #4 tiene el enunciado inconsistente (12 trámites / 10).
 - A las 14:00, la licencia.
-- A la noche, liviano: pasar en limpio la hoja de fórmulas, releer la lista de teoría y dormir temprano.
+- A la noche, liviano: pasar en limpio la hoja de fórmulas, repasar las preguntas del banco marcadas el domingo y leer el **Repaso exprés** del final del banco. Dormir temprano.
 
 ### Mar 15 — Final
-- 30 min de hoja de fórmulas y lista de teoría. Nada nuevo.
-
-## Lista de teoría (por frecuencia)
-
-Las respuestas modelo están en [`banco-preguntas-teoria.md`](banco-preguntas-teoria.md) (y en PDF).
-
-1. Sucesos excluyentes vs independientes.
-2. Precisión del IC: amplitud, nivel, n, error; qué significa "95 %".
-3. Parámetro (fijo) vs estadístico (variable); estimador y su distribución.
-4. TCL: enunciado, dónde se usa, suma con distribución desconocida.
-5. Relación Poisson ↔ Exponencial.
-6. Propiedades de E y V: V(X + a), V(X₁ − X₂), Y = aX + b, CV invariante a la escala.
-7. Uniforme: mediana, F((a+b)/2).
-8. Supuestos de la Binomial; Binomial vs hipergeométrica; estimador X/n.
-9. Media vs mediana: atípicos y simetría.
-10. Menos frecuentes:
-    - χ² para la varianza
-    - Cov = 0 ⇏ independencia
-    - no rechazar H₀ ≠ probarla
-    - Chebyshev
-    - P(X > a) = 1 − F(a)
+- 30 min: hoja de fórmulas y **Repaso exprés** del banco (las 12 que no pueden fallar). Nada nuevo.
 
 ## Pendiente de confirmar
 - Duración del examen y si se permite hoja de fórmulas (la tabla estadística la dan o se lleva).
