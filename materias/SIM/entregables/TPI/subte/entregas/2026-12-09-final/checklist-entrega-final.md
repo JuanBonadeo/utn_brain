@@ -44,18 +44,14 @@ momento de subirlos y después no se pueden cambiar.
 
 ### 1. Corridas (cuello de botella)
 
-**Reparto (07/12):** se corren los 4 escenarios.
-- Matías: días 7 a 18, semillas 20260929-20260940, 48 corridas. Le corresponde `TPI_Subte_Matias.zip`, que
-  trae su `LEEME.txt` y deja la salida en `corridas_peatonales_matias.csv`.
-- Juan: días 19 a 30, semillas 20260941-20260952, 48 corridas. Ya está configurado en el `.alp` del repo y
-  agrega sus filas al `corridas_peatonales.csv`.
-- Al juntar: `corridas_peatonales.csv` (las 24 del 11/11 más las 48 de Juan) más el CSV de Matías tienen que
-  dar 120 filas. Después se vuelve el experimento a la forma canónica: semilla `20260923L + index / 4` y
-  120 corridas.
+**Reparto (07/12):** Matías corre los 4 escenarios de los 24 días que faltan, en dos partes.
+- Parte 1: días 7 a 18, semillas 20260929-20260940, 48 corridas. Paquete `TPI_Subte_Matias.zip`, salida
+  `corridas_peatonales_matias.csv`.
+- Parte 2: días 19 a 30, semillas 20260941-20260952, 48 corridas, después de la parte 1. Paquete
+  `TPI_Subte_Matias_2.zip`, salida `corridas_peatonales_matias2.csv`.
+- Al juntar: las 24 filas de `corridas_peatonales.csv` más las 48 de cada parte dan 120. Después el
+  experimento del repo vuelve a su forma canónica: semilla `20260923L + index / 4` y 120 corridas.
 
-- [ ] **Decidir el alcance de las 30 réplicas.** Una tanda de 10 corridas en paralelo tarda unos 100 min.
-  - Los 4 escenarios: faltan 96 corridas, unas **16 h** de cómputo.
-  - Solo E0 contra la mejor alternativa: faltan 48 corridas, unas **8 h**.
 - [ ] Antes de producir, correr el verificador
   (`.venv/bin/python materias/SIM/entregables/TPI/subte/verificacion/verificar_modelo.py`).
 - [ ] Correr con días 7 a 30 y semillas nuevas, sin repetir los 6 días que ya están. AnyLogic se usa con la
