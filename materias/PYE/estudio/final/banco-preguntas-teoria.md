@@ -82,9 +82,11 @@ El CV es **invariante ante cambios de escala** ($y = a\,x$, con $a>0$).
 - **V/F:** "si $s_x^2 = 2$ e $y_i = 2{,}5x_i+3$, entonces $s_y^2 = 2{,}5^2+3$". Es **falsa**: $s_y^2 = 2{,}5^2\cdot 2 = 12{,}5$. La constante 3 no afecta la dispersión.
 - **V/F:** "si $Me_X = 10$, la mediana de $Y = 5X+20$ es 70". Es **verdadera**: $5\cdot 10+20 = 70$, porque una transformación creciente conserva el orden.
 
-### 1.5 Desvío estándar igual a cero
+### 1.5 ¿Hay error? "Si el desvío estándar es cero, todos los datos son cero"
 
-**Respuesta.** **Falso.** $s = 0$ significa que no hay ninguna dispersión, es decir, que **todos los datos son iguales entre sí** y por lo tanto iguales a la media. Pero ese valor común puede ser cualquiera, no necesariamente cero. Ejemplo: 5, 5, 5 tiene $s=0$.
+> Analice si hay error en la siguiente afirmación: "Si la desviación estándar de un conjunto de datos es igual a cero, entonces todos los datos son iguales a cero".
+
+**Respuesta.** **Hay error: la afirmación es falsa.** $s = 0$ significa que no hay ninguna dispersión, es decir, que **todos los datos son iguales entre sí** y por lo tanto iguales a la media. Pero ese valor común puede ser cualquiera, no necesariamente cero. Ejemplo: 5, 5, 5 tiene $s=0$.
 
 ### 1.6 ¿Alcanzan los datos para la media combinada?
 
