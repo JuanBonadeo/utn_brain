@@ -54,7 +54,7 @@
 |---|---|---|
 | Media | $\bar x = \frac{1}{n}\sum x_i$; agrupados: $\bar x = \frac{1}{n}\sum x_k\, n_k$, con $x_k$ = **punto medio** del intervalo | **Sensible** a valores extremos. Poblacional: $\mu$ |
 | Mediana $\tilde x$ | Menor valor que acumula al menos el 50 %. Con $n$ impar, el dato central; con $n$ par, el promedio de los dos centrales | **No sensible** a extremos. En una tabla, se busca en $F_k$ dónde se pasa de 0,5 |
-| Moda | Valor (o intervalo) de mayor frecuencia | Puede no existir o haber varias. **Única que sirve para variables cualitativas** |
+| Moda $\hat x$ | Valor (o intervalo) de mayor frecuencia | La cátedra la anota $\hat x$. Puede no existir o haber varias. **Única que sirve para variables cualitativas** |
 | Cuartiles $q_1, q_2, q_3$ | Menores valores que acumulan al menos el 25 %, 50 % y 75 % | $q_2 = \tilde x = p_{50}$ |
 
 **Forma de la distribución**
@@ -62,6 +62,7 @@
 - **Asimétrica a derecha** (cola hacia los valores altos): moda < mediana < media.
 - **Asimétrica a izquierda:** media < mediana < moda.
 - El lado de la asimetría lo marca **la cola**, no el pico. La media se corre hacia la cola porque es sensible a los extremos.
+- Regla rápida: **media > mediana → asimétrica a derecha**; media < mediana → asimétrica a izquierda. Lo confirma el gráfico del *Material Teórico 2023* (p. 25, `archivo/Material de Cursado/1 - Tratamiento de datos/`): pico a la izquierda, cola a la derecha y, de izquierda a derecha, $\hat x < \tilde x < \bar x$.
 
 **Medidas de dispersión**
 
