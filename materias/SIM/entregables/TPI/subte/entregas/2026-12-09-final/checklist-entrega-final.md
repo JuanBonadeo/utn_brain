@@ -44,11 +44,18 @@ momento de subirlos y después no se pueden cambiar.
 
 ### 1. Corridas (cuello de botella)
 
-**Reparto (07/12):** Matías corre en una sola tanda los 4 escenarios de los 24 días que faltan.
-- Días 7 a 30, semillas 20260929-20260952, 96 corridas, unas 16 h. Paquete `TPI_Subte_Matias_Completo.zip`
-  (reemplaza a los dos paquetes anteriores, que eran por partes). Salida: `corridas_peatonales_matias.csv`.
-- Al juntar: las 24 filas de `corridas_peatonales.csv` más las 96 de Matías dan 120. Después el experimento
-  del repo vuelve a su forma canónica: semilla `20260923L + index / 4` y 120 corridas.
+**Decisión (07/12): la comparación principal es E0 contra E1, con 30 pares.** La consigna pide el test de
+medias de "ambos escenarios". E3 y E13 quedan como exploratorios con los 6 días del 11/11. Bonferroni pasa a
+k = 3 (tres primarias, una comparación).
+- Matías corre los días 7 a 30 de E0 y E1: semillas 20260929-20260952, 48 corridas, unas 8 h. Paquete
+  `TPI_Subte_Matias_E0E1.zip`, que reemplaza a los anteriores. Salida: `corridas_peatonales_matias.csv`.
+- Al juntar: las 24 filas de `corridas_peatonales.csv` más las 48 de Matías dan 72 corridas (30 E0, 30 E1,
+  6 E3 y 6 E13).
+- Con AnyLogic cerrado, el experimento del repo pasa a reproducir las 72 corridas en un solo
+  experimento: semilla `index < 24 ? 20260923L + index / 4 : 20260929L + (index - 24) / 2`, y validación
+  rápida solo si `index < 24 && index % 4 >= 2`. Ajustar el verificador.
+- Hay que adaptar `analisis_corridas.py` y `resultados_informe.py` para que tomen k = 3, n = 30 para E1 y
+  6 para E3 y E13, y que estas dos sean descriptivas.
 
 - [ ] Antes de producir, correr el verificador
   (`.venv/bin/python materias/SIM/entregables/TPI/subte/verificacion/verificar_modelo.py`).
