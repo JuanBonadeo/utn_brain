@@ -10,8 +10,8 @@ Cuaderno de NotebookLM: **PyE — Final 15/12**.
 2. Dejá tildada **sólo su fuente** en el panel de fuentes. Si quedan todas tildadas, el podcast mezcla temas.
 3. En *Audio Overview*, tocá **Personalizar**:
    - idioma: **español**;
-   - formato: **Análisis en profundidad**;
-   - duración: **más larga**;
+   - formato: **Análisis detallado**;
+   - duración: **Predeterminada** (la versión actual sólo ofrece Corta y Predeterminada);
    - en el cuadro de texto, pegá el prompt del episodio (abajo).
 4. Generalo.
 
