@@ -5,7 +5,7 @@
 - Lectura base: el resumen del Google Doc ([`fuentes/resumen-pye-gdoc.docx`](../../fuentes/resumen-pye-gdoc.docx)), que sigue el mismo orden de unidades.
 - Finales: [`fuentes/finales/`](../../fuentes/finales/) (2020–2026 y teoría). Los de 2010–2018 están en `archivo/Examenes/Finales/Práctica/`.
 - Tablas (normal, t, χ²): [`fuentes/tablas/`](../../fuentes/tablas/).
-- Los finales **2021-05-18, 2021-08-24, 2021-09-28 y 2021-11-16 tienen solución**. Sirven para autocorregirte mientras practicás.
+- Los finales **2021-05-18, 2021-08-24, 2021-09-28 y 2021-11-16 tienen solución**, pero **no es de la cátedra**: son los exámenes resueltos de una alumna y tienen errores. Sirven como referencia para autocorregirte, no como respuesta modelo.
 
 ## Qué entra (frecuencia en finales)
 

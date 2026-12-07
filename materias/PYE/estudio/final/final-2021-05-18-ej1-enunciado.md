@@ -54,4 +54,4 @@ No están en el final original. Se agregan para practicar lo que piden los final
 | $(116 ; 122]$ | | 13 | | | | | |
 | **Total** | | **100** | | | | | |
 
-Este final tiene **resolución oficial de la cátedra** (`fuentes/finales/2021/PyE - Final y Solucion - 2021-05-18/`). Mirala recién cuando termines.
+La carpeta `fuentes/finales/2021/PyE - Final y Solucion - 2021-05-18/` trae una "solución", pero **no es de la cátedra**: es el examen resuelto de una alumna y tiene errores (por ejemplo, en el a) dice que los datos son de una población). Sirve sólo como referencia.
