@@ -43,6 +43,16 @@ momento de subirlos y después no se pueden cambiar.
 ## Checklist (en orden, porque cada paso usa el anterior)
 
 ### 1. Corridas (cuello de botella)
+
+**Reparto (07/12):** se corren los 4 escenarios.
+- Matías: días 7 a 18, semillas 20260929-20260940, 48 corridas. Le corresponde `TPI_Subte_Matias.zip`, que
+  trae su `LEEME.txt` y deja la salida en `corridas_peatonales_matias.csv`.
+- Juan: días 19 a 30, semillas 20260941-20260952, 48 corridas. Ya está configurado en el `.alp` del repo y
+  agrega sus filas al `corridas_peatonales.csv`.
+- Al juntar: `corridas_peatonales.csv` (las 24 del 11/11 más las 48 de Juan) más el CSV de Matías tienen que
+  dar 120 filas. Después se vuelve el experimento a la forma canónica: semilla `20260923L + index / 4` y
+  120 corridas.
+
 - [ ] **Decidir el alcance de las 30 réplicas.** Una tanda de 10 corridas en paralelo tarda unos 100 min.
   - Los 4 escenarios: faltan 96 corridas, unas **16 h** de cómputo.
   - Solo E0 contra la mejor alternativa: faltan 48 corridas, unas **8 h**.
@@ -69,15 +79,18 @@ momento de subirlos y después no se pueden cambiar.
   tiene que llevar a los dos integrantes.
 
 ### 4. Diapositivas en Google Slides
-- [ ] Partir de `TPI_Subte_Defensa.pptx` (3 min): actualizar los números con 30 réplicas, importarlo a Google
+- [x] Armar `TPI_Subte_Final.pptx` (`node scripts/sim/subte-final-pptx.js`) con 8 diapositivas, en el orden de la consigna.
+- [ ] Regenerarlo con las 30 réplicas, escribir `RECOMENDACION` y `LECTURA_TEST` en el script, importarlo a Google
   Slides y revisar que fuentes y figuras no se hayan corrido.
+- [ ] Sacar una captura del modelo corriendo (`PeatonalFranjaVisualE0`) y guardarla como `materias/SIM/figs/tpi-subte-modelo-espacial.png`.
+  Va en la diapositiva 3.
 - [ ] Verificar que estén los 9 puntos: caso, sistema real, modelo, indicadores, E0, alternativas,
   indicadores por escenario, test de medias (IC apareado más Bonferroni) y conclusiones.
 - [ ] Ese archivo es el que se sube al formulario. Una vez subido, no se edita más.
 
 ### 5. Guion y video
-- [ ] Escribir el guion final con un objetivo de **2:45** y medirlo con `scripts/guion-timing.py`.
-  Repartir el texto entre los dos.
+- [x] Guion final `17-guion-final.md`: 2:35 hablado, repartido entre los dos.
+- [ ] Completar los corchetes con las 30 réplicas y volver a medir.
 - [ ] Ensayar una vez cronometrando. Si el tramo en vivo de AnyLogic no entra, reemplazarlo por una captura.
 - [ ] Grabar en Meet con las dos cámaras, presentando el Google Slides, **en una sola toma y sin cortes**.
   Si sale mal, se graba de nuevo. No se edita.
