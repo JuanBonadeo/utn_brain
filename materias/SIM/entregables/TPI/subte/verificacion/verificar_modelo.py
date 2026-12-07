@@ -624,7 +624,17 @@ for name,(runs,modo,archivo,final) in {'PeatonalCorridasApareadas':('40','true',
                                        'PeatonalCorridasDemo':('6','false','"corridas_peatonales_demo.csv"','900')}.items():
  e=pvs[name]
  assert e.get('ActiveObjectClassId')==ped.findtext('Id')
- assert e.findtext('UseFreeformParameters')=='true' and e.findtext('NumberOfRuns')==runs
+ free0={ped_param_ids[x.findtext('Id')]:x.findtext('Expression/Code') for x in e.findall('FreeformParamValue')}
+ if name=='PeatonalCorridasApareadas':
+  # Producción por bloques (2026-12-07): 30 días = semillas 20260923-20260952. Cada máquina corre un bloque de días
+  # completos (4 escenarios por día) dentro de ese rango, con su propio CSV de salida.
+  import re as _re
+  _m=_re.fullmatch(r'(\d{8})L \+ index / 4', free0['semillaPed'] or '')
+  assert _m, free0['semillaPed']
+  _base,_runs=int(_m.group(1)),int(e.findtext('NumberOfRuns'))
+  assert _runs%4==0 and 20260923<=_base and _base+_runs//4-1<=20260952, (_base,_runs)
+  assert _re.fullmatch(r'"corridas_peatonales(_[a-z]+)?\.csv"', free0['archivoSalidaPed'] or ''), free0['archivoSalidaPed']
+ assert e.findtext('UseFreeformParameters')=='true' and (name=='PeatonalCorridasApareadas' or e.findtext('NumberOfRuns')==runs)
  # Apareadas en paralelo (2026-11-09): 10 días x 4 escenarios = n0 del procedimiento secuencial. Es seguro porque cada
  # fuente de azar tiene su generador (lo único static es la constante posesPed del pasajero) y la escritura de los CSV
  # está sincronizada.
@@ -633,14 +643,14 @@ for name,(runs,modo,archivo,final) in {'PeatonalCorridasApareadas':('40','true',
  free={ped_param_ids[x.findtext('Id')]:x.findtext('Expression/Code') for x in e.findall('FreeformParamValue')}
  assert set(free)==set(ped_param_ids.values())
  # Apareadas (2026-11-04): 4 escenarios por día (index % 4 = E0, E1, E3, E13) con el mismo día SBASE y la misma semilla.
- assert free['semillaPed']==('20260923L + index / 4' if name=='PeatonalCorridasApareadas' else '20260923L + index / 2')
+ assert name=='PeatonalCorridasApareadas' or free['semillaPed']=='20260923L + index / 2'
  assert free['molinetesOperativosPed']=='index % 2 == 0 ? 20 : 22'
  # Día hábil real (perfil SBASE y llegadas reales del Roca de ese día, Trenes Argentinos) y carga Poisson; el atraso
  # uniforme queda en 0 (sólo para sensibilidad, con el horario oficial).
  nuevos={k:free[k] for k in ('diaSbasePed','atrasoMaxRocaSeg','cargaTrenPoissonPed','llegadasRealesPed')}
  assert nuevos==({'diaSbasePed':'-2','atrasoMaxRocaSeg':'0','cargaTrenPoissonPed':'true','llegadasRealesPed':'true'} if name=='PeatonalCorridasApareadas'
                  else {'diaSbasePed':None,'atrasoMaxRocaSeg':None,'cargaTrenPoissonPed':None,'llegadasRealesPed':None}), (name,nuevos)
- assert free['modoFranjaPed']==modo and free['archivoSalidaPed']==archivo
+ assert free['modoFranjaPed']==modo and (name=='PeatonalCorridasApareadas' or free['archivoSalidaPed']==archivo)
  calib={k:free[k] for k in ('proporcionRocaPed','demoraAccesoRocaSeg','duracionDescargaSeg','servicioPedSeg','servicioMinPedSeg','servicioMaxPedSeg')}
  if name=='PeatonalCorridasApareadas':
   # Escenario intermedio (T3.4, 2026-10-05): rangos de la §5 del plan; demora con D = 85 m (OpenStreetMap) y h = 5 m.

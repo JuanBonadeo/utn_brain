@@ -48194,7 +48194,7 @@ figurasPed.add(figura);]]></StartupCode>
 					<Z>0</Z>
 					<Rotation>0.0</Rotation>
 					<Color>-12490271</Color>
-					<Text><![CDATA[Subte Constitución - 10 días x 4 escenarios (E0, E1, E3, E13), día SBASE sorteado, en paralelo]]></Text>
+					<Text><![CDATA[Bloque Juan - días 19 a 30 (semillas 20260941-20260952) x 4 escenarios (E0, E1, E3, E13), en paralelo (E0, E1, E3, E13), día SBASE sorteado, en paralelo]]></Text>
 					<Font>
 						<Name>SansSerif</Name>
 						<Size>24</Size>
@@ -48206,7 +48206,7 @@ figurasPed.add(figura);]]></StartupCode>
 
 			<AllowParallelEvaluations>true</AllowParallelEvaluations>
 			<UseFreeformParameters>true</UseFreeformParameters>
-			<NumberOfRuns>40</NumberOfRuns>
+			<NumberOfRuns>48</NumberOfRuns>
 			<FreeformParamValue>	
 				<Id>1791000000007</Id>
 			</FreeformParamValue>
@@ -48237,7 +48237,7 @@ figurasPed.add(figura);]]></StartupCode>
 			<FreeformParamValue>	
 				<Id>1791000000179</Id>
 				<Expression Class="CodeValue">
-					<Code><![CDATA[20260923L + index / 4]]></Code>
+					<Code><![CDATA[20260941L + index / 4]]></Code>
 				</Expression>
 			</FreeformParamValue>
 			<FreeformParamValue>	
@@ -48476,7 +48476,7 @@ figurasPed.add(figura);]]></StartupCode>
 			</ModelTimeProperties>
 			<PresentationProperties>
 				<EnableZoomAndPanning>false</EnableZoomAndPanning>
-				<Title><![CDATA[Subte Constitución - 10 días x 4 escenarios (E0, E1, E3, E13), día SBASE sorteado, en paralelo]]></Title>
+				<Title><![CDATA[Bloque Juan - días 19 a 30 (semillas 20260941-20260952) x 4 escenarios (E0, E1, E3, E13), en paralelo (E0, E1, E3, E13), día SBASE sorteado, en paralelo]]></Title>
 				<EnableDeveloperPanel>true</EnableDeveloperPanel>
 				<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
 			</PresentationProperties>
