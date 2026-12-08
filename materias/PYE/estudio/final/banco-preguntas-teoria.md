@@ -204,6 +204,76 @@ $A$ y $B$ son **independientes** si y sólo si se cumple cualquiera de estas con
   $$P(M_i\mid D) = \frac{P(M_i)\,P(D\mid M_i)}{\sum_j P(M_j)\,P(D\mid M_j)}.$$
   El denominador es $P(D)$, que sale del teorema de la probabilidad total.
 
+### 2.7 ★ Definición de probabilidad: clásica, frecuencial y propiedades
+
+**Respuesta.**
+- **Clásica (Laplace):** si los resultados de $S$ son finitos e **igualmente posibles**, $P(A) = \dfrac{\text{casos favorables}}{\text{casos posibles}}$. Se asigna **a priori**, sin hacer la experiencia. Es restrictiva: no sirve si los resultados no son equiprobables.
+- **Frecuencial:** $P(A)$ es el valor al que tiende la **frecuencia relativa** $f_A = n_A/n$ cuando la experiencia se repite indefinidamente. Es la proporción de veces que ocurriría $A$ en "infinitas" repeticiones.
+- Las propiedades de la frecuencia relativa pasan a la probabilidad:
+  1. $0 \le P(A) \le 1$
+  2. $P(S) = 1$
+  3. Si $A$ y $B$ son excluyentes, $P(A\cup B) = P(A) + P(B)$
+- De ellas se deducen:
+  - $P(\varnothing) = 0$
+  - $P(\bar A) = 1 - P(A)$
+  - si $A \subseteq B$, entonces $P(A) \le P(B)$
+  - $P(A\cup B) = P(A) + P(B) - P(A\cap B)$
+
+**Prueba de la regla de la suma general.** Se escribe $A\cup B$ como unión de excluyentes: $A\cup B = A \cup (\bar A\cap B)$. Entonces $P(A\cup B) = P(A) + P(\bar A\cap B)$. Como $B = (A\cap B)\cup(\bar A\cap B)$, también excluyentes, $P(\bar A\cap B) = P(B) - P(A\cap B)$. Reemplazando queda $P(A\cup B) = P(A)+P(B)-P(A\cap B)$.
+
+### 2.8 ★★ Partición y teorema de la probabilidad total (con prueba)
+
+**Respuesta.** $A_1, A_2, \dots, A_n$ forman una **partición** de $S$ si:
+1. $A_1 \cup A_2 \cup \dots \cup A_n = S$: cubren todo el espacio muestral;
+2. $A_i \cap A_j = \varnothing$ para $i \ne j$: son excluyentes de a pares;
+3. $P(A_i) > 0$ para todo $i$.
+
+**Teorema.** Si $A_1,\dots,A_n$ es una partición de $S$ y $B$ es un suceso cualquiera,
+$$P(B) = \sum_{i=1}^{n} P(A_i)\,P(B\mid A_i).$$
+
+**Prueba.**
+1. $B = B\cap S = B\cap(A_1\cup\dots\cup A_n) = (B\cap A_1)\cup\dots\cup(B\cap A_n)$.
+2. Los $B\cap A_i$ son excluyentes de a pares, porque los $A_i$ lo son. Entonces $P(B) = \sum P(B\cap A_i)$.
+3. Por la regla del producto, $P(B\cap A_i) = P(A_i)\,P(B\mid A_i)$, y queda la fórmula.
+
+**Interpretación.** $P(B)$ es un promedio ponderado de las $P(B\mid A_i)$, con pesos $P(A_i)$. Ejemplo de la cátedra: el porcentaje de desocupados de una provincia sale de los porcentajes de cada región, pesados por la población de cada región.
+
+> En el final, **verificar la partición** antes de aplicar el teorema: que las causas sean excluyentes y sumen 1.
+
+### 2.9 ★★ Teorema de Bayes (con prueba)
+
+**Respuesta.** Con $A_1,\dots,A_n$ partición de $S$ y $P(B)>0$:
+$$P(A_k\mid B) = \frac{P(A_k)\,P(B\mid A_k)}{\sum_{i=1}^{n} P(A_i)\,P(B\mid A_i)}.$$
+
+**Prueba.** Por definición de probabilidad condicional, $P(A_k\mid B) = \dfrac{P(A_k\cap B)}{P(B)}$. El numerador, por la regla del producto, es $P(A_k)\,P(B\mid A_k)$. El denominador, por el teorema de la probabilidad total, es $\sum P(A_i)\,P(B\mid A_i)$.
+
+**Interpretación.** Permite "dar vuelta" la condicional: se conocen $P(B\mid A_i)$ (cómo se comporta cada causa) y se obtiene $P(A_k\mid B)$ (qué causa es más probable, sabiendo que se observó $B$). Actualiza la probabilidad **a priori** $P(A_k)$ y da la **a posteriori** $P(A_k\mid B)$ (ver 2.6).
+
+### 2.10 ★ Si A y B son independientes, también lo son A y $\bar B$ (con prueba)
+
+**Respuesta.** La cátedra propone probarlo para $A$ y $\bar B$, $\bar A$ y $B$, y $\bar A$ y $\bar B$.
+
+**Prueba para $A$ y $\bar B$.**
+1. $A = (A\cap B)\cup(A\cap\bar B)$, con los dos sucesos excluyentes. Entonces $P(A\cap\bar B) = P(A) - P(A\cap B)$.
+2. Por independencia, $P(A\cap B) = P(A)P(B)$, así que $P(A\cap\bar B) = P(A) - P(A)P(B) = P(A)\,[1-P(B)]$.
+3. Como $1 - P(B) = P(\bar B)$, queda $P(A\cap\bar B) = P(A)\,P(\bar B)$: son independientes.
+
+Para $\bar A$ y $\bar B$ se aplica dos veces el mismo resultado: de $A$, $B$ independientes sale $A$, $\bar B$; y de ahí, $\bar A$, $\bar B$.
+
+**Intuición.** Si saber que ocurrió $B$ no cambia la probabilidad de $A$, saber que **no** ocurrió tampoco la cambia.
+
+### 2.11 ★ Confiabilidad de sistemas en serie y en paralelo
+
+**Respuesta.** Sea $F_i$ el suceso "la componente $i$ funciona", con las componentes funcionando **en forma independiente** (el funcionamiento de una no influye en el de la otra).
+- **Serie:** el sistema funciona si funcionan **todas**:
+  $$P(\text{sistema}) = P(F_1\cap F_2) = P(F_1)\,P(F_2).$$
+- **Paralelo:** el sistema funciona si funciona **al menos una**:
+  $$P(\text{sistema}) = P(F_1\cup F_2) = 1 - P(\bar F_1\cap\bar F_2) = 1 - P(\bar F_1)\,P(\bar F_2).$$
+
+El paso del paralelo usa De Morgan ($\overline{F_1\cup F_2} = \bar F_1\cap\bar F_2$) y la 2.10: si $F_1$ y $F_2$ son independientes, también lo son sus complementos.
+
+> En serie la confiabilidad del sistema es **menor** que la de cada componente; en paralelo es **mayor**. Hay que **nombrar el supuesto de independencia**: sin él no se puede multiplicar.
+
 ---
 
 ## Unidad 3 — Variables aleatorias y sus distribuciones

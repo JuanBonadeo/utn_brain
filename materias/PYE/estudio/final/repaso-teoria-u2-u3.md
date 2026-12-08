@@ -8,6 +8,10 @@ Orden: de lo que más toman a lo que menos. Si el tiempo no da, cortá después 
 
 **2.1** Defina sucesos excluyentes y sucesos independientes. Demuestre que dos sucesos excluyentes con probabilidades positivas no pueden ser independientes.
 
+**2.8** Defina partición del espacio muestral. Enuncie y demuestre el teorema de la probabilidad total.
+
+**2.9** Enuncie y demuestre el teorema de Bayes. ¿Qué permite calcular?
+
 **3.4** Enuncie las hipótesis del modelo binomial. Dé $E(X)$ y $V(X)$ e interprételas en un ejemplo. ¿Por qué, con $n$ grande, se puede aproximar la binomial por una normal?
 
 **3.6** Explique la relación entre la distribución de Poisson y la exponencial. ¿Qué tienen en común sus parámetros? Justifique con la probabilidad de que no ocurra ningún evento en $(0,t)$.
@@ -24,6 +28,12 @@ Orden: de lo que más toman a lo que menos. Si el tiempo no da, cortá después 
 ## Ronda 2 — Aparecen a veces (★)
 
 **2.2** Defina probabilidad condicional. Dé tres formas equivalentes de expresar que $A$ y $B$ son independientes.
+
+**2.7** Compare la definición clásica (Laplace) y la frecuencial de probabilidad. ¿Qué propiedades cumple la probabilidad? Demuestre $P(A\cup B) = P(A)+P(B)-P(A\cap B)$.
+
+**2.10** Demuestre que si $A$ y $B$ son independientes, también lo son $A$ y $\bar B$.
+
+**2.11** ¿Cómo se calcula la confiabilidad de un sistema de dos componentes en serie y en paralelo? ¿Qué supuesto hace falta?
 
 **3.2** ¿Qué condiciones cumple una función de densidad? ¿Qué significan $E(X)$ y $V(X)$ para una variable continua? ¿Puede $f(x)$ valer más que 1?
 
