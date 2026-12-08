@@ -1,0 +1,64 @@
+# PyE — Errores frecuentes (final 15/12)
+
+Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cada sesión. **Repasar antes de cada tanda y el día del final.**
+
+`×N` = cantidad de veces que apareció.
+
+## 🔴 Los que más se repiten
+
+| # | Error | Veces | Corrección |
+|---|---|---|---|
+| 1 | **Falta la conclusión en palabras** | ×4 | Cada ítem cierra con una frase: "La probabilidad de que … es 0,9247." |
+| 2 | **Faltan los supuestos de la binomial** | ×2 | Escribir los "ya que": dos resultados, $\pi$ constante (y de dónde sale), independencia, $n$ fijo. |
+| 3 | **Variable con $n$ o $t$ genérico cuando el enunciado lo fija** | ×2 | Si son 20 impresoras: $Y$ = cantidad, *de las 20*, … y $Y \sim B(n=20;\ \pi)$. Sin $Y_n$. |
+| 4 | **Evento impreciso en la definición** | ×2 | Falta "antes de", "menos de", "más de". "Atendidos en 3,5 min" ≠ "atendidos en **menos de** 3,5 min". |
+| 5 | **λ: escala, unidad o confusión con la media** | ×3 | $\lambda$ se escala al intervalo ($\lambda t$). Es una **tasa** (por minuto), no un tiempo. Si la media del tiempo es 5 min → $\lambda = 1/5 = 0{,}2$ por min, no 5. |
+| 6 | **Letras mezcladas** | ×3 | $E(X)$ cuando la variable es $T$; $P(A_1)$ por $P(A\mid V_1)$; $T$ mayúscula (v.a.) vs $t$ minúscula (longitud del intervalo): que se distingan en la letra. |
+
+## Notación y definiciones
+
+- Definir sucesos/variables como "Prob de …" → se define el **suceso** o la **variable**, no la probabilidad.
+- El parámetro de la Poisson es $\lambda t$: escribir $X_t \sim P(\lambda t = 0{,}2\,t)$, no "$P(\lambda = 0{,}2\,t)$".
+- Paralelo: el sistema funciona si funciona **alguno** → unión ($\cup$), no intersección.
+
+## Traducción del enunciado
+
+- "a lo sumo $k$" → $\le k$ (se escribió $\ge$ una vez).
+- "al menos $k$" → $1 - P(\le k-1)$: **mostrar el paso del complemento**.
+- Leer bien el contexto: "10 min de descanso" era uno por día, no por hora.
+
+## Condicionales (U2)
+
+- $P(V_3\mid \bar A) \ne 1 - P(V_3\mid A)$. Lo que está detrás de la barra define el universo; el complemento es de lo que está **delante**: $P(\bar V_3\mid A) = 1 - P(V_3\mid A)$.
+- Para comparar, $P(C\mid E)$ va contra $P(C\mid \bar E)$, no contra $P(\bar C\mid E)$.
+- Verificación de independencia: escribir los números ($0{,}80 \ne 0{,}756$), no sólo "no cumple".
+
+## Continuas
+
+- En una continua $P(X<x) = P(X\le x)$: **nada de 999**.
+- Inversa: identificar la cola. "Reemplaza a lo sumo el 5 %" → $P(X < t) = 0{,}05$ (cola **izquierda**), no $P(Z > x) = 0{,}05$.
+- El resultado de la inversa sale en la unidad de la variable (horas → horas).
+- Redondear hacia el lado que **cumple** la condición: garantía 1088,79 h → **1088 h**.
+
+## Calculadora
+
+- **Punto decimal**, no coma (la coma rompió $\pi = 0{,}05$ y $\lambda = 0{,}1$).
+- Verificar los parámetros que repite la línea del resultado.
+- En la web que usamos, **Exp toma la media** (5), no la tasa. Ante la duda, control de razonabilidad o calcular $1 - e^{-\lambda t}$ a mano.
+
+## Hábitos
+
+- Arrastrar **4 decimales** (0,5034, no 0,503), sobre todo si el resultado se reutiliza como $\pi$ en otro ítem.
+- No calcular lo que no se pide (V, σ) en el final: tiempo perdido y riesgo de errores.
+
+## Checklist antes de entregar cada ítem
+
+1. ¿Variable definida con palabras, unidad y $n$/$t$ concretos?
+2. ¿Distribución con **parámetros** y supuestos ("ya que")?
+3. ¿La frase del enunciado está bien traducida (≤, ≥, complemento)?
+4. ¿4 decimales?
+5. ¿Conclusión en palabras?
+
+## Log
+
+- 2026-12-08: creado con los errores de U2 (lun 7) y U3 discretas/continuas (mar 8).
