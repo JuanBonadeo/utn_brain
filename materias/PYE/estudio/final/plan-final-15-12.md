@@ -45,7 +45,7 @@ Así la teoría se va estudiando junto con cada unidad y no queda toda para el f
 |---|---|---|
 | Dom 6 | U1 Tratamiento de datos + definiciones | alto |
 | Lun 7 (feriado) | U2 Probabilidad (rápido) + U3 discretas | alto |
-| Mar 8 (feriado) | U3 continuas | alto |
+| Mar 8 (feriado) | U3 discretas (mañana) + U3 continuas (tarde) | alto |
 | Mié 9 | U4 Sumas de v.a., combinación lineal, TCL | muy alto |
 | Jue 10 | U5 Distribuciones muestrales + intervalos de confianza | muy alto |
 | Vie 11 | U5 Pruebas de hipótesis | máximo |
@@ -84,17 +84,32 @@ Así la teoría se va estudiando junto con cada unidad y no queda toda para el f
   - U2: 2.1 a 2.6. Primero 2.1 ★★★ (excluyentes vs independientes, con la prueba).
   - U3 discretas: 3.1, 3.3, 3.4, 3.5, 3.7, 3.12 y 3.13.
 
-### Mar 8 — U3 continuas
+- **Estado al cierre (Lun 7, 21:40):** U1 se terminó a la mañana. U2 quedó hecha de más: 5 ejercicios (2021-09-28 #1, 2024-03-05 #1, 2021-08-24 #1, 2012-02-22 #1 y serie/paralelo de 2016-03-10 #1 y 2016-08-16 #2) y la teoría leída. **U3 discretas no se empezó**: pasa a la mañana del martes. Pendientes: banco U2 2.1–2.6 y banco U1 1.1–1.10 (este último va a la vuelta del Dom 13).
+
+### Mar 8 — U3 discretas (mañana) + U3 continuas (tarde)
+Día completo de feriado. Las continuas se recortan a lo que más entra.
+
+**Mañana — U3 discretas (~3 h)**
+- **(A) Teoría, 20 min:** `Material teórico V.A.D 2023.pdf` (en `archivo/…/3 - Variables aleatorias…/`), pp. 7–9 (Binomial y sus supuestos) y 12–13 (Poisson y cambio de escala). Hoja: [u3-discretas-sprint](u3-discretas-sprint.md).
+- **(B) Ejercicios, en este orden:**
+  1. 2024-03-05 #2 (Poisson, cambio de escala): está en el sprint.
+  2. 2021-09-28 #2 (Poisson → Binomial): está en el sprint.
+  3. 2020-12-15 #2
+  4. 2021-03-09 #2
+  5. 2021-08-24 #2: E y V de la v.a. dada por tabla y el b) (Binomial). El a) es TCL y queda para el miércoles.
+- **(C) Banco, 30 min:** U2 2.1 ★★★ a 2.6 y U3 discretas 3.1, 3.3, 3.4, 3.5, 3.7, 3.12 y 3.13.
+
+**Tarde — U3 continuas (~3 h)**
 - **Normal:** estandarizar, y **Normal inversa**, es decir, despejar μ, σ o un percentil. La inversa entró en 2023, 2025 y 2026.
 - **Exponencial:** relación con Poisson (tiempo entre eventos) y falta de memoria.
 - **Uniforme:** E y V; sacar a y b desde la media y la varianza.
 - **Cadena típica:** Normal o Exponencial da una p, y con esa p se arma una Binomial con n piezas.
-- **Ejercicios:**
+- **Ejercicios** (los primeros cuatro son obligatorios; el resto, si sobra tiempo):
   - 2023-02-14 #1a
   - 2021-03-09 #1
-  - 2021-05-18 #2, con solución
   - 2020-12-01 #2
   - 2023-02-14 #2
+  - 2021-05-18 #2 (la solución es de una alumna)
   - 2021-02-24 #2
 - **(C) Banco:** 3.2, 3.6, 3.8, 3.9, 3.10 y 3.11. Primero 3.6 (Poisson ↔ Exponencial) y 3.8 (uniforme).
 
