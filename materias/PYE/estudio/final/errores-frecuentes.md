@@ -13,7 +13,7 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 | 3 | **Variable con $n$ o $t$ genérico cuando el enunciado lo fija** | ×2 | Si son 20 impresoras: $Y$ = cantidad, *de las 20*, … y $Y \sim B(n=20;\ \pi)$. Sin $Y_n$. |
 | 4 | **Evento impreciso en la definición** | ×2 | Falta "antes de", "menos de", "más de". "Atendidos en 3,5 min" ≠ "atendidos en **menos de** 3,5 min". |
 | 5 | **λ: escala, unidad o confusión con la media** | ×3 | $\lambda$ se escala al intervalo ($\lambda t$). Es una **tasa** (por minuto), no un tiempo. Si la media del tiempo es 5 min → $\lambda = 1/5 = 0{,}2$ por min, no 5. |
-| 6 | **Letras mezcladas** | ×3 | $E(X)$ cuando la variable es $T$; $P(A_1)$ por $P(A\mid V_1)$; $T$ mayúscula (v.a.) vs $t$ minúscula (longitud del intervalo): que se distingan en la letra. |
+| 6 | **Letras mezcladas** | ×4 | $E(X)$ cuando la variable es $T$; $P(A_1)$ por $P(A\mid V_1)$; $T$ mayúscula (v.a.) vs $t$ minúscula (longitud del intervalo): que se distingan en la letra; $P(Z < 240\text{ mm})$: **240 es un valor de $X$**, $Z$ no tiene unidades → $P(Z < z) = 0{,}10$. |
 
 ## Notación y definiciones
 
@@ -39,6 +39,9 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 - Inversa: identificar la cola. "Reemplaza a lo sumo el 5 %" → $P(X < t) = 0{,}05$ (cola **izquierda**), no $P(Z > x) = 0{,}05$.
 - El resultado de la inversa sale en la unidad de la variable (horas → horas).
 - Redondear hacia el lado que **cumple** la condición: garantía 1088,79 h → **1088 h**.
+- **Regla empírica**: sólo para $\mu \pm k\sigma$ con $k = 1, 2, 3$ exactos, y es aproximada. Si el enunciado da una distancia en unidades (15 mm) y no es un múltiplo exacto de $\sigma$ ($15/7{,}8027 = 1{,}92$), se calcula con la normal. Se usó una vez con 15 mm ≈ 2σ.
+- "Se alejan en **más** de 15 mm de 250" → **afuera** del intervalo: $P(X<235) + P(X>265)$, no $P(235 \le X \le 265)$.
+- Poner la unidad a los parámetros: $\sigma = 7{,}8027$ **mm**.
 
 ## Calculadora
 
