@@ -113,13 +113,25 @@ Día completo de feriado. Las continuas se recortan a lo que más entra.
   - 2021-02-24 #2
 - **(C) Banco:** 3.2, 3.6, 3.8, 3.9, 3.10 y 3.11. Primero 3.6 (Poisson ↔ Exponencial) y 3.8 (uniforme).
 
+- **Estado al cierre (Mar 8):**
+  - **Discretas, completas:** sprint ej. 1 y 2, 2020-12-15 #2, 2021-03-09 #2 (a y b) y 2021-08-24 #2b con E y V.
+  - **Continuas, completas:** las 5 de [u3-continuas-practica](u3-continuas-practica.md) (2021-03-09 #1, 2023-02-14 #1a-b, 2020-12-01 #2, 2023-02-14 #2 y la uniforme de la práctica extra).
+  - **No se hicieron:** 2021-05-18 #2 y 2021-02-24 #2. Quedan como repaso, si hay tiempo.
+  - **Banco de teoría U2/U3: no se hizo.** Pasa al miércoles o a la revisión del Dom 13.
+  - Se creó [errores-frecuentes](errores-frecuentes.md), que se repasa antes de cada tanda. Los más repetidos: conclusión vacía (×5), letras mezcladas (×4), λ y supuestos de la binomial (×3) y cola equivocada (×2).
+
 ### Mié 9 — U4 Sumas, combinación lineal y TCL (6 de los últimos 6 finales)
 - **Foco:**
   - E y V de aX + bY y de X₁ − X₂: la varianza **suma** también cuando se restan las variables.
   - Propiedad reproductiva de la normal: una suma de normales es normal.
   - **TCL** para la suma o el promedio de n v.a. con distribución desconocida, uniforme o exponencial.
   - Pasar de la suma a la media.
+- **Arranque (teoría, 20 min):** U4 teórico 2023 §4.7.2 (propiedad reproductiva de la normal) y §4.7.3 (Binomial y Poisson).
 - **Ejercicios:**
+  - **Pendientes de ayer:**
+    - 2023-02-14 #1c: 5 piezas N(250 ; 7,8027), P(S > 1260) ≈ 0,2833.
+    - 2021-08-24 #2a: TCL, E = 1,1 y V = 0,49.
+    - 2021-03-09 #2c: enunciar la propiedad reproductiva de Poisson, con la hipótesis de independencia.
   - 2020-12-01 #3 (solución en 2021-11-16 #3)
   - 2021-08-24 #3, con solución
   - 2024-03-05 #3
