@@ -8,17 +8,18 @@
 | $y_i = a\,x_i + b$ | | cada dato nuevo: el viejo multiplicado por $a$ y sumado $b$ |
 | $\bar x$ | "x barra" | media de los datos originales |
 | $\bar y$ | "y barra" | media de los datos nuevos |
-| $Me_x$, $Me_y$ | | mediana de los originales y de los nuevos |
+| $\tilde x$, $\tilde y$ | "x tilde" | mediana de los originales y de los nuevos |
+| $\hat x$, $\hat y$ | "x sombrero" | moda de los originales y de los nuevos |
 | $s_x$, $s_y$ | | desvío estándar de los originales y de los nuevos |
 | $s_x^2$, $s_y^2$ | | varianza (el desvío al cuadrado) |
 | $\lvert a \rvert$ | "valor absoluto de a" | $a$ sin signo: $\lvert -2 \rvert = 2$ |
 
-**Medidas de posición** (dónde están los datos): media $\bar x$, mediana $Me$, moda $Mo$, cuartiles $q_1$, $q_3$.
+**Medidas de posición** (dónde están los datos): media $\bar x$, mediana $\tilde x$, moda $\hat x$, cuartiles $q_1$, $q_3$.
 **Medidas de dispersión** (cuán separados están): desvío $s$, varianza $s^2$, rango, RIQ.
 
 ## 1.4 — Transformación lineal $y_i = a\,x_i + b$
 
-$$\bar y = a\,\bar x + b \qquad Me_y = a\,Me_x + b \qquad s_y = \lvert a \rvert\, s_x \qquad s_y^2 = a^2\, s_x^2$$
+$$\bar y = a\,\bar x + b \qquad \tilde y = a\,\tilde x + b \qquad \hat y = a\,\hat x + b \qquad s_y = \lvert a \rvert\, s_x \qquad s_y^2 = a^2\, s_x^2$$
 
 - **Posición:** se transforma igual que los datos (por $a$ y $+b$).
 - **Dispersión:** sólo la afecta el $a$. El $+b$ corre todos los datos juntos y no los separa.
