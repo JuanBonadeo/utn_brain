@@ -1,6 +1,6 @@
 # PyE — U3 discretas en 40 minutos: Binomial y Poisson
 
-**Plan:** 5 min de fórmulas (esta hoja) → ejercicio 1 (Poisson, ~15 min) → ejercicio 2 (Poisson + Binomial, ~20 min).
+**Plan:** 5 min de fórmulas (esta hoja) → ejercicio 1 (~15 min) → ejercicio 2 (~20 min).
 Para leer después, de la cátedra: `archivo/Material de Cursado/3 - Variables aleatorias y sus distribuciones/Material teórico V.A.D 2023.pdf`, pp. 5–9 (esperanza, varianza, Binomial) y 12–13 (Poisson).
 
 ## Fórmulas mínimas
@@ -34,7 +34,7 @@ En el examen, **siempre**: definí la variable con palabras (qué cuenta y en qu
 
 <div style="page-break-before: always"></div>
 
-## Ejercicio 1 — Poisson con cambio de escala (Final 05/03/2024, ejercicio 2)
+## Ejercicio 1 (Final 05/03/2024, ejercicio 2)
 
 En una empresa, el número de accidentes de trabajo por semana es una variable aleatoria con distribución de Poisson a razón (en promedio) de tres accidentes por semana. Calcule:
 
@@ -42,9 +42,9 @@ En una empresa, el número de accidentes de trabajo por semana es una variable a
 
 **B)** la empresa decide implementar un plan de seguridad cuando la probabilidad de que se produzcan más de 4 accidentes en una semana sea superior a 0,10. A la luz de los datos del problema, analice si la empresa decidirá implementar un plan de seguridad.
 
-> Pista: en A) la variable ya no es la de una semana. Definí una nueva, $Y$: "cantidad de accidentes en dos semanas", y calculá su $\lambda$.
+> Antes de calcular cada ítem, definí la variable con palabras (qué cuenta y en qué intervalo) y escribí su distribución con sus parámetros.
 
-## Ejercicio 2 — Poisson que se convierte en Binomial (Final 28/09/2021, ejercicio 2)
+## Ejercicio 2 (Final 28/09/2021, ejercicio 2)
 
 Las llamadas telefónicas que se reciben en un conmutador se comportan como un proceso de Poisson con un promedio de 18 llamadas por hora. La telefonista que atiende el conmutador goza diariamente de un período de descanso de 10 minutos.
 
@@ -52,4 +52,4 @@ Las llamadas telefónicas que se reciben en un conmutador se comportan como un p
 
 **b)** Calcule la probabilidad de que, en 15 días sucesivos, en al menos tres de ellos no lleguen llamadas al conmutador durante el período de descanso de la telefonista.
 
-> Pista: en b) cambia la pregunta. Ya no se cuentan llamadas, se cuentan **días**. Cada día es un ensayo con dos resultados ("no llegan llamadas en el descanso" o sí): ¿qué distribución es y cuál es su $p$? Revisá los tres supuestos.
+> Antes de calcular cada ítem, definí la variable con palabras (qué cuenta y en qué intervalo) y justificá por qué tiene la distribución que elegís.

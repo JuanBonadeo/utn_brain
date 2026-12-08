@@ -92,8 +92,8 @@ Día completo de feriado. Las continuas se recortan a lo que más entra.
 **Mañana — U3 discretas (~3 h)**
 - **(A) Teoría, 20 min:** `Material teórico V.A.D 2023.pdf` (en `archivo/…/3 - Variables aleatorias…/`), pp. 7–9 (Binomial y sus supuestos) y 12–13 (Poisson y cambio de escala). Hoja: [u3-discretas-sprint](u3-discretas-sprint.md).
 - **(B) Ejercicios, en este orden:**
-  1. 2024-03-05 #2 (Poisson, cambio de escala): está en el sprint.
-  2. 2021-09-28 #2 (Poisson → Binomial): está en el sprint.
+  1. 2024-03-05 #2: está en el sprint.
+  2. 2021-09-28 #2: está en el sprint.
   3. 2020-12-15 #2
   4. 2021-03-09 #2
   5. 2021-08-24 #2: E y V de la v.a. dada por tabla y el b) (Binomial). El a) es TCL y queda para el miércoles.
