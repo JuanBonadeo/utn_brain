@@ -204,7 +204,7 @@ $A$ y $B$ son **independientes** si y sólo si se cumple cualquiera de estas con
   $$P(M_i\mid D) = \frac{P(M_i)\,P(D\mid M_i)}{\sum_j P(M_j)\,P(D\mid M_j)}.$$
   El denominador es $P(D)$, que sale del teorema de la probabilidad total.
 
-> **2.7 a 2.11 salen del teórico de la cátedra (U2, Material Teórico 2023), no de los finales:** no figuran en las listas de preguntas de teoría de examen (`fuentes/finales/teoria/`). Bayes y probabilidad total sí entran siempre, pero **como ejercicio práctico**, no como pregunta de teoría. Prioridad baja.
+> **2.7 a 2.11 salen del teórico de la cátedra (U2, Material Teórico 2023).** No figuran en las listas de teoría de finales (`fuentes/finales/teoria/`), pero **sí aparecen en parciales**: clásica vs. frecuencial (2017, 2019, 2021), probabilidad total (2021, "bases conceptuales" 2024–2025), A y $\bar B$ independientes (2021) y confiabilidad con supuesto (2025–2026). **2.12 a 2.17 salen de parciales de 1° parcial (`archivo/Examenes/Parciales/1° Parcial/`).**
 
 ### 2.7 Definición de probabilidad: clásica, frecuencial y propiedades
 
@@ -275,6 +275,80 @@ Para $\bar A$ y $\bar B$ se aplica dos veces el mismo resultado: de $A$, $B$ ind
 El paso del paralelo usa De Morgan ($\overline{F_1\cup F_2} = \bar F_1\cap\bar F_2$) y la 2.10: si $F_1$ y $F_2$ son independientes, también lo son sus complementos.
 
 > En serie la confiabilidad del sistema es **menor** que la de cada componente; en paralelo es **mayor**. Hay que **nombrar el supuesto de independencia**: sin él no se puede multiplicar.
+
+### 2.12 ★ Independencia con números: V/F y opción múltiple (parciales 2021)
+
+> a) $P(A\mid B)=0{,}20$, $P(B)=0{,}60$, $P(A)=0{,}20$. ¿A y B son independientes? ¿Excluyentes? ¿Cuánto vale $P(A\cap\bar B)$? ¿Es cierto que $P(B\mid A)=P(A\mid B)$? b) $P(A)=0{,}30$, $P(A\cup B)=0{,}60$, $P(A\cap B)=0{,}10$. ¿A y $\bar B$ son independientes?
+
+**Respuesta.**
+- **a)**
+  - **Independientes:** $P(A\mid B)=0{,}20=P(A)$.
+  - **No excluyentes:** $P(A\cap B)=P(A)P(B)=0{,}12\ne 0$.
+  - $P(A\cap\bar B)=P(A)-P(A\cap B)=0{,}20-0{,}12=0{,}08$.
+  - $P(B\mid A)=0{,}12/0{,}20=0{,}60\ne P(A\mid B)$: la condicional **no es simétrica**.
+  - Trampa: $P(\bar A)+P(\bar B)=0{,}8+0{,}4=1{,}2$, no 1. Sólo suman 1 un suceso y **su propio** complemento.
+- **b)**
+  - Por la regla de la suma, $0{,}60=0{,}30+P(B)-0{,}10$, así que $P(B)=0{,}40$. En particular, $P(B)<P(A)$ es **falso**.
+  - $P(A\cap\bar B)=0{,}30-0{,}10=0{,}20$, pero $P(A)P(\bar B)=0{,}30\cdot0{,}60=0{,}18$.
+  - Son distintos: **A y $\bar B$ no son independientes**. Por la 2.10 tampoco lo son A y B: $P(A\mid B)=0{,}25\ne P(A)$.
+
+### 2.13 V/F cortos de sucesos (parciales 2019–2023)
+
+**Respuesta.**
+- **"Si $B\subset A$, entonces $P(A\mid B)=1$": verdadera.** $A\cap B=B$, así que $P(A\mid B)=P(B)/P(B)=1$. Si ocurrió B, seguro ocurrió A.
+- **"La probabilidad del suceso imposible es cero": verdadera.** $S$ y $\varnothing$ son excluyentes y $S\cup\varnothing=S$, así que $1=P(S)=P(S)+P(\varnothing)$ y $P(\varnothing)=0$.
+- **"Un suceso y su complementario son excluyentes": verdadera.** $A\cap\bar A=\varnothing$: en una misma realización no pueden ocurrir los dos. Además son **complementarios**: $P(A)+P(\bar A)=1$.
+- **"El espacio muestral es el conjunto de todos los resultados posibles": verdadera.** No es siempre finito y su probabilidad es siempre 1.
+- **"La probabilidad incondicional también se llama marginal": verdadera.** En una tabla de doble entrada sale del total marginal, por ejemplo $P(A)$, sin condicionar.
+
+### 2.14 ★ Clásica vs. frecuencial en contexto (parciales 2017, 2019, 2021)
+
+**Respuesta.**
+- **"Con el enfoque frecuencial, la estimación se hace más precisa a medida que aumentan las observaciones": verdadera.** La probabilidad es el valor al que tiende la frecuencia relativa $n_A/n$. Con $n$ grande la frecuencia se estabiliza cerca de $P(A)$.
+- **Una bolsa con 4 bolillas de distinto color: ¿conviene sacar 1500 veces para estimar $P(\text{roja})$?** No hace falta. Los resultados son **equiprobables**, así que vale la definición **clásica**: $P(\text{roja})=1/4$, a priori, sin experimentar.
+- **"¿Cómo cree que se determinaron los porcentajes del enunciado?"** (por ejemplo, "el 5 % de las piezas es defectuosa"): por el enfoque **frecuencial**, como la proporción observada en un número grande de piezas. Es la frecuencia relativa usada como estimación de la probabilidad.
+
+### 2.15 ★★ Clasificar sucesos en contexto y justificar (parciales 2022–2026)
+
+> Indique qué característica tienen los sucesos (excluyentes, independientes, complementarios…) y justifique.
+
+**Respuesta.** Hay que responder **dos preguntas distintas**, cada una con su criterio:
+1. **¿Pueden ocurrir a la vez?** Si no pueden, son **excluyentes**. Es un criterio de conjuntos: $A\cap B=\varnothing$.
+2. **¿Saber que ocurrió uno cambia la probabilidad del otro?** Si no la cambia, son **independientes**: $P(A\mid B)=P(A)$.
+
+**Ejemplos de parciales:**
+- **"Sale rojo en la 1ª tirada de ruleta" y "sale rojo en la 2ª":**
+  - No son excluyentes: pueden ocurrir los dos.
+  - Son **independientes**: la ruleta no tiene memoria, así que el resultado de una tirada no influye en la otra.
+- **"A obtiene el contrato" y "E obtiene el subcontrato":**
+  - No son excluyentes: si A gana, puede subcontratar a E.
+  - No son independientes: $P(E)$ cambia según quién gane el contrato.
+- **"Se sospecha que el empleado del turno noche deja pasar archivos maliciosos": ¿qué habría que mostrar?** Que $M$ ("malicioso") y $N$ ("turno noche") **no** son independientes: $P(M\mid N)\ne P(M)$, en particular $P(M\mid N)>P(M)$.
+
+> Con números, se verifica con $P(A\cap B)$ contra $P(A)P(B)$ y **se escriben los dos valores**.
+
+### 2.16 ★ "Indique las bases conceptuales del ejercicio" (parciales 2024 y 2025)
+
+> Pregunta que acompaña a un ejercicio de árbol (probabilidad total + Bayes).
+
+**Respuesta modelo.**
+1. Las causas $A_1,\dots,A_n$ forman una **partición** de $S$: son excluyentes de a pares, su unión es $S$ y suman 1.
+2. Los datos del enunciado son probabilidades **a priori** $P(A_i)$ y **condicionales** $P(B\mid A_i)$.
+3. Cada rama del árbol se calcula con la **regla del producto**: $P(A_i\cap B)=P(A_i)P(B\mid A_i)$.
+4. $P(B)$ sale del **teorema de la probabilidad total**: $P(B)=\sum P(A_i)P(B\mid A_i)$.
+5. "Sabiendo que ocurrió B, ¿de qué causa viene?" se responde con **Bayes**: es la probabilidad **a posteriori** $P(A_k\mid B)$.
+
+Ver 2.6, 2.8 y 2.9.
+
+### 2.17 ★ "¿Realizó algún supuesto?" (parciales 2024–2026)
+
+**Respuesta.** Casi siempre el supuesto es la **independencia**:
+- **Confiabilidad:** para multiplicar $P(F_1)P(F_2)$ se supone que las componentes funcionan en forma independiente: la falla de una no influye en la otra (ver 2.11).
+- **"Dos pedidos seguidos":** para calcular $P(\text{1º y 2º})=P(\text{1º})P(\text{2º})$ se supone que un pedido no influye en el otro.
+
+Si el supuesto no se cumple, hay que usar la regla del producto general, $P(A\cap B)=P(A)P(B\mid A)$, y conocer la condicional.
+
+> **Comparar ramas de un sistema** (2026: serie de 3 componentes de 0,99 contra paralelo de 2 componentes de 0,99): la serie da $0{,}99^3=0{,}9703$ y el paralelo $1-0{,}01^2=0{,}9999$. Agregar componentes **en serie baja** la confiabilidad; **en paralelo la sube**.
 
 ---
 

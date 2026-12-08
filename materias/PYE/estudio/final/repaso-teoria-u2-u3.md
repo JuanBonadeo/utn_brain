@@ -23,6 +23,10 @@ Orden: de lo que más toman a lo que menos. Si el tiempo no da, cortá después 
 
 ## Ronda 2 — Aparecen a veces (★)
 
+**2.15** Indique si los sucesos son excluyentes y/o independientes y justifique: a) "sale rojo en la 1ª tirada de ruleta" y "sale rojo en la 2ª"; b) "A obtiene el contrato" y "E obtiene el subcontrato" (A puede subcontratar a E).
+
+**2.16** Para un ejercicio de árbol (probabilidad total + Bayes), indique en detalle sus bases conceptuales.
+
 **2.2** Defina probabilidad condicional. Dé tres formas equivalentes de expresar que $A$ y $B$ son independientes.
 
 **3.2** ¿Qué condiciones cumple una función de densidad? ¿Qué significan $E(X)$ y $V(X)$ para una variable continua? ¿Puede $f(x)$ valer más que 1?
@@ -52,7 +56,15 @@ Orden: de lo que más toman a lo que menos. Si el tiempo no da, cortá después 
 
 **2.6** ¿Qué es una probabilidad a priori y una a posteriori? ¿Qué teorema conecta una con la otra?
 
-> 2.7 a 2.11 salen del teórico de la cátedra, no de los finales: prioridad baja.
+> 2.7 a 2.11 salen del teórico; no están en las listas de finales pero sí en parciales.
+
+**2.12** a) $P(A\mid B)=0{,}20$, $P(B)=0{,}60$, $P(A)=0{,}20$: ¿independientes? ¿excluyentes? ¿$P(A\cap\bar B)$? ¿$P(B\mid A)=P(A\mid B)$? b) $P(A)=0{,}30$, $P(A\cup B)=0{,}60$, $P(A\cap B)=0{,}10$: ¿A y $\bar B$ son independientes?
+
+**2.13** V/F: a) si $B\subset A$ entonces $P(A\mid B)=1$; b) la probabilidad del suceso imposible es 0; c) un suceso y su complementario son excluyentes.
+
+**2.14** ¿Conviene sacar 1500 veces una bolilla de una bolsa con 4 de distinto color para estimar $P(\text{roja})$? ¿Cómo se habrán obtenido los porcentajes de un enunciado ("el 5 % es defectuosa")?
+
+**2.17** En un ejercicio de confiabilidad o de "dos pedidos seguidos", ¿qué supuesto se hace al multiplicar probabilidades?
 
 **2.7** Compare la definición clásica (Laplace) y la frecuencial de probabilidad. ¿Qué propiedades cumple la probabilidad? Demuestre $P(A\cup B) = P(A)+P(B)-P(A\cap B)$.
 
