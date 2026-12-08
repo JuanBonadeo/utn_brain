@@ -9,11 +9,13 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 | # | Error | Veces | Corrección |
 |---|---|---|---|
 | 1 | **Falta la conclusión en palabras (o es vacía)** | ×5 | Cada ítem cierra con una frase que **nombra el evento**: "La probabilidad de que pasen 10 días o más entre un accidente y el siguiente es 0,6065." No vale "la probabilidad es de 60,7 %". |
-| 2 | **Faltan los supuestos de la binomial** | ×2 | Escribir los "ya que": dos resultados, $\pi$ constante (y de dónde sale), independencia, $n$ fijo. |
-| 3 | **Variable con $n$ o $t$ genérico cuando el enunciado lo fija** | ×2 | Si son 20 impresoras: $Y$ = cantidad, *de las 20*, … y $Y \sim B(n=20;\ \pi)$. Sin $Y_n$. |
+| 2 | **Faltan los supuestos de la binomial** | ×3 | Escribir los "ya que": dos resultados, $\pi$ constante (y de dónde sale), independencia, $n$ fijo. |
+| 3 | **Variable con $n$ o $t$ genérico cuando el enunciado lo fija** | ×3 | Si son 20 impresoras: $Y$ = cantidad, *de las 20*, … y $Y \sim B(n=20;\ \pi)$. Sin $Y_n$. |
 | 4 | **Evento impreciso en la definición** | ×2 | Falta "antes de", "menos de", "más de". "Atendidos en 3,5 min" ≠ "atendidos en **menos de** 3,5 min". |
 | 5 | **λ: escala, unidad o confusión con la media** | ×3 | $\lambda$ se escala al intervalo ($\lambda t$). Es una **tasa** (por minuto), no un tiempo. Si la media del tiempo es 5 min → $\lambda = 1/5 = 0{,}2$ por min, no 5. |
 | 6 | **Letras mezcladas** | ×4 | $E(X)$ cuando la variable es $T$; $P(A_1)$ por $P(A\mid V_1)$; $T$ mayúscula (v.a.) vs $t$ minúscula (longitud del intervalo): que se distingan en la letra; $P(Z < 240\text{ mm})$: **240 es un valor de $X$**, $Z$ no tiene unidades → $P(Z < z) = 0{,}10$. |
+| 7 | **Cola equivocada** (≤ en vez de ≥ o al revés) | ×2 | Garantía: $P(X<t)$ y no $P(Z>x)$; uniforme: $(x-a)/(b-a)$ es $P(X \le x)$, para "superior a" es $(b-x)/(b-a)$. Dibujar la cola antes de calcular. |
+| 8 | **No hacer control de razonabilidad** | ×2 | Un resultado de $4\times10^{-16}$ o de 0,2 cuando el promedio sugiere > 0,5 es una alarma: revisar antes de seguir. |
 
 ## Notación y definiciones
 
