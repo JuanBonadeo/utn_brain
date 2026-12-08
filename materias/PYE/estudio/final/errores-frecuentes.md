@@ -8,7 +8,7 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 
 | # | Error | Veces | Corrección |
 |---|---|---|---|
-| 1 | **Falta la conclusión en palabras** | ×4 | Cada ítem cierra con una frase: "La probabilidad de que … es 0,9247." |
+| 1 | **Falta la conclusión en palabras (o es vacía)** | ×5 | Cada ítem cierra con una frase que **nombra el evento**: "La probabilidad de que pasen 10 días o más entre un accidente y el siguiente es 0,6065." No vale "la probabilidad es de 60,7 %". |
 | 2 | **Faltan los supuestos de la binomial** | ×2 | Escribir los "ya que": dos resultados, $\pi$ constante (y de dónde sale), independencia, $n$ fijo. |
 | 3 | **Variable con $n$ o $t$ genérico cuando el enunciado lo fija** | ×2 | Si son 20 impresoras: $Y$ = cantidad, *de las 20*, … y $Y \sim B(n=20;\ \pi)$. Sin $Y_n$. |
 | 4 | **Evento impreciso en la definición** | ×2 | Falta "antes de", "menos de", "más de". "Atendidos en 3,5 min" ≠ "atendidos en **menos de** 3,5 min". |
