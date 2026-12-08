@@ -44,6 +44,14 @@ Orden: de lo que más toman a lo que menos. Si el tiempo no da, cortá después 
 
 ## Ronda 3 — Poco frecuentes
 
+**2.3** Si $A$ y $B$ son excluyentes, ¿es cierto que a) $P(A)+P(B)=1$; b) $P(A\cap B)=0$; c) $P(A\cup B)=1$?
+
+**2.4** $A$: un alumno tiene aprobada Álgebra; $F$: tiene aprobada Física. V/F: a) $P(A)\ge P(A\cap F)$; b) $P(A)+P(F)$ nunca puede ser mayor que 1; c) es más probable tener aprobadas ambas que al menos una.
+
+**2.5** V/F: "Si $P(A\mid B)=P(A)$, entonces $P(A\cup B)=P(A)+P(B)-P(A)P(B)$."
+
+**2.6** ¿Qué es una probabilidad a priori y una a posteriori? ¿Qué teorema conecta una con la otra?
+
 > 2.7 a 2.11 salen del teórico de la cátedra, no de los finales: prioridad baja.
 
 **2.7** Compare la definición clásica (Laplace) y la frecuencial de probabilidad. ¿Qué propiedades cumple la probabilidad? Demuestre $P(A\cup B) = P(A)+P(B)-P(A\cap B)$.
@@ -55,14 +63,6 @@ Orden: de lo que más toman a lo que menos. Si el tiempo no da, cortá después 
 **2.10** Demuestre que si $A$ y $B$ son independientes, también lo son $A$ y $\bar B$.
 
 **2.11** ¿Cómo se calcula la confiabilidad de un sistema de dos componentes en serie y en paralelo? ¿Qué supuesto hace falta?
-
-**2.3** Si $A$ y $B$ son excluyentes, ¿es cierto que a) $P(A)+P(B)=1$; b) $P(A\cap B)=0$; c) $P(A\cup B)=1$?
-
-**2.4** $A$: un alumno tiene aprobada Álgebra; $F$: tiene aprobada Física. V/F: a) $P(A)\ge P(A\cap F)$; b) $P(A)+P(F)$ nunca puede ser mayor que 1; c) es más probable tener aprobadas ambas que al menos una.
-
-**2.5** V/F: "Si $P(A\mid B)=P(A)$, entonces $P(A\cup B)=P(A)+P(B)-P(A)P(B)$."
-
-**2.6** ¿Qué es una probabilidad a priori y una a posteriori? ¿Qué teorema conecta una con la otra?
 
 **3.1** Defina la varianza de una variable aleatoria. ¿Por qué se dice que es una media? Ejemplifique.
 
