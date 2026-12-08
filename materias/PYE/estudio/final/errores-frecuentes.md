@@ -25,7 +25,7 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 
 - "a lo sumo $k$" → $\le k$ (se escribió $\ge$ una vez).
 - "al menos $k$" → $1 - P(\le k-1)$: **mostrar el paso del complemento**.
-- Leer bien el contexto: "10 min de descanso" era uno por día, no por hora.
+- **Leer bien los datos** (×2): "10 min de descanso" era uno por día, no por hora; en 2023-02-14 #1b se usó ±10 en vez de ±15. Antes de calcular, subrayar los números del enunciado y releerlos contra lo cargado en la app.
 
 ## Condicionales (U2)
 
