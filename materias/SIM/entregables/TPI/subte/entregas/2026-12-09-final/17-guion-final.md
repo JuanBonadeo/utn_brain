@@ -1,14 +1,14 @@
 ---
 title: "Guion de la presentación final (3 min) - TPI Subte Constitución"
 subject: "Simulación"
-status: "Borrador. Los corchetes se completan con las 30 réplicas. Diapositivas: TPI_Subte_Final.pptx (scripts/sim/subte-final-pptx.js)"
+status: "Final, con los resultados de 120 corridas (30 días x 4 escenarios). Diapositivas: TPI_Subte_Final.pptx (scripts/sim/subte-final-pptx.js)"
 ---
 
 # Presentación final: 3:00 estricto, sin editar y con los dos en cámara
 
 Consigna (07/12): se graba en vivo en Meet presentando el Google Slides. Los dos hablan y se les ve la cara.
 Más de 3:00 no se acepta. Las diapositivas siguen el orden de los puntos obligatorios: caso, sistema real,
-modelo, indicadores, escenarios (original y alternativo), indicadores por escenario, test de medias y
+modelo, indicadores, escenarios (original y alternativos), indicadores por escenario, test de medias y
 conclusiones. No mostramos AnyLogic en vivo porque no lo piden y gasta tiempo. La diapositiva 3 lleva una
 captura del modelo.
 
@@ -28,25 +28,25 @@ Constitución es la terminal del Roca. En la franja llegan 47 trenes y la gente 
 
 En AnyLogic, cada pasajero baja del tren, cruza el hall, baja por una de tres bajadas, elige un molinete y valida. Cada réplica es un día hábil real, con las validaciones de SBASE y la llegada real de cada tren.
 
-## 1:04 · Matías · Diapositiva 4: indicadores
+## 0:59 · Matías · Diapositiva 4: indicadores
 
 Medimos tres indicadores. El primero es el percentil 90 de la espera, porque el promedio esconde la oleada. El segundo es la proporción de gente que espera más de 30 segundos. El tercero es el percentil 90 de quienes llegan en el pico.
 
-## 1:21 · Juan · Diapositiva 5: escenarios
+## 1:16 · Juan · Diapositiva 5: escenarios
 
-El escenario original, E0, son los 20 molinetes que funcionan hoy. La alternativa, E1, habilita los 22 del vestíbulo. Los dos escenarios usan los mismos días y los mismos pasajeros, así que cualquier diferencia se debe a los molinetes.
+El escenario original, E0, son los 20 molinetes que funcionan hoy. Las alternativas son E1, que habilita los 22 del vestíbulo; E3, con validación sin contacto, más rápida; y E13, las dos juntas. Los cuatro usan los mismos días y los mismos pasajeros.
 
-## 1:38 · Matías · Diapositiva 6: indicadores por escenario
+## 1:33 · Matías · Diapositiva 6: indicadores por escenario
 
-Con [30] días por escenario, el percentil 90 de la espera pasa de [E0] segundos hoy a [E1] con 22 molinetes. Los que esperan más de 30 segundos bajan del [p E0] al [p E1] por ciento.
+Con 30 días por escenario, el percentil 90 de la espera pasa de 25,7 segundos hoy a 14,1 con 22 molinetes, 15,5 validando más rápido y 9,5 con las dos medidas. Los que esperan más de 30 segundos bajan del 7,9 al 0,7 por ciento.
 
-## 1:56 · Juan · Diapositiva 7: test de medias
+## 1:51 · Juan · Diapositiva 7: test de medias
 
-Para comparar usamos el test de medias apareado. Para cada día calculamos la diferencia entre E1 y E0 y armamos un intervalo t, corregido por Bonferroni porque son tres medidas. [RESULTADO, por ejemplo: los tres intervalos quedan enteros por debajo de cero, así que E1 mejora con evidencia estadística].
+Para comparar usamos el test de medias apareado: para cada día, la diferencia entre la alternativa y E0, con un intervalo t corregido por Bonferroni, porque son nueve comparaciones. Los nueve intervalos quedan enteros por debajo de cero: las tres alternativas mejoran con evidencia estadística.
 
-## 2:17 · Matías · Diapositiva 8: conclusiones
+## 2:09 · Matías · Diapositiva 8: conclusiones
 
-[CONCLUSIÓN: qué conviene hacer y por qué]. El mayor desafío fue el acceso: al principio la gente se trababa en las escaleras y la oleada no llegaba a los molinetes, así que agregamos una bajada y ensanchamos el pasillo. Gracias.
+Conviene habilitar ya los 22 molinetes: no hay que instalar nada y rinde más que validar rápido solo. Sumando la validación sin contacto se logra lo mejor. El mayor desafío fue el acceso: al principio la gente se trababa en las escaleras, así que agregamos una bajada y ensanchamos el pasillo. Gracias.
 
 ## Reloj: antes de grabar
 
