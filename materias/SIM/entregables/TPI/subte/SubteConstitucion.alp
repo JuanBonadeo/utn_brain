@@ -3724,6 +3724,21 @@ progresoPed.restart(intervaloProgresoPed());]]></StartupCode>
 					</Properties>
 				</Variable>
 				<Variable Class="PlainVariable">
+					<Id>1801000000009</Id>
+					<Name><![CDATA[nRumboBocaPed]]></Name>
+					<X>-20</X><Y>-942</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="default" StaticVariable="false">
+						<Type><![CDATA[int[]]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[new int[3]]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
 					<Id>1793000000003</Id>
 					<Name><![CDATA[tHallMaxPed]]></Name>
 					<X>-20</X><Y>-934</Y>
@@ -5088,7 +5103,7 @@ if (!trenesRocaPed.isEmpty()) proximoTrenRocaPed.restart(Math.max(1, trenesRocaP
 					</Properties>
 					<Action><![CDATA[actualizarTransitoPed();
 int minutos = 7 * 60 + (int)Math.floor(time() / 60.0);
-traceln(String.format(java.util.Locale.US, "PROGRESO t=%.0f s (%02d:%02d) - hall %d (max %d) - cola %d - zona paga %d - procesados %d/%d - real %.0f s",
+traceln(String.format(java.util.Locale.US, "PROGRESO t=%.0f s (%02d:%02d) - en camino %d (max %d) - cola %d - zona paga %d - procesados %d/%d - real %.0f s",
     time(), minutos / 60, minutos % 60, hallPed(), hallMaxPed, nEsperandoPed, pagaPed(), nProcesadosPed, nInyectadosPed, segundosRealesPed()));
 controlAtascoPed();
 if (!resultadoEmitidoPed) progresoPed.restart(intervaloProgresoPed());]]></Action>
@@ -6114,6 +6129,35 @@ double[] borde = {354, 528, 700, 877, 1052, 1227, 1316};
 return borde[anden];]]></Body>
 				</Function>
 				<Function AccessType="public" StaticFunction="false">
+					<ReturnModificator>RETURNS_VALUE</ReturnModificator>
+					<ReturnType><![CDATA[int]]></ReturnType>
+					<Id>1801000000010</Id>
+					<Name><![CDATA[elegirBocaPed]]></Name>
+					<X>1333</X><Y>-541</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Parameter>
+						<Name><![CDATA[y]]></Name>
+						<Type><![CDATA[double]]></Type>
+					</Parameter>
+					<Body><![CDATA[// Accesos (2026-12-09): 0 escalera mecánica norte (2,6 m), 1 escaleras fijas del bloque central (5,2 m) y
+// 2 escalera mecánica sur (2,6 m). El pasajero elige la boca de menor tiempo estimado: la distancia lateral desde
+// su puerta (a 1,3 m/s) más la gente que ya va rumbo a esa boca dividida por su capacidad (1,3 peatones/m/s).
+// Es determinista: no consume números aleatorios y mantiene los números comunes entre escenarios.
+double[] yBoca = {754, 841, 930};
+double[] capacidad = {1.3 * 2.6, 1.3 * 5.2, 1.3 * 2.6};
+int mejor = 0;
+double menor = Double.MAX_VALUE;
+for (int i = 0; i < 3; i++) {
+    double costo = Math.abs(y - yBoca[i]) / 13.0 + nRumboBocaPed[i] / capacidad[i];
+    if (costo < menor) { menor = costo; mejor = i; }
+}
+nRumboBocaPed[mejor]++;
+return mejor;]]></Body>
+				</Function>
+				<Function AccessType="public" StaticFunction="false">
 					<ReturnModificator>VOID</ReturnModificator>
 					<ReturnType><![CDATA[void]]></ReturnType>
 					<Id>1792000000325</Id>
@@ -6500,7 +6544,7 @@ return String.join(",", partes);]]></Body>
 						<Parameter>
 							<Name><![CDATA[onExit]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[ped.desdeRocaPed = true; ped.accesoNortePed = ped.getY() < 840; registraIngresoPed(ped);]]></Code>
+								<Code><![CDATA[ped.desdeRocaPed = true; ped.accesoNortePed = ped.getY() < 840; ped.bocaPed = elegirBocaPed(ped.getY()); registraIngresoPed(ped);]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -6558,13 +6602,13 @@ return String.join(",", partes);]]></Body>
 						<Parameter>
 							<Name><![CDATA[exitLine]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[ped.accesoNortePed ? bocaNorteHall : bocaSurHall]]></Code>
+								<Code><![CDATA[ped.bocaPed == 0 ? bocaNorteHall : ped.bocaPed == 1 ? bocaCentroHall : bocaSurHall]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[entryLine]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[ped.accesoNortePed ? bocaNortePlaza : bocaSurPlaza]]></Code>
+								<Code><![CDATA[ped.bocaPed == 0 ? bocaNortePlaza : ped.bocaPed == 1 ? bocaCentroPlaza : bocaSurPlaza]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -6575,6 +6619,9 @@ return String.join(",", partes);]]></Body>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExitLevel]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[nRumboBocaPed[ped.bocaPed]--;]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onEnterLevel]]></Name>
@@ -37157,6 +37204,22 @@ return String.join(",", partes);]]></Body>
 					</Points>
 				</TargetLine>
 				<TargetLine>
+					<Id>1801000000006</Id>
+					<Name><![CDATA[bocaCentroHall]]></Name>
+					<X>-382</X><Y>815</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<LineColor>-16744448</LineColor>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>0</X><Y>52</Y></Point>
+					</Points>
+				</TargetLine>
+				<TargetLine>
 					<Id>1800000000206</Id>
 					<Name><![CDATA[bocaSurHall]]></Name>
 					<X>-397</X><Y>917</Y>
@@ -40871,7 +40934,7 @@ return String.join(",", partes);]]></Body>
 				<Wall>
 					<Id>1794000000001</Id>
 					<Name><![CDATA[pasilloRocaNorte]]></Name>
-					<X>-152</X><Y>949</Y>
+					<X>-152</X><Y>919</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -40888,12 +40951,12 @@ return String.join(",", partes);]]></Body>
 						<Point><X>0</X><Y>0</Y><Z>0</Z></Point>
 						<Point><X>-25</X><Y>0</Y><Z>0</Z></Point>
 						<Point><X>25</X><Y>0</Y><Z>0</Z></Point>
-						<Point><X>132</X><Y>0</Y><Z>0</Z></Point>
-						<Point><X>107</X><Y>0</Y><Z>0</Z></Point>
-						<Point><X>132</X><Y>-25</Y><Z>0</Z></Point>
-						<Point><X>132</X><Y>-614</Y><Z>0</Z></Point>
-						<Point><X>132</X><Y>-589</Y><Z>0</Z></Point>
-						<Point><X>157</X><Y>-614</Y><Z>0</Z></Point>
+						<Point><X>102</X><Y>0</Y><Z>0</Z></Point>
+						<Point><X>77</X><Y>0</Y><Z>0</Z></Point>
+						<Point><X>102</X><Y>-25</Y><Z>0</Z></Point>
+						<Point><X>102</X><Y>-614</Y><Z>0</Z></Point>
+						<Point><X>102</X><Y>-589</Y><Z>0</Z></Point>
+						<Point><X>127</X><Y>-614</Y><Z>0</Z></Point>
 						<Point><X>232</X><Y>-614</Y><Z>0</Z></Point>
 						<Point><X>207</X><Y>-614</Y><Z>0</Z></Point>
 						<Point><X>257</X><Y>-614</Y><Z>0</Z></Point>
@@ -41042,9 +41105,9 @@ return String.join(",", partes);]]></Body>
 						<Point><X>0</X><Y>0</Y><Z>0</Z></Point>
 						<Point><X>0</X><Y>-25</Y><Z>0</Z></Point>
 						<Point><X>0</X><Y>25</Y><Z>0</Z></Point>
-						<Point><X>0</X><Y>145</Y><Z>0</Z></Point>
-						<Point><X>0</X><Y>120</Y><Z>0</Z></Point>
-						<Point><X>0</X><Y>170</Y><Z>0</Z></Point>
+						<Point><X>0</X><Y>115</Y><Z>0</Z></Point>
+						<Point><X>0</X><Y>90</Y><Z>0</Z></Point>
+						<Point><X>0</X><Y>140</Y><Z>0</Z></Point>
 					</Points>
 				</Wall>
 				<Wall>
@@ -45832,6 +45895,22 @@ return String.join(",", partes);]]></Body>
 					</Points>
 				</TargetLine>
 				<TargetLine>
+					<Id>1801000000007</Id>
+					<Name><![CDATA[bocaCentroPlaza]]></Name>
+					<X>-272</X><Y>815</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<Z>0</Z>
+					<LineColor>-16744448</LineColor>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>0</X><Y>52</Y></Point>
+					</Points>
+				</TargetLine>
+				<TargetLine>
 					<Id>1800000000208</Id>
 					<Name><![CDATA[bocaSurPlaza]]></Name>
 					<X>-379</X><Y>917</Y>
@@ -45850,7 +45929,7 @@ return String.join(",", partes);]]></Body>
 				<Wall>
 					<Id>1800000000209</Id>
 					<Name><![CDATA[plazaTransbordo]]></Name>
-					<X>-152</X><Y>949</Y>
+					<X>-152</X><Y>919</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -45867,45 +45946,45 @@ return String.join(",", partes);]]></Body>
 						<Point><X>0</X><Y>0</Y><Z>0</Z></Point>
 						<Point><X>0</X><Y>25</Y><Z>0</Z></Point>
 						<Point><X>0</X><Y>-25</Y><Z>0</Z></Point>
-						<Point><X>0</X><Y>-289</Y><Z>0</Z></Point>
-						<Point><X>0</X><Y>-264</Y><Z>0</Z></Point>
-						<Point><X>-25</X><Y>-289</Y><Z>0</Z></Point>
-						<Point><X>-128</X><Y>-289</Y><Z>0</Z></Point>
-						<Point><X>-103</X><Y>-289</Y><Z>0</Z></Point>
-						<Point><X>-128</X><Y>-264</Y><Z>0</Z></Point>
-						<Point><X>-128</X><Y>-210</Y><Z>0</Z></Point>
-						<Point><X>-128</X><Y>-235</Y><Z>0</Z></Point>
-						<Point><X>-153</X><Y>-210</Y><Z>0</Z></Point>
-						<Point><X>-234</X><Y>-210</Y><Z>0</Z></Point>
-						<Point><X>-209</X><Y>-210</Y><Z>0</Z></Point>
-						<Point><X>-234</X><Y>-195</Y><Z>0</Z></Point>
-						<Point><X>-234</X><Y>-180</Y><Z>0</Z></Point>
-						<Point><X>-234</X><Y>-195</Y><Z>0</Z></Point>
-						<Point><X>-209</X><Y>-180</Y><Z>0</Z></Point>
+						<Point><X>0</X><Y>-259</Y><Z>0</Z></Point>
+						<Point><X>0</X><Y>-234</Y><Z>0</Z></Point>
+						<Point><X>-25</X><Y>-259</Y><Z>0</Z></Point>
+						<Point><X>-128</X><Y>-259</Y><Z>0</Z></Point>
+						<Point><X>-103</X><Y>-259</Y><Z>0</Z></Point>
+						<Point><X>-128</X><Y>-234</Y><Z>0</Z></Point>
 						<Point><X>-128</X><Y>-180</Y><Z>0</Z></Point>
+						<Point><X>-128</X><Y>-205</Y><Z>0</Z></Point>
 						<Point><X>-153</X><Y>-180</Y><Z>0</Z></Point>
-						<Point><X>-128</X><Y>-155</Y><Z>0</Z></Point>
-						<Point><X>-128</X><Y>-34</Y><Z>0</Z></Point>
-						<Point><X>-128</X><Y>-59</Y><Z>0</Z></Point>
-						<Point><X>-153</X><Y>-34</Y><Z>0</Z></Point>
-						<Point><X>-234</X><Y>-34</Y><Z>0</Z></Point>
-						<Point><X>-209</X><Y>-34</Y><Z>0</Z></Point>
-						<Point><X>-234</X><Y>-19</Y><Z>0</Z></Point>
-						<Point><X>-234</X><Y>-4</Y><Z>0</Z></Point>
-						<Point><X>-234</X><Y>-19</Y><Z>0</Z></Point>
-						<Point><X>-209</X><Y>-4</Y><Z>0</Z></Point>
+						<Point><X>-234</X><Y>-180</Y><Z>0</Z></Point>
+						<Point><X>-209</X><Y>-180</Y><Z>0</Z></Point>
+						<Point><X>-234</X><Y>-165</Y><Z>0</Z></Point>
+						<Point><X>-234</X><Y>-150</Y><Z>0</Z></Point>
+						<Point><X>-234</X><Y>-165</Y><Z>0</Z></Point>
+						<Point><X>-209</X><Y>-150</Y><Z>0</Z></Point>
+						<Point><X>-128</X><Y>-150</Y><Z>0</Z></Point>
+						<Point><X>-153</X><Y>-150</Y><Z>0</Z></Point>
+						<Point><X>-128</X><Y>-125</Y><Z>0</Z></Point>
 						<Point><X>-128</X><Y>-4</Y><Z>0</Z></Point>
+						<Point><X>-128</X><Y>-29</Y><Z>0</Z></Point>
 						<Point><X>-153</X><Y>-4</Y><Z>0</Z></Point>
-						<Point><X>-128</X><Y>21</Y><Z>0</Z></Point>
-						<Point><X>-128</X><Y>61</Y><Z>0</Z></Point>
-						<Point><X>-128</X><Y>36</Y><Z>0</Z></Point>
-						<Point><X>-103</X><Y>61</Y><Z>0</Z></Point>
-						<Point><X>0</X><Y>61</Y><Z>0</Z></Point>
-						<Point><X>-25</X><Y>61</Y><Z>0</Z></Point>
-						<Point><X>0</X><Y>55.5</Y><Z>0</Z></Point>
-						<Point><X>0</X><Y>50</Y><Z>0</Z></Point>
-						<Point><X>0</X><Y>55.5</Y><Z>0</Z></Point>
-						<Point><X>0</X><Y>44.5</Y><Z>0</Z></Point>
+						<Point><X>-234</X><Y>-4</Y><Z>0</Z></Point>
+						<Point><X>-209</X><Y>-4</Y><Z>0</Z></Point>
+						<Point><X>-234</X><Y>11</Y><Z>0</Z></Point>
+						<Point><X>-234</X><Y>26</Y><Z>0</Z></Point>
+						<Point><X>-234</X><Y>11</Y><Z>0</Z></Point>
+						<Point><X>-209</X><Y>26</Y><Z>0</Z></Point>
+						<Point><X>-128</X><Y>26</Y><Z>0</Z></Point>
+						<Point><X>-153</X><Y>26</Y><Z>0</Z></Point>
+						<Point><X>-128</X><Y>51</Y><Z>0</Z></Point>
+						<Point><X>-128</X><Y>91</Y><Z>0</Z></Point>
+						<Point><X>-128</X><Y>66</Y><Z>0</Z></Point>
+						<Point><X>-103</X><Y>91</Y><Z>0</Z></Point>
+						<Point><X>0</X><Y>91</Y><Z>0</Z></Point>
+						<Point><X>-25</X><Y>91</Y><Z>0</Z></Point>
+						<Point><X>0</X><Y>85.5</Y><Z>0</Z></Point>
+						<Point><X>0</X><Y>80</Y><Z>0</Z></Point>
+						<Point><X>0</X><Y>85.5</Y><Z>0</Z></Point>
+						<Point><X>0</X><Y>74.5</Y><Z>0</Z></Point>
 					</Points>
 				</Wall>
 				<DensityMap>
@@ -46267,6 +46346,21 @@ figurasPed.add(figura);]]></StartupCode>
 						<Type><![CDATA[boolean]]></Type>        
 						<InitialValue Class="CodeValue">
 							<Code><![CDATA[false]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1801000000008</Id>
+					<Name><![CDATA[bocaPed]]></Name>
+					<X>40</X><Y>260</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="default" StaticVariable="false">
+						<Type><![CDATA[int]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
 						</InitialValue>
 					</Properties>
 				</Variable>
@@ -48194,7 +48288,7 @@ figurasPed.add(figura);]]></StartupCode>
 					<Z>0</Z>
 					<Rotation>0.0</Rotation>
 					<Color>-12490271</Color>
-					<Text><![CDATA[Producción E0 contra E1 - días 7 a 30 (semillas 20260929-20260952), día SBASE sorteado, en serie]]></Text>
+					<Text><![CDATA[Producción E0 contra E1 con tres accesos - días 1 a 30 (semillas 20260923-20260952), día SBASE sorteado, en serie]]></Text>
 					<Font>
 						<Name>SansSerif</Name>
 						<Size>24</Size>
@@ -48206,7 +48300,7 @@ figurasPed.add(figura);]]></StartupCode>
 
 			<AllowParallelEvaluations>false</AllowParallelEvaluations>
 			<UseFreeformParameters>true</UseFreeformParameters>
-			<NumberOfRuns>48</NumberOfRuns>
+			<NumberOfRuns>60</NumberOfRuns>
 			<FreeformParamValue>	
 				<Id>1791000000007</Id>
 			</FreeformParamValue>
@@ -48237,7 +48331,7 @@ figurasPed.add(figura);]]></StartupCode>
 			<FreeformParamValue>	
 				<Id>1791000000179</Id>
 				<Expression Class="CodeValue">
-					<Code><![CDATA[20260929L + index / 2]]></Code>
+					<Code><![CDATA[20260923L + index / 2]]></Code>
 				</Expression>
 			</FreeformParamValue>
 			<FreeformParamValue>	
@@ -48476,7 +48570,7 @@ figurasPed.add(figura);]]></StartupCode>
 			</ModelTimeProperties>
 			<PresentationProperties>
 				<EnableZoomAndPanning>false</EnableZoomAndPanning>
-				<Title><![CDATA[Producción E0 contra E1 - días 7 a 30 (semillas 20260929-20260952), día SBASE sorteado, en serie]]></Title>
+				<Title><![CDATA[Producción E0 contra E1 con tres accesos - días 1 a 30 (semillas 20260923-20260952), día SBASE sorteado, en serie]]></Title>
 				<EnableDeveloperPanel>true</EnableDeveloperPanel>
 				<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
 			</PresentationProperties>

@@ -437,7 +437,8 @@ assert (sources['pedSource']['locationType'],sources['pedSource']['level'],sourc
 # Calle: una boca, la escalera B3 de la calle Brasil (OSM), que aterriza en X ~ 194 desde el lado este.
 assert sources['pedSourceCalle']['locationLine']=='entradaCalle'
 # Accesos (2026-11-04): los andenes al norte del centro del bloque central (Y < 840) bajan por la escalera norte.
-assert sources['pedSource']['onExit']=='ped.desdeRocaPed = true; ped.accesoNortePed = ped.getY() < 840; registraIngresoPed(ped);'
+# Accesos (2026-12-09): tres bocas (norte, central y sur); cada pasajero elige la de menor tiempo estimado.
+assert sources['pedSource']['onExit']=='ped.desdeRocaPed = true; ped.accesoNortePed = ped.getY() < 840; ped.bocaPed = elegirBocaPed(ped.getY()); registraIngresoPed(ped);'
 assert sources['pedSourceCalle']['onExit']=='ped.desdeRocaPed = false; registraIngresoPed(ped);'
 # Velocidad con generador propio (numeros aleatorios comunes E0/E1); el generador por defecto lo consume la libreria.
 assert all(sources[k]['comfortableSpeed']=='uniform(1.1, 1.5, rngVelocidadPed)' for k in ('pedSource','pedSourceCalle'))
@@ -470,7 +471,9 @@ assert usa <= recursos, usa-recursos
 copia=open(p.parent/'datos'/'copiar_figuras_3d.py',encoding='utf-8').read()
 assert all(u.split('/')[-1] in copia for u in usa)
 bajada={p.findtext('Name'):p.findtext('Value/Code') for p in ped.find("EmbeddedObjects/EmbeddedObject[Name='bajadaHall']").findall('Parameters/Parameter')}
-assert bajada['exitLine']=='ped.accesoNortePed ? bocaNorteHall : bocaSurHall' and bajada['entryLine']=='ped.accesoNortePed ? bocaNortePlaza : bocaSurPlaza'
+assert bajada['exitLine']=='ped.bocaPed == 0 ? bocaNorteHall : ped.bocaPed == 1 ? bocaCentroHall : bocaSurHall'
+assert bajada['entryLine']=='ped.bocaPed == 0 ? bocaNortePlaza : ped.bocaPed == 1 ? bocaCentroPlaza : bocaSurPlaza'
+assert bajada['onExitLevel']=='nRumboBocaPed[ped.bocaPed]--;'
 assert 'accesoNortePed' in {x.findtext('Name') for x in agents['Pasajero'].findall('Variables/Variable')}
 def _linea(nivel, n):
  t=niveles[nivel].find(f"Presentation/TargetLine[Name='{n}']"); x,y=float(t.findtext('X')),float(t.findtext('Y'))
@@ -531,10 +534,15 @@ def _abs(nombre, paso=3):
  el=ped.find(f".//*[Name='{nombre}']"); X,Y=float(el.findtext('X')),float(el.findtext('Y'))
  pts=[(float(q.findtext('X')),float(q.findtext('Y'))) for q in el.iter('Point')][::paso]
  return [(X+x,Y+y) for x,y in pts]
-assert _abs('pasilloRocaNorte')==[(-152,949),(-20,949),(-20,335),(80,335)]
+# 2026-12-09: pasillo de 8 m (supuesto): muro norte corrido 3 m, salida de la plaza Y 919-999 y entrada al vestíbulo Y 305-385.
+assert _abs('pasilloRocaNorte')==[(-152,919),(-50,919),(-50,305),(80,305)]
+assert _abs('paredIzquierdaNorte')==[(80,190),(80,305)]
 # Plaza: el lado oeste (X -280) se abre en el pie de cada escalera mecánica y la encierra en un bolsillo.
-assert _abs('plazaTransbordo')==[(-152,949),(-152,660),(-280,660),(-280,739),(-386,739),(-386,769),(-280,769),(-280,915),(-386,915),(-386,945),(-280,945),(-280,1010),(-152,1010),(-152,999)], _abs('plazaTransbordo')
+# 2026-12-09: la plaza es un solo rectángulo entre las dos mecánicas (sin pared en X -280 entre Y 769 y 915).
+assert _abs('plazaTransbordo')==[(-152,919),(-152,660),(-280,660),(-280,739),(-386,739),(-386,945),(-280,945),(-280,1010),(-152,1010),(-152,999)], _abs('plazaTransbordo')
 assert _abs('pasilloRocaSur')==[(-152,999),(30,999),(30,385),(80,385)]
+assert _abs('bocaCentroHall',1)==[(-382,815),(-382,867)] and _abs('bocaCentroPlaza',1)==[(-379,815),(-379,867)]
+assert 'bocaPed' in {x.findtext('Name') for x in agents['Pasajero'].findall('Variables/Variable')}
 assert ped.find(".//*[Name='pasilloRocaFondo']") is None and ped.find(".//*[Name='entradaPeatonal']") is None
 # El pasillo arranca en la plaza de transbordo (X = -152); el vestíbulo queda cerrado del lado de los andenes de la C.
 assert _abs('paredDerechaCentro')==[(580,290),(580,430)]
@@ -543,7 +551,7 @@ assert ped.find(".//TargetLine[Name='andenRoca0']") is None
 assert [_abs(f'bordeAndenRoca{k}') for k in range(7)]==[[(-830,a),(-2420,a),(-2420,b),(-830,b)] for a,b in ((267,362),(441,536),(613,708),(789,885),(957,1060),(1128,1235),(1308,1366))]
 assert all(ped.find(f".//Wall[Name='bordeAndenRoca{k}']").findtext('DrawMode')=='SHAPE_DRAW_2D' for k in range(7))
 assert all(ped.find(f".//*[Name='{n}']") is not None for n in ('hallEstructuraCentral','hallVestuarioSOFSE','hallBoleteriasSOFSE'))
-assert _abs('paredIzquierdaNorte')==[(80,190),(80,335)] and _abs('paredIzquierdaSur')==[(80,385),(80,530)]
+assert _abs('paredIzquierdaNorte')==[(80,190),(80,305)] and _abs('paredIzquierdaSur')==[(80,385),(80,530)]
 # Disposición coherente con el plano georreferenciado (2026-11-02): pasillo del Roca en X = 80, escalera B3 en
 # X ~ 194, molinetes en X 300-316 (la zona paga empieza en la conexión real con el andén de la C, X ~ 316) y
 # escaleras al andén en X 520-580, sobre los andenes de la Línea C.
