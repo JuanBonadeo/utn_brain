@@ -248,9 +248,9 @@ const TABLA = { fontFace: FUENTE, color: COL.tinta, border: { type: "solid", pt:
   s.addText("Desafíos y alcance", { x: 0.45, y: 2.75, w: 9.1, h: 0.35, fontFace: FUENTE, fontSize: 16, bold: true,
     color: COL.flujo, margin: 0 });
   vinetas(s, [
+    "Datos: validaciones públicas de SBASE por molinete; plano y llegada real de cada tren pedidos a Trenes Argentinos; el subsuelo no tiene plano y es un supuesto",
     "Acceso: al principio la gente se trababa en las dos escaleras mecánicas y la oleada no llegaba a los molinetes; se agregó la bajada central y el pasillo pasó de 5 a 8 m",
-    "La espera real no se puede medir desde Rosario: se validó el caudal contra SBASE, así que la comparación es más sólida que los valores absolutos",
-    "80 % de las validaciones viene del Roca (supuesto) y el subsuelo no tiene plano oficial",
+    "La espera real no se midió (se validó el caudal contra SBASE) y el 80 % del Roca es un supuesto: la comparación es más sólida que los valores absolutos",
   ], 0.45, 3.1, 9.1, 1.9, 13);
   s.addNotes(nota("Diapositiva 8"));
 }
