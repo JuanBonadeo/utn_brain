@@ -425,7 +425,7 @@ def FuncFormatterMiles():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('csv', nargs='?', default=str(MODELO / 'corridas_peatonales.csv'))
+    ap.add_argument('csv', nargs='?', default=str(MODELO / 'corridas_produccion_final.csv'))
     ap.add_argument('--salida-dir', help='escribir en DIR/generado y DIR/figs (para pruebas)')
     a = ap.parse_args()
     ruta = Path(a.csv)

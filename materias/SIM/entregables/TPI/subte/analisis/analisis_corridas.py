@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Análisis de las corridas de producción: E1 (22 molinetes) contra E0 (20 molinetes). Diferencias apareadas por
-semilla y día SBASE, IC t de Student con Bonferroni k = 3 primarias x 1 comparación = 3 (Unidad 9 §9.8, Unidad 10
-§10.2 y §10.4) y n necesario (Law §9.5). Desde el 2026-12-09 (modelo con tres accesos) la producción compara solo
-E0 contra E1; E3 y E13 quedaron con el modelo anterior y no se mezclan.
+"""Análisis de las corridas de producción: E1 (22 molinetes), E3 (20, validación rápida) y E13 (22, validación
+rápida) contra E0 (20 molinetes, validación intermedia). Diferencias apareadas por semilla y día SBASE, IC t de
+Student con Bonferroni k = 3 primarias x 3 comparaciones = 9 (Unidad 9 §9.8, Unidad 10 §10.2 y §10.4) y n
+necesario (Law §9.5). Desde el 2026-12-09 se usa el modelo de tres accesos; las corridas de las cuatro máquinas/
+experimentos se juntan con juntar_corridas.py en corridas_produccion_final.csv.
 
 Uso: python3 analisis_corridas.py [corridas_peatonales.csv]
 Sin dependencias externas: el cuantil t se obtiene por integración numérica (Simpson) y bisección.
@@ -15,7 +16,7 @@ MODELO = Path(__file__).resolve().parents[1]  # carpeta del .alp, donde AnyLogic
 CAMPOS = ['generados', 'desviados', 'proc_corte', 'proc_drenaje', 'espera_media', 'p90', 'prop30', 'Lq',
           'qmax', 'drenaje_final', 'util', 'disp_util', 'pico_n', 'pico_media', 'pico_p90', 'dia',
           'transito_p90', 'cv_molinetes']
-ALTERNATIVAS = ('E1',)
+ALTERNATIVAS = ('E1', 'E3', 'E13')
 MEDIDAS = [('p90', 'P90 de espera (s)', True), ('prop30', 'Proporción con espera > 30 s', True),
            ('pico_p90', 'P90 cohorte pico (s)', True), ('espera_media', 'Espera media (s)', False),
            ('pico_media', 'Espera media cohorte pico (s)', False), ('Lq', 'Lq (personas)', False),
@@ -40,14 +41,14 @@ def tinv(p, v):
     return (lo + hi) / 2
 
 
-def main(archivo=str(MODELO / 'corridas_peatonales.csv'), alfa=0.05):
+def main(archivo=str(MODELO / 'corridas_produccion_final.csv'), alfa=0.05):
     d = {}
     for linea in open(archivo, encoding='utf-8'):
         if linea.startswith('CSV_PEATONAL;'):
             r = linea.strip().split(';')
             d.setdefault(int(r[2]), {})[r[1]] = dict(zip(CAMPOS, map(float, r[3:])))
     alternativas = [a for a in ALTERNATIVAS if any({'E0', a} <= set(v) for v in d.values())]
-    # Bonferroni sobre la familia planificada (3 primarias x 1 comparación).
+    # Bonferroni sobre la familia planificada (3 primarias x 3 comparaciones), aunque falte alguna alternativa.
     k = sum(1 for *_, p in MEDIDAS if p) * len(ALTERNATIVAS)
     if len(alternativas) < len(ALTERNATIVAS):
         print(f'Aviso: faltan {set(ALTERNATIVAS) - set(alternativas)}; k se mantiene en {k} (familia planificada).')
