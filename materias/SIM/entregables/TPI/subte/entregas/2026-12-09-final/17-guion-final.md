@@ -46,7 +46,7 @@ Para comparar usamos el test de medias apareado: para cada día, la diferencia e
 
 ## 2:09 · Matías · Diapositiva 8: conclusiones
 
-Conviene habilitar ya los 22 molinetes: no hay que instalar nada y rinde más que validar rápido solo. Sumando la validación sin contacto se logra lo mejor. El mayor desafío fue conseguir los datos: usamos las validaciones públicas de SBASE y le pedimos a Trenes Argentinos el plano y la llegada real de cada tren. El subsuelo, del que no hay plano, quedó como supuesto. Gracias.
+Conviene habilitar ya los 22 molinetes: no hay que instalar nada y rinde más que validar rápido solo. Sumando la validación sin contacto se logra lo mejor. El mayor desafío fue conseguir los datos: usamos las validaciones públicas de SBASE y le pedimos a Trenes Argentinos el plano y la llegada real de cada tren. Gracias.
 
 ## Reloj: antes de grabar
 
