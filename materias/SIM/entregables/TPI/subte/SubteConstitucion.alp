@@ -48194,7 +48194,7 @@ figurasPed.add(figura);]]></StartupCode>
 					<Z>0</Z>
 					<Rotation>0.0</Rotation>
 					<Color>-12490271</Color>
-					<Text><![CDATA[Producción E0 contra E1 - días 7 a 30 (semillas 20260929-20260952), día SBASE sorteado, en paralelo]]></Text>
+					<Text><![CDATA[Producción E0 contra E1 - días 7 a 30 (semillas 20260929-20260952), día SBASE sorteado, en serie]]></Text>
 					<Font>
 						<Name>SansSerif</Name>
 						<Size>24</Size>
@@ -48204,7 +48204,7 @@ figurasPed.add(figura);]]></StartupCode>
 				</Text>
 			</Presentation>
 
-			<AllowParallelEvaluations>true</AllowParallelEvaluations>
+			<AllowParallelEvaluations>false</AllowParallelEvaluations>
 			<UseFreeformParameters>true</UseFreeformParameters>
 			<NumberOfRuns>48</NumberOfRuns>
 			<FreeformParamValue>	
@@ -48476,7 +48476,7 @@ figurasPed.add(figura);]]></StartupCode>
 			</ModelTimeProperties>
 			<PresentationProperties>
 				<EnableZoomAndPanning>false</EnableZoomAndPanning>
-				<Title><![CDATA[Producción E0 contra E1 - días 7 a 30 (semillas 20260929-20260952), día SBASE sorteado, en paralelo]]></Title>
+				<Title><![CDATA[Producción E0 contra E1 - días 7 a 30 (semillas 20260929-20260952), día SBASE sorteado, en serie]]></Title>
 				<EnableDeveloperPanel>true</EnableDeveloperPanel>
 				<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
 			</PresentationProperties>

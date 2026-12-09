@@ -639,7 +639,9 @@ for name,(runs,modo,archivo,final) in {'PeatonalCorridasApareadas':('40','true',
  # Apareadas en paralelo (2026-11-09): 10 días x 4 escenarios = n0 del procedimiento secuencial. Es seguro porque cada
  # fuente de azar tiene su generador (lo único static es la constante posesPed del pasajero) y la escritura de los CSV
  # está sincronizada.
- assert e.findtext('AllowParallelEvaluations')==('true' if name=='PeatonalCorridasApareadas' else 'false')
+ # 2026-12-09: en paralelo, las corridas compiten por los 4 GB del experimento (una tanda de 10 tardaba ~100 min
+ # contra ~170 s de una corrida sola). La producción final va en serie.
+ assert e.findtext('AllowParallelEvaluations')=='false', name
  assert float(e.findtext('ModelTimeProperties/FinalTime'))<18000, 'PLE limita la Pedestrian Library a 5 h de modelo'
  free={ped_param_ids[x.findtext('Id')]:x.findtext('Expression/Code') for x in e.findall('FreeformParamValue')}
  assert set(free)==set(ped_param_ids.values())
