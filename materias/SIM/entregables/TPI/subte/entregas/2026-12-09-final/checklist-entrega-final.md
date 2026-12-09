@@ -29,16 +29,18 @@ y conclusiones. Los desafíos que tuvimos son opcionales.
 **archivo** de Google Slides y el informe en PDF. Las diapositivas y el PDF quedan como estaban en el
 momento de subirlos y después no se pueden cambiar.
 
-## Estado al 07/12
+## Estado al 09/12, 14:45
 
-| Entregable | Estado | Lo que falta |
-|---|---|---|
-| Corridas | 24 (6 días × 4 escenarios: E0, E1, E3 y E13) | El docente pidió **30 réplicas**. Su respuesta a la consulta del 30/11 no está en el mail |
-| Planilla y análisis | Cargados con 6 días | Volver a cargar y recalcular con 30 |
-| Informe LaTeX | PDF del 11/11 (`informe/tpi-subte.pdf`) con 6 días | Resultados, resumen y conclusiones con 30; link del video en el anexo H |
-| Diapositivas | `.pptx` del 11/11 (defensa, 3 min) y del 30/11 (avance, 4 min) | Una versión final **en Google Slides** con los resultados de 30 réplicas |
-| Guion | `13-guion-defensa.md` (3 min) y `14-guion-avance-30-11.md` (3:30) | Guion final de **2:45 o menos**, que cubra los 9 puntos y deje margen |
-| Video | No existe | Grabar en Meet con los dos y subirlo |
+| Entregable | Estado |
+|---|---|
+| Modelo | Tres accesos, plaza y pasillo en un solo espacio de 8 m, y elección de boca. Verificador OK |
+| Corridas | **120 de 120** (4 escenarios × 30 días), ninguna incompleta, en `corridas_produccion_final.csv` |
+| Análisis | Tablas, figuras y `valores.tex` regenerados (k = 9). Los 9 intervalos quedan bajo cero |
+| Diapositivas | `TPI_Subte_Final.pptx` final. **Falta importarla a Google Slides** |
+| Guion | `17-guion-final.md`, 2:35 hablado, con los números finales |
+| Informe | En actualización; se compila a `informe/tpi-subte.pdf` |
+| Video | **Falta grabarlo** (Meet, los dos con cámara, ≤ 3:00, sin editar) y subirlo a YouTube como oculto |
+| Formulario | **Falta completarlo** (una sola vez por grupo) |
 
 ## Checklist (en orden, porque cada paso usa el anterior)
 

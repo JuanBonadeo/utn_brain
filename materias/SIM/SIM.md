@@ -2950,6 +2950,38 @@ Conclusiones:
 - El antecedente de Nueva York (Zhen et al., WSC 2024) usa arribos Poisson sin oleadas: modelar las oleadas
   del Roca es un aporte del TP.
 
+#### Estado final para la entrega (2026-12-09)
+
+Entrega final: formulario «Presentación final 2026», que vence el 09/12 a las 23:59. Lleva un video de 3:00 como
+máximo, sin editar, en Meet, con los dos en cámara y sobre Google Slides, más las diapositivas y el informe en PDF.
+Consigna y checklist:
+[`entregas/2026-12-09-final/checklist-entrega-final.md`](entregables/TPI/subte/entregas/2026-12-09-final/checklist-entrega-final.md).
+
+- **Modelo de tres accesos.** Con dos bajadas, la gente se trababa en las escaleras y la oleada no llegaba a los
+  molinetes: había unas 1000 personas en camino a las 08:15 y casi ninguna en la cola, con un P90 de tránsito de
+  766 s. Se agregaron las escaleras fijas del bloque central como tercera bajada de 5,2 m y una elección de boca
+  por tiempo estimado. Además, la plaza y el pasillo pasaron a ser un solo espacio, con un pasillo de 8 m
+  (supuesto). Resultado: el P90 de tránsito bajó a unos 428 s, el sesgo del caudal pasó de −6,8 % a −3,3 % y cada
+  corrida tarda 1 o 2 minutos en vez de unos 10.
+- **Producción:** 120 corridas (4 escenarios × 30 días hábiles, semillas 20260923-20260952), en serie, repartidas
+  entre la Mac de Juan y el Windows de Matías con cuatro experimentos del mismo modelo. En paralelo no terminaban,
+  porque competían por los 4 GB de memoria. Se juntan con `analisis/juntar_corridas.py`.
+- **Resultados** (Bonferroni k = 9). Los nueve intervalos quedan enteros bajo cero, y el orden es E13 < E1 < E3.
+
+  | | P90 espera | Espera > 30 s | P90 pico |
+  |---|---|---|---|
+  | E0 | 25,7 s | 7,9 % | 34,5 s |
+  | E1 (22 molinetes) | 14,1 s | 2,1 % | 17,6 s |
+  | E3 (validación rápida) | 15,5 s | 3,6 % | 21,9 s |
+  | E13 (las dos) | 9,5 s | 0,7 % | 11,4 s |
+
+- **Recomendación:** habilitar ya los 22 molinetes, que no requiere instalar nada y supera a la validación rápida
+  sola. Las dos medidas juntas dan el mejor resultado.
+- **Entregables:** diapositivas en
+  [`TPI_Subte_Final.pptx`](entregables/TPI/subte/entregas/2026-12-09-final/TPI_Subte_Final.pptx), generadas con
+  `scripts/sim/subte-final-pptx.js`, y guion de 2:35 en
+  [`17-guion-final.md`](entregables/TPI/subte/entregas/2026-12-09-final/17-guion-final.md).
+
 #### Pendientes del TPI de subte
 
 - **Parámetros no observados**: acordar con el docente si se acepta tratarlos mediante rangos y análisis de
@@ -3022,6 +3054,8 @@ Conclusiones:
 ---
 
 ## Log
+
+- **2026-12-09**: TPI subte, entrega final. El modelo pasa a tener tres accesos al subsuelo y un pasillo de 8 m. Se produjeron 120 corridas (30 días × 4 escenarios) y el análisis final da que las tres alternativas mejoran, con E13 < E1 < E3. Diapositivas y guion finales listos; el informe se actualiza.
 - **2026-11-30** (2): TPI subte, carpeta reorganizada. En la raíz queda sólo el modelo y lo que AnyLogic resuelve relativo al `.alp` (`3d/`, `datos/`, el `.dxf` y los `corridas_peatonales*.csv`); el resto pasa a `docs/` (documentación de trabajo), `analisis/` (scripts y planilla), `verificacion/` (verificador), `corridas-descartadas/` y `entregas/<fecha-hito>/`. Índice en `entregables/TPI/subte/README.md`. Rutas corregidas en los scripts, en `scripts/sim/` y en los enlaces; el log anterior conserva las rutas viejas.
 - **2026-11-30**: TPI subte, avance del 30/11 (formulario con video ≤ 4 min, caras de los dos). El docente pidió un mínimo de 30 réplicas: hoy hay 6 días × 4 escenarios, así que los resultados pasan a preliminares y faltan 96 corridas (~16 h). Armados el guion `14-guion-avance-30-11.md` (3:07 de texto, ~3:30 con pausas: hecho, falta, consultas), las 8 diapositivas `TPI_Subte_Avance_2026-11-30.pptx` (`scripts/sim/subte-avance-pptx.js`), el documento `TPI_Subte_Avance_2026-11-30.docx` (`scripts/sim/build-tpi-subte-avance-30-11-docx.py`, suma plan y consultas) y los textos del formulario (`15-formulario-avance-30-11.md`).
 - **2026-11-11**: TPI subte, documento de estado para el docente (`TPI_Subte_Estado_2026-11-11.docx`, generado con `scripts/sim/build-tpi-subte-estado-docx.py`): foto completa del trabajo (problema, datos, modelo, diseño, verificación, validación, resultados de 6 días, limitaciones y estado de los entregables).
