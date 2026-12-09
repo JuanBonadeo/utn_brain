@@ -624,19 +624,22 @@ ped_param_ids={v.findtext('Id'):v.findtext('Name') for v in ped.findall("Variabl
 for e in [x for x in experiments if x.get('ActiveObjectClassId')==ped.findtext('Id')]:
  assert {p.findtext('ParameterName') for p in e.findall('Parameters/Parameter')}==set(ped_param_ids.values()), e.findtext('Name')
 pvs={e.findtext('Name'):e for e in r.findall('Model/Experiments/ParamVariationExperiment')}
-assert set(pvs)=={'PeatonalCorridasApareadas','PeatonalCorridasDemo','PeatonalFranjaPrueba'}
+# 2026-12-09: la producción se reparte en dos experimentos del mismo modelo (Juan días 1-15, Matías 16-30).
+PROD={'PeatonalCorridasJuan':('20260923L + index / 2','"corridas_peatonales.csv"'),'PeatonalCorridasMatias':('20260938L + index / 2','"corridas_peatonales_matias.csv"')}
+assert set(pvs)=={'PeatonalCorridasJuan','PeatonalCorridasMatias','PeatonalCorridasDemo','PeatonalFranjaPrueba'}, set(pvs)
 prueba={ped_param_ids[x.findtext('Id')]:x.findtext('Expression/Code') for x in pvs['PeatonalFranjaPrueba'].findall('FreeformParamValue')}
 assert prueba['modoFranjaPed']=='true' and prueba['pruebaSinteticaPed']=='true' and prueba['archivoSalidaPed']=='"corridas_peatonales_prueba.csv"'
 assert pvs['PeatonalFranjaPrueba'].findtext('NumberOfRuns')=='2' and float(pvs['PeatonalFranjaPrueba'].findtext('ModelTimeProperties/FinalTime'))<=18000
 assert prueba['horizonteArribosPedSeg']=='1800'
 assert ped_defaults_early['pruebaSinteticaPed']=='false'
 pvs={k:v for k,v in pvs.items() if k!='PeatonalFranjaPrueba'}
-for name,(runs,modo,archivo,final) in {'PeatonalCorridasApareadas':('40','true','"corridas_peatonales.csv"','17900'),
+for name,(runs,modo,archivo,final) in {'PeatonalCorridasJuan':('30','true','"corridas_peatonales.csv"','17900'),'PeatonalCorridasMatias':('30','true','"corridas_peatonales_matias.csv"','17900'),
                                        'PeatonalCorridasDemo':('6','false','"corridas_peatonales_demo.csv"','900')}.items():
  e=pvs[name]
  assert e.get('ActiveObjectClassId')==ped.findtext('Id')
  free0={ped_param_ids[x.findtext('Id')]:x.findtext('Expression/Code') for x in e.findall('FreeformParamValue')}
- if name=='PeatonalCorridasApareadas':
+ if name in PROD:
+  assert (free0['semillaPed'],free0['archivoSalidaPed'],e.findtext('NumberOfRuns'))==(*PROD[name],'30'), name
   # Producción por bloques (2026-12-07): 30 días = semillas 20260923-20260952. Cada máquina corre un bloque de días
   # completos (4 escenarios por día) dentro de ese rango, con su propio CSV de salida.
   import re as _re
@@ -646,7 +649,7 @@ for name,(runs,modo,archivo,final) in {'PeatonalCorridasApareadas':('40','true',
   _base,_por,_runs=int(_m.group(1)),int(_m.group(2)),int(e.findtext('NumberOfRuns'))
   assert _runs%_por==0 and 20260923<=_base and _base+_runs//_por-1<=20260952, (_base,_runs)
   assert _re.fullmatch(r'"corridas_peatonales(_[a-z]+)?\.csv"', free0['archivoSalidaPed'] or ''), free0['archivoSalidaPed']
- assert e.findtext('UseFreeformParameters')=='true' and (name=='PeatonalCorridasApareadas' or e.findtext('NumberOfRuns')==runs)
+ assert e.findtext('UseFreeformParameters')=='true' and (name in PROD or e.findtext('NumberOfRuns')==runs)
  # Apareadas en paralelo (2026-11-09): 10 días x 4 escenarios = n0 del procedimiento secuencial. Es seguro porque cada
  # fuente de azar tiene su generador (lo único static es la constante posesPed del pasajero) y la escritura de los CSV
  # está sincronizada.
@@ -657,16 +660,16 @@ for name,(runs,modo,archivo,final) in {'PeatonalCorridasApareadas':('40','true',
  free={ped_param_ids[x.findtext('Id')]:x.findtext('Expression/Code') for x in e.findall('FreeformParamValue')}
  assert set(free)==set(ped_param_ids.values())
  # Apareadas (2026-11-04): 4 escenarios por día (index % 4 = E0, E1, E3, E13) con el mismo día SBASE y la misma semilla.
- assert name=='PeatonalCorridasApareadas' or free['semillaPed']=='20260923L + index / 2'
+ assert name in PROD or free['semillaPed']=='20260923L + index / 2'
  assert free['molinetesOperativosPed']=='index % 2 == 0 ? 20 : 22'
  # Día hábil real (perfil SBASE y llegadas reales del Roca de ese día, Trenes Argentinos) y carga Poisson; el atraso
  # uniforme queda en 0 (sólo para sensibilidad, con el horario oficial).
  nuevos={k:free[k] for k in ('diaSbasePed','atrasoMaxRocaSeg','cargaTrenPoissonPed','llegadasRealesPed')}
- assert nuevos==({'diaSbasePed':'-2','atrasoMaxRocaSeg':'0','cargaTrenPoissonPed':'true','llegadasRealesPed':'true'} if name=='PeatonalCorridasApareadas'
+ assert nuevos==({'diaSbasePed':'-2','atrasoMaxRocaSeg':'0','cargaTrenPoissonPed':'true','llegadasRealesPed':'true'} if name in PROD
                  else {'diaSbasePed':None,'atrasoMaxRocaSeg':None,'cargaTrenPoissonPed':None,'llegadasRealesPed':None}), (name,nuevos)
- assert free['modoFranjaPed']==modo and (name=='PeatonalCorridasApareadas' or free['archivoSalidaPed']==archivo)
+ assert free['modoFranjaPed']==modo and (name in PROD or free['archivoSalidaPed']==archivo)
  calib={k:free[k] for k in ('proporcionRocaPed','demoraAccesoRocaSeg','duracionDescargaSeg','servicioPedSeg','servicioMinPedSeg','servicioMaxPedSeg')}
- if name=='PeatonalCorridasApareadas':
+ if name in PROD:
   # Escenario intermedio (T3.4, 2026-10-05): rangos de la §5 del plan; demora con D = 85 m (OpenStreetMap) y h = 5 m.
   # E3 y E13 (validación EMV/QR, [SUP]): triangular 1,5 / 1,8 / 2,5 s en lugar de 1,8 / 2,4 / 3,5 s.
   _serv=({'servicioPedSeg':'index % 4 >= 2 ? 1.8 : 2.4','servicioMinPedSeg':'index % 4 >= 2 ? 1.5 : 1.8','servicioMaxPedSeg':'index % 4 >= 2 ? 2.5 : 3.5'}
