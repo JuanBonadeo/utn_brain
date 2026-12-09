@@ -8,7 +8,7 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 
 | # | Error | Veces | Corrección |
 |---|---|---|---|
-| 1 | **Falta la conclusión en palabras (o es vacía)** | ×5 | Cada ítem cierra con una frase que **nombra el evento**: "La probabilidad de que pasen 10 días o más entre un accidente y el siguiente es 0,6065." No vale "la probabilidad es de 60,7 %". |
+| 1 | **Falta la conclusión en palabras (o es vacía)** | ×6 | Cada ítem cierra con una frase que **nombra el evento**: "La probabilidad de que pasen 10 días o más entre un accidente y el siguiente es 0,6065." No vale "la probabilidad es de 60,7 %". |
 | 2 | **Faltan los supuestos de la binomial** | ×3 | Escribir los "ya que": dos resultados, $\pi$ constante (y de dónde sale), independencia, $n$ fijo. |
 | 3 | **Variable con $n$ o $t$ genérico cuando el enunciado lo fija** | ×3 | Si son 20 impresoras: $Y$ = cantidad, *de las 20*, … y $Y \sim B(n=20;\ \pi)$. Sin $Y_n$. |
 | 4 | **Evento impreciso en la definición** | ×2 | Falta "antes de", "menos de", "más de". "Atendidos en 3,5 min" ≠ "atendidos en **menos de** 3,5 min". |
@@ -16,7 +16,7 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 | 6 | **Letras mezcladas** | ×4 | $E(X)$ cuando la variable es $T$; $P(A_1)$ por $P(A\mid V_1)$; $T$ mayúscula (v.a.) vs $t$ minúscula (longitud del intervalo): que se distingan en la letra; $P(Z < 240\text{ mm})$: **240 es un valor de $X$**, $Z$ no tiene unidades → $P(Z < z) = 0{,}10$. |
 | 7 | **Cola equivocada** (≤ en vez de ≥ o al revés) | ×2 | Garantía: $P(X<t)$ y no $P(Z>x)$; uniforme: $(x-a)/(b-a)$ es $P(X \le x)$, para "superior a" es $(b-x)/(b-a)$. Dibujar la cola antes de calcular. |
 | 8 | **No hacer control de razonabilidad** | ×2 | Un resultado de $4\times10^{-16}$ o de 0,2 cuando el promedio sugiere > 0,5 es una alarma: revisar antes de seguir. |
-| 9 | **Varianza usada como desvío** (o se suman desvíos) | ×1 | En sumas: $V(S) = n\,V(X)$ y recién después $\sigma_S = \sqrt{V(S)}$. 2021-08-24 #2a: se usó $0{,}49\cdot\sqrt{30}$ con $0{,}49 = V(X)$; lo correcto es $\sqrt{30\cdot 0{,}49} = 3{,}834$. En la $N(\ ;\ )$ va **σ**, no $\sigma^2$. |
+| 9 | **Varianza usada como desvío** (o se suman desvíos) | ×2 | En sumas: $V(S) = n\,V(X)$ y recién después $\sigma_S = \sqrt{V(S)}$. 2021-08-24 #2a: se usó $0{,}49\cdot\sqrt{30}$ con $0{,}49 = V(X)$; lo correcto es $\sqrt{30\cdot 0{,}49} = 3{,}834$. En la $N(\ ;\ )$ va **σ**, no $\sigma^2$. 2021-08-24 #3: $\sigma_R = 3 + 2 = 5$ en vez de $\sqrt{9+4} = 3{,}6056$. **Escribir siempre la línea de $V(\cdot)$ con los cuadrados antes de sacar σ.** |
 
 ## Notación y definiciones
 
@@ -68,4 +68,4 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 ## Log
 
 - 2026-12-08: creado con los errores de U2 (lun 7) y U3 discretas/continuas (mar 8).
-- 2026-12-09: U4, error 9 (varianza usada como desvío en el TCL).
+- 2026-12-09: U4, error 9 (varianza usada como desvío en el TCL; desvíos sumados en la obra A+B).
