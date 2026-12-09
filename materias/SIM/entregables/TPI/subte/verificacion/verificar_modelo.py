@@ -360,7 +360,8 @@ subprocess.run([javac,'-cp',':'.join(map(str,jars)),str(d/'SubtePedApiCheck.java
 # Parameter-variation entries reference parameter Ids; every other Id must be unique.
 references={id(x) for tag in ('FreeformParamValue','RangeVariationParamValue') for v in r.iter(tag) for x in v.findall('Id')}
 # AnyLogic 8.9.10 escribe <Id>0</Id> en cada DatasetExpression de un gráfico: no es un identificador de elemento.
-references|={id(x) for v in r.iter('DatasetExpression') for x in v.findall('Id') if (x.text or '').strip()=='0'}
+# Al guardar desde el IDE (2026-12-09) también lo escribe en consultas de inicialización y objetos internos de vías.
+references|={id(x) for x in r.iter('Id') if (x.text or '').strip()=='0'}
 ids=[(x.text or '').strip() for x in r.iter('Id') if id(x) not in references];assert len(ids)==len(set(ids)), 'Duplicate IDs'
 return_modifiers={x.text for x in r.iter('ReturnModificator')}
 assert return_modifiers <= {'VOID','RETURNS_VALUE'}, f'Invalid function return modifier: {return_modifiers}'
@@ -535,11 +536,13 @@ def _abs(nombre, paso=3):
  pts=[(float(q.findtext('X')),float(q.findtext('Y'))) for q in el.iter('Point')][::paso]
  return [(X+x,Y+y) for x,y in pts]
 # 2026-12-09: pasillo de 8 m (supuesto): muro norte corrido 3 m, salida de la plaza Y 919-999 y entrada al vestíbulo Y 305-385.
-assert _abs('pasilloRocaNorte')==[(-152,919),(-50,919),(-50,305),(80,305)]
+assert _abs('pasilloRocaNorte')==[(-150,660),(-50,660),(-50,305),(80,305)]
 assert _abs('paredIzquierdaNorte')==[(80,190),(80,305)]
 # Plaza: el lado oeste (X -280) se abre en el pie de cada escalera mecánica y la encierra en un bolsillo.
 # 2026-12-09: la plaza es un solo rectángulo entre las dos mecánicas (sin pared en X -280 entre Y 769 y 915).
-assert _abs('plazaTransbordo')==[(-152,919),(-152,660),(-280,660),(-280,739),(-386,739),(-386,945),(-280,945),(-280,1010),(-152,1010),(-152,999)], _abs('plazaTransbordo')
+# 2026-12-09 (Juan, en el IDE): plaza y pasillo forman un solo espacio; sin pared este de la plaza ni tramo
+# horizontal del muro norte del pasillo. El muro norte arranca en el borde norte de la plaza y sube por X -50.
+assert _abs('plazaTransbordo')==[(-150,660),(-152,660),(-280,660),(-280,739),(-386,739),(-386,945),(-280,945),(-280,1010),(-152,1010),(-152,999)], _abs('plazaTransbordo')
 assert _abs('pasilloRocaSur')==[(-152,999),(30,999),(30,385),(80,385)]
 assert _abs('bocaCentroHall',1)==[(-382,815),(-382,867)] and _abs('bocaCentroPlaza',1)==[(-379,815),(-379,867)]
 assert 'bocaPed' in {x.findtext('Name') for x in agents['Pasajero'].findall('Variables/Variable')}
