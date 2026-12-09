@@ -625,15 +625,16 @@ for e in [x for x in experiments if x.get('ActiveObjectClassId')==ped.findtext('
  assert {p.findtext('ParameterName') for p in e.findall('Parameters/Parameter')}==set(ped_param_ids.values()), e.findtext('Name')
 pvs={e.findtext('Name'):e for e in r.findall('Model/Experiments/ParamVariationExperiment')}
 # 2026-12-09: la producción se reparte en dos experimentos del mismo modelo (Juan días 1-15, Matías 16-30).
-PROD={'PeatonalCorridasJuan':('20260923L + index / 2','"corridas_peatonales.csv"'),'PeatonalCorridasMatias':('20260938L + index / 2','"corridas_peatonales_matias.csv"')}
-assert set(pvs)=={'PeatonalCorridasJuan','PeatonalCorridasMatias','PeatonalCorridasDemo','PeatonalFranjaPrueba'}, set(pvs)
+PROD={'PeatonalCorridasJuan':('20260923L + index / 2','"corridas_peatonales.csv"'),'PeatonalCorridasMatias':('20260938L + index / 2','"corridas_peatonales_matias.csv"'),
+      'PeatonalRapidaJuan':('20260923L + index / 2','"corridas_peatonales_rapida.csv"'),'PeatonalRapidaMatias':('20260938L + index / 2','"corridas_peatonales_rapida_matias.csv"')}
+assert set(pvs)==set(PROD)|{'PeatonalCorridasDemo','PeatonalFranjaPrueba'}, set(pvs)
 prueba={ped_param_ids[x.findtext('Id')]:x.findtext('Expression/Code') for x in pvs['PeatonalFranjaPrueba'].findall('FreeformParamValue')}
 assert prueba['modoFranjaPed']=='true' and prueba['pruebaSinteticaPed']=='true' and prueba['archivoSalidaPed']=='"corridas_peatonales_prueba.csv"'
 assert pvs['PeatonalFranjaPrueba'].findtext('NumberOfRuns')=='2' and float(pvs['PeatonalFranjaPrueba'].findtext('ModelTimeProperties/FinalTime'))<=18000
 assert prueba['horizonteArribosPedSeg']=='1800'
 assert ped_defaults_early['pruebaSinteticaPed']=='false'
 pvs={k:v for k,v in pvs.items() if k!='PeatonalFranjaPrueba'}
-for name,(runs,modo,archivo,final) in {'PeatonalCorridasJuan':('30','true','"corridas_peatonales.csv"','17900'),'PeatonalCorridasMatias':('30','true','"corridas_peatonales_matias.csv"','17900'),
+for name,(runs,modo,archivo,final) in {**{n:('30','true',PROD[n][1],'17900') for n in PROD},
                                        'PeatonalCorridasDemo':('6','false','"corridas_peatonales_demo.csv"','900')}.items():
  e=pvs[name]
  assert e.get('ActiveObjectClassId')==ped.findtext('Id')
@@ -648,7 +649,7 @@ for name,(runs,modo,archivo,final) in {'PeatonalCorridasJuan':('30','true','"cor
   assert _m, free0['semillaPed']
   _base,_por,_runs=int(_m.group(1)),int(_m.group(2)),int(e.findtext('NumberOfRuns'))
   assert _runs%_por==0 and 20260923<=_base and _base+_runs//_por-1<=20260952, (_base,_runs)
-  assert _re.fullmatch(r'"corridas_peatonales(_[a-z]+)?\.csv"', free0['archivoSalidaPed'] or ''), free0['archivoSalidaPed']
+  assert _re.fullmatch(r'"corridas_peatonales(_[a-z]+)*\.csv"', free0['archivoSalidaPed'] or ''), free0['archivoSalidaPed']
  assert e.findtext('UseFreeformParameters')=='true' and (name in PROD or e.findtext('NumberOfRuns')==runs)
  # Apareadas en paralelo (2026-11-09): 10 días x 4 escenarios = n0 del procedimiento secuencial. Es seguro porque cada
  # fuente de azar tiene su generador (lo único static es la constante posesPed del pasajero) y la escritura de los CSV
@@ -673,7 +674,8 @@ for name,(runs,modo,archivo,final) in {'PeatonalCorridasJuan':('30','true','"cor
   # Escenario intermedio (T3.4, 2026-10-05): rangos de la §5 del plan; demora con D = 85 m (OpenStreetMap) y h = 5 m.
   # E3 y E13 (validación EMV/QR, [SUP]): triangular 1,5 / 1,8 / 2,5 s en lugar de 1,8 / 2,4 / 3,5 s.
   _serv=({'servicioPedSeg':'index % 4 >= 2 ? 1.8 : 2.4','servicioMinPedSeg':'index % 4 >= 2 ? 1.5 : 1.8','servicioMaxPedSeg':'index % 4 >= 2 ? 2.5 : 3.5'}
-         if free['semillaPed'].endswith('/ 4') else {'servicioPedSeg':'2.4','servicioMinPedSeg':'1.8','servicioMaxPedSeg':'3.5'})
+         if free['semillaPed'].endswith('/ 4') else {'servicioPedSeg':'1.8','servicioMinPedSeg':'1.5','servicioMaxPedSeg':'2.5'} if 'Rapida' in name
+         else {'servicioPedSeg':'2.4','servicioMinPedSeg':'1.8','servicioMaxPedSeg':'3.5'})
   assert calib=={'proporcionRocaPed':'0.8','demoraAccesoRocaSeg':'10','duracionDescargaSeg':'30',**_serv}, calib
   rng={ped_param_ids[x.findtext('Id')]:x.findtext('Expression/Code') for x in e.findall('RangeVariationParamValue')}
   assert all(rng[k]==calib[k] for k in ('proporcionRocaPed','demoraAccesoRocaSeg','duracionDescargaSeg')), 'freeform y range deben coincidir'
