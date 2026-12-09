@@ -629,10 +629,11 @@ for name,(runs,modo,archivo,final) in {'PeatonalCorridasApareadas':('40','true',
   # Producción por bloques (2026-12-07): 30 días = semillas 20260923-20260952. Cada máquina corre un bloque de días
   # completos (4 escenarios por día) dentro de ese rango, con su propio CSV de salida.
   import re as _re
-  _m=_re.fullmatch(r'(\d{8})L \+ index / 4', free0['semillaPed'] or '')
+  # 2026-12-09: la producción final compara solo E0 contra E1 (índice / 2, validación base fija).
+  _m=_re.fullmatch(r'(\d{8})L \+ index / ([24])', free0['semillaPed'] or '')
   assert _m, free0['semillaPed']
-  _base,_runs=int(_m.group(1)),int(e.findtext('NumberOfRuns'))
-  assert _runs%4==0 and 20260923<=_base and _base+_runs//4-1<=20260952, (_base,_runs)
+  _base,_por,_runs=int(_m.group(1)),int(_m.group(2)),int(e.findtext('NumberOfRuns'))
+  assert _runs%_por==0 and 20260923<=_base and _base+_runs//_por-1<=20260952, (_base,_runs)
   assert _re.fullmatch(r'"corridas_peatonales(_[a-z]+)?\.csv"', free0['archivoSalidaPed'] or ''), free0['archivoSalidaPed']
  assert e.findtext('UseFreeformParameters')=='true' and (name=='PeatonalCorridasApareadas' or e.findtext('NumberOfRuns')==runs)
  # Apareadas en paralelo (2026-11-09): 10 días x 4 escenarios = n0 del procedimiento secuencial. Es seguro porque cada
@@ -655,8 +656,9 @@ for name,(runs,modo,archivo,final) in {'PeatonalCorridasApareadas':('40','true',
  if name=='PeatonalCorridasApareadas':
   # Escenario intermedio (T3.4, 2026-10-05): rangos de la §5 del plan; demora con D = 85 m (OpenStreetMap) y h = 5 m.
   # E3 y E13 (validación EMV/QR, [SUP]): triangular 1,5 / 1,8 / 2,5 s en lugar de 1,8 / 2,4 / 3,5 s.
-  assert calib=={'proporcionRocaPed':'0.8','demoraAccesoRocaSeg':'10','duracionDescargaSeg':'30','servicioPedSeg':'index % 4 >= 2 ? 1.8 : 2.4',
-                 'servicioMinPedSeg':'index % 4 >= 2 ? 1.5 : 1.8','servicioMaxPedSeg':'index % 4 >= 2 ? 2.5 : 3.5'}, calib
+  _serv=({'servicioPedSeg':'index % 4 >= 2 ? 1.8 : 2.4','servicioMinPedSeg':'index % 4 >= 2 ? 1.5 : 1.8','servicioMaxPedSeg':'index % 4 >= 2 ? 2.5 : 3.5'}
+         if free['semillaPed'].endswith('/ 4') else {'servicioPedSeg':'2.4','servicioMinPedSeg':'1.8','servicioMaxPedSeg':'3.5'})
+  assert calib=={'proporcionRocaPed':'0.8','demoraAccesoRocaSeg':'10','duracionDescargaSeg':'30',**_serv}, calib
   rng={ped_param_ids[x.findtext('Id')]:x.findtext('Expression/Code') for x in e.findall('RangeVariationParamValue')}
   assert all(rng[k]==calib[k] for k in ('proporcionRocaPed','demoraAccesoRocaSeg','duracionDescargaSeg')), 'freeform y range deben coincidir'
   assert all(rng[k]==v for k,v in nuevos.items()), 'freeform y range deben coincidir (día, atraso, Poisson)'

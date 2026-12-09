@@ -48194,7 +48194,7 @@ figurasPed.add(figura);]]></StartupCode>
 					<Z>0</Z>
 					<Rotation>0.0</Rotation>
 					<Color>-12490271</Color>
-					<Text><![CDATA[Bloque Juan - días 19 a 30 (semillas 20260941-20260952) x 4 escenarios (E0, E1, E3, E13), en paralelo (E0, E1, E3, E13), día SBASE sorteado, en paralelo]]></Text>
+					<Text><![CDATA[Producción E0 contra E1 - días 7 a 30 (semillas 20260929-20260952), día SBASE sorteado, en paralelo]]></Text>
 					<Font>
 						<Name>SansSerif</Name>
 						<Size>24</Size>
@@ -48237,7 +48237,7 @@ figurasPed.add(figura);]]></StartupCode>
 			<FreeformParamValue>	
 				<Id>1791000000179</Id>
 				<Expression Class="CodeValue">
-					<Code><![CDATA[20260941L + index / 4]]></Code>
+					<Code><![CDATA[20260929L + index / 2]]></Code>
 				</Expression>
 			</FreeformParamValue>
 			<FreeformParamValue>	
@@ -48252,7 +48252,7 @@ figurasPed.add(figura);]]></StartupCode>
 			<FreeformParamValue>	
 				<Id>1792000000011</Id>
 				<Expression Class="CodeValue">
-					<Code><![CDATA[index % 4 >= 2 ? 1.8 : 2.4]]></Code>
+					<Code><![CDATA[2.4]]></Code>
 				</Expression>
 			</FreeformParamValue>
 			<FreeformParamValue>	
@@ -48285,13 +48285,13 @@ figurasPed.add(figura);]]></StartupCode>
 			<FreeformParamValue>	
 				<Id>1792000000306</Id>
 				<Expression Class="CodeValue">
-					<Code><![CDATA[index % 4 >= 2 ? 1.5 : 1.8]]></Code>
+					<Code><![CDATA[1.8]]></Code>
 				</Expression>
 			</FreeformParamValue>
 			<FreeformParamValue>	
 				<Id>1792000000308</Id>
 				<Expression Class="CodeValue">
-					<Code><![CDATA[index % 4 >= 2 ? 2.5 : 3.5]]></Code>
+					<Code><![CDATA[3.5]]></Code>
 				</Expression>
 			</FreeformParamValue>
 			<FreeformParamValue>	
@@ -48476,7 +48476,7 @@ figurasPed.add(figura);]]></StartupCode>
 			</ModelTimeProperties>
 			<PresentationProperties>
 				<EnableZoomAndPanning>false</EnableZoomAndPanning>
-				<Title><![CDATA[Bloque Juan - días 19 a 30 (semillas 20260941-20260952) x 4 escenarios (E0, E1, E3, E13), en paralelo (E0, E1, E3, E13), día SBASE sorteado, en paralelo]]></Title>
+				<Title><![CDATA[Producción E0 contra E1 - días 7 a 30 (semillas 20260929-20260952), día SBASE sorteado, en paralelo]]></Title>
 				<EnableDeveloperPanel>true</EnableDeveloperPanel>
 				<ShowDeveloperPanelOnStart>false</ShowDeveloperPanelOnStart>
 			</PresentationProperties>
