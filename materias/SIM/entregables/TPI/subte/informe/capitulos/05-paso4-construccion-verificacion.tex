@@ -8,16 +8,19 @@ una lógica (\texttt{Main}, Process Modeling Library, cola común), que fue el p
 referencia verificada, y una peatonal (\texttt{MainPeatonal}, Pedestrian Library), que produce los resultados.
 La capa peatonal sigue al pasajero del Roca en dos niveles, sobre el plano de Trenes Argentinos georreferenciado
 con OpenStreetMap: baja por una de las 21 puertas de su tren en la primera vía libre, camina el andén y el hall
-entre los obstáculos del plano, baja por el grupo de escaleras mecánicas del bloque central de su lado
-($4{,}6/0{,}30 \approx 15{,}3$~s, con congestión posible), recorre la plaza de transbordo y el pasillo en L de
-84~m y llega al vestíbulo de $50 \times 34$~m, donde elige molinete, espera en su cola y valida. La calle entra
+entre los obstáculos del plano y baja al subsuelo por una de las tres bocas del bloque central: las escaleras
+mecánicas norte y sur, de 2,6~m cada una, o las escaleras fijas del centro, de 5,2~m. Elige la de menor tiempo
+estimado, que suma la distancia lateral y la gente que ya va rumbo a cada boca. Después recorre la plaza de
+transbordo y el pasillo en L de 84~m y 8~m de ancho, que forman un solo espacio, y llega al vestíbulo de
+$50 \times 34$~m, donde elige molinete, espera en su cola y valida. La calle entra
 por la escalera B3 de la calle Brasil. El vestíbulo aloja 28 molinetes: \EO{} suspende los 21 a 28 y \EI{} los
 23 a 28. Las capturas del modelo espacial y de la vista en cuatro bloques que pidió la cátedra están en los
 anexos~\ref{anx:recorrido} y~\ref{anx:presentacion}.
 
 Cada fuente de azar (el día, la carga de los trenes, la calle, el tiempo de validación y la velocidad) tiene su
 propio generador sembrado con la semilla de la réplica, de modo que los cuatro escenarios reciben los mismos
-pasajeros en los mismos instantes \parencite[cap.~11]{law2015}. La elección de cola suma al costo los pasajeros
+pasajeros en los mismos instantes \parencite[cap.~11]{law2015}; la elección de boca es determinista y no consume
+números aleatorios. La elección de cola suma al costo los pasajeros
 que caminan hacia cada molinete, para evitar que una oleada entera elija la misma cola vacía. Al terminar el
 drenaje la corrida escribe una fila de 20 campos (anexo~\ref{anx:csv}) solo si se cumple
 inyectados $=$ generados $=$ procesados $+$ atascados. El ruteo usa el camino más corto, sin peso de densidad,
@@ -30,7 +33,7 @@ por costo de cómputo; es una simplificación que vale igual para los cuatro esc
         Java y las ejercita con casos de resultado conocido: molinetes suspendidos, reparto de una oleada, espera
         cero de quien pasa directo, cierre de ingresos a las 09:30, mismos ingresos en los cuatro escenarios y
         media del servicio triangular. Comprueba también que la planilla calcula los mismos intervalos que Python
-        (diferencia menor que $10^{-6}$). La última ejecución, del 10/11/2026, pasó todos los controles.
+        (diferencia menor que $10^{-6}$). La última ejecución, del 09/12/2026 con el modelo de tres accesos, pasó todos los controles.
   \item \textbf{Traza manual}: una oleada de 5 pasajeros con 2 molinetes y 3~s de servicio da esperas de 0, 0,
         3, 3 y 6~s (media 2,4~s, P90 de 6~s, cola máxima de 3), y el modelo da exactamente esos valores.
   \item \textbf{Controles en cada corrida}: conservación y drenaje completo; si no se vacía el sistema, la fila

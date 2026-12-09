@@ -38,14 +38,18 @@ modo que el pasillo del modelo coincide con el real (anexo~\ref{anx:geometria}).
         andén hasta la cabecera. La dispersión con que la oleada llega al hall sale de esa caminata.
   \item \textbf{Hall (nivel 0).} El pasajero cruza el hall entre los obstáculos dibujados con la silueta del
         plano: las cabeceras de los andenes, el bloque central de escaleras, los vestuarios y las boleterías.
-  \item \textbf{Escaleras mecánicas.} Baja por uno de los dos grupos de escaleras mecánicas del bloque central:
-        el norte si bajó en un andén al norte del centro del bloque y el sur en otro caso. Cada escalera es un
-        área en pendiente de $10{,}5 \times 2{,}8$~m, con 4,6~m de desnivel y velocidad máxima de 0,685~m/s, de
-        modo que la bajada lleva $4{,}6/0{,}30 \approx 15{,}3$~s. La bajada se camina y puede congestionarse. Las
-        escaleras fijas del centro del bloque no se modelan.
+  \item \textbf{Bajada al subsuelo.} Hay tres bocas en la cara oeste del bloque central: los dos grupos de
+        escaleras mecánicas, norte y sur, con bocas de 2,6~m, y entre ellos las escaleras fijas del centro del
+        bloque, que figuran en el plano de Trenes Argentinos, con una boca de 5,2~m que llega a la plaza entre
+        las dos mecánicas. Cada pasajero elige la boca de menor tiempo estimado (anexo~\ref{anx:logica}). Cada
+        escalera mecánica es un área en pendiente de $10{,}5 \times 2{,}8$~m, con 4,6~m de desnivel y velocidad
+        máxima de 0,685~m/s, de modo que la bajada lleva $4{,}6/0{,}30 \approx 15{,}3$~s. La bajada se camina
+        y puede congestionarse.
   \item \textbf{Subsuelo (nivel $-4{,}60$~m).} Al pie de las escaleras está la plaza de transbordo, de donde sale
-        un pasillo en L de 84~m y 5~m de ancho sobre la traza del pasillo subterráneo de OpenStreetMap. La plaza
-        y el ancho del pasillo son supuestos.
+        un pasillo en L de 84~m y 8~m de ancho sobre la traza del pasillo subterráneo de OpenStreetMap. La plaza
+        y el pasillo forman un solo espacio, sin pared entre las mecánicas ni pared este de la plaza, y la entrada
+        al vestíbulo también mide 8~m. La plaza, el pasillo y sus anchos son supuestos, porque no hay plano del
+        subsuelo.
   \item \textbf{Vestíbulo.} Mide $50 \times 34$~m. La calle entra por la escalera B3 de la calle Brasil, en su
         posición real. La zona no paga tiene boletería, máquinas de carga y columnas como obstáculos. Los
         molinetes forman dos bancos de 14 pasos de 1~m separados por una cabina, y la zona paga empieza donde el
@@ -110,6 +114,12 @@ validaciones del día. La demanda de la calle se genera por adelgazamiento (\emp
 Poisson con la tasa de cada ventana. Si falta un parámetro sin dato, la inicialización se detiene con un error
 explícito en lugar de usar un valor oculto.
 
+\textbf{Elección de boca.} Al bajar del tren, la función \texttt{elegirBocaPed} asigna a cada pasajero una de
+las tres bocas del bloque central. Para cada boca estima un tiempo: la distancia lateral desde la puerta del
+tren hasta la boca, a 1,3~m/s, más la gente que ya va rumbo a esa boca dividida por su capacidad, de
+1,3~peatones/m/s por el ancho (2,6, 5,2 y 2,6~m). Elige la de menor tiempo y suma al pasajero al contador de
+esa boca. Es determinista: no consume números aleatorios, así que mantiene los números comunes entre escenarios.
+
 \textbf{Elección de cola.} \texttt{PedService} delega la elección en una función propia,
 \texttt{elegirColaPed}. Para cada molinete habilitado, la función calcula el desvío lateral a 1,3~m/s más
 los pasajeros ya asignados a ese molinete que todavía no empezaron a validar, multiplicados por el tiempo
@@ -127,8 +137,7 @@ conservación. Los atascados son los pocos pasajeros que el cierre por atasco ex
 
 \textbf{Ruteo.} Un elemento Pedestrian Settings fija el peso de densidad del ruteo en cero: cada peatón va por
 el camino más corto en lugar de esquivar las zonas cargadas. No cambia ninguna decisión del modelo, porque la
-escalera la determina el lado del hall y el molinete la regla de elección, y vale igual para los cuatro
-escenarios. Se adoptó por costo de cómputo (anexo~\ref{anx:pilotos-produccion}) y se declara como simplificación.
+boca y el molinete los determinan sus reglas de elección, y vale igual para los cuatro escenarios. Se adoptó por costo de cómputo (anexo~\ref{anx:pilotos-produccion}) y se declara como simplificación.
 
 \textbf{Números aleatorios comunes.} Cada fuente de azar tiene su propio generador, sembrado a partir de la
 semilla de la réplica: el día, la carga de los trenes, la calle, el tiempo de validación y la velocidad de
@@ -136,10 +145,13 @@ marcha. Los cuatro escenarios de una réplica reciben el mismo día, los mismos 
 los mismos instantes, con las mismas velocidades \parencite[cap.~11]{law2015}. Lo único que cambia es la
 cantidad de molinetes habilitados y la distribución del tiempo de validación.
 
-\textbf{Automatización.} El experimento de variación de parámetros \texttt{PeatonalCorridasApareadas}
-ejecuta 40 corridas con evaluaciones en paralelo. La corrida $j$ usa la semilla $20260923 + \lfloor j/4 \rfloor$
-y el escenario $j \bmod 4$: \EO{}, \EI{}, \ET{} y \EIT{}. Cada grupo de cuatro corridas consecutivas comparte la
-semilla y, por lo tanto, el día. Un script (\texttt{cargar\_corridas.py}) valida las filas y las transfiere a la
+\textbf{Automatización.} La producción usa cuatro experimentos de variación de parámetros del mismo modelo,
+uno por máquina y par de escenarios: \texttt{PeatonalCorridasJuan} y \texttt{PeatonalCorridasMatias} corren
+\EO{} y \EI{} para los días 1 a 15 y 16 a 30, y \texttt{PeatonalRapidaJuan} y \texttt{PeatonalRapidaMatias}, \ET{}
+y \EIT{}. Todos usan las semillas 20260923 a 20260952, de modo que la réplica $j$ tiene la misma
+semilla y el mismo día en los cuatro escenarios, y ejecutan una corrida por vez. \texttt{juntar\_corridas.py}
+une las cuatro salidas en \texttt{corridas\_produccion\_final.csv} y avisa si una corrida aparece dos veces con
+valores distintos. Otro script (\texttt{cargar\_corridas.py}) valida las filas y las transfiere a la
 planilla de análisis sin transcripción manual. Rechaza filas de demostración, corridas incompletas, réplicas sin
 \EO{}, escenarios con distinto día o distinta demanda y violaciones de conservación.
 
@@ -175,8 +187,8 @@ en un arnés de prueba con casos de resultado conocido:
   \item la fila de salida tiene los 20 campos en el orden de la planilla.
 \end{itemize}
 También comprueba que la planilla calcula los mismos intervalos de confianza que una implementación
-independiente en Python, con una diferencia menor que $10^{-6}$. La última ejecución, del 10/11/2026,
-pasó todos los controles.
+independiente en Python, con una diferencia menor que $10^{-6}$. La última ejecución, del 09/12/2026 con el
+modelo de tres accesos, pasó todos los controles.
 
 \textbf{Traza manual.} En la capa lógica se reprodujo una oleada de 5 pasajeros con 2 molinetes y 3~s de
 servicio, cuyo resultado se calcula a mano. Las esperas son 0, 0, 3, 3 y 6~s: espera media de 2,4~s, P90
@@ -200,7 +212,7 @@ salidas de cada corrida se versionan junto al modelo que las produjo.
 
 \begin{table}[H]
 \centering
-\caption{Parámetros de \texttt{MainPeatonal} en \texttt{PeatonalCorridasApareadas}}
+\caption{Parámetros de \texttt{MainPeatonal} en los experimentos de producción}
 \label{tab:anx-parametros}
 \small
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.4cm} l X@{}}
@@ -218,6 +230,8 @@ Parámetro & Valor & Significado \\
 \texttt{atrasoMaxRocaSeg} & 0 & Atraso adicional (solo para sensibilidad con el horario oficial) \\
 Velocidad de marcha & U(1,1; 1,5)~m/s & Generador propio \\
 Escaleras mecánicas & 0,685~m/s & 10,5~m con 4,6~m de desnivel a 0,30~m/s vertical \\
+Bocas al subsuelo & 2,6; 5,2; 2,6~m & Mecánica norte, fijas, mecánica sur; capacidad 1,3~peatones/m/s [supuesto] \\
+Pasillo y plaza & 8~m de ancho & Un solo espacio hasta la entrada del vestíbulo [supuesto] \\
 \bottomrule
 \end{tabularx}
 \end{table}

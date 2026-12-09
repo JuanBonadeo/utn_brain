@@ -1,17 +1,21 @@
 \section{Paso 5: ejecuciones piloto}
 \label{sec:paso5-pilotos}
-% Origen: 02-modelo-anylogic.md §7 y SIM.md (log del 24/09 al 10/11). Historia completa de los pilotos: anexo E.
+% Origen: 02-modelo-anylogic.md §7 y SIM.md (log del 24/09 al 09/12). Historia completa de los pilotos: anexo E.
 
 Los pilotos buscaban comprobar en el motor de AnyLogic lo que el verificador comprueba en el arnés, medir el
 tiempo de cómputo y encontrar fallas antes de producir. La historia completa está en el anexo~\ref{anx:pilotos};
 lo aprendido se resume así. El primer piloto de la franja completa no drenaba: con 23~\% de utilización, la cola
 llegaba a 497 personas. La causa era que la elección de cola se evaluaba antes de sortear el tiempo de
 validación, por lo que la fila no pesaba; se corrigió usando el tiempo de referencia. Después, un peatón
-encerrado en el contorno de la cabina cortaba las corridas, y un acceso con una sola escalera supuesta fabricaba
-una congestión falsa antes de los molinetes, que se resolvió con las escaleras del plano. En la producción con
-días reales se agregaron el \emph{cierre por atasco} (pasadas las 09:30, si en 15~minutos no sale nadie y quedan
-a lo sumo $\max(20;\ 0{,}5~\%)$ pasajeros, se excluyen y se informan) y el ruteo sin peso de densidad, que
-aceleró la corrida de 3 a 4 veces. Ninguna de estas fallas producía un error, solo resultados plausibles pero
-equivocados o corridas que no terminaban; por eso el verificador incorporó un control para cada una. El tiempo
-por corrida pasó de unos 43~minutos con el sistema atascado a unos 170~s con días reales, lo que fijó la
-producción en tandas en paralelo (tabla~\ref{tab:computo}).
+encerrado en el contorno de la cabina cortaba las corridas. El acceso al subsuelo fabricó dos veces una
+congestión falsa antes de los molinetes. Primero, una sola escalera supuesta; se reemplazó por las dos escaleras
+mecánicas del plano. Después, con esas dos bajadas, a las 08:15 había unas \num{1000} personas en camino y la
+cola en los molinetes era casi nula: el P90 del tránsito del Roca a la cola era de 766~s y las oleadas llegaban
+amortiguadas, justo lo que se quiere estudiar. Se sumaron las escaleras fijas del bloque central como tercera
+bajada, la elección de boca por tiempo estimado y un pasillo de 8~m; el tránsito bajó a unos 428~s.
+En la producción con días reales se agregaron además el \emph{cierre por atasco} (pasadas las 09:30, si en
+15~minutos no sale nadie y quedan a lo sumo $\max(20;\ 0{,}5~\%)$ pasajeros, se excluyen y se informan) y el
+ruteo sin peso de densidad, que aceleró la corrida de 3 a 4 veces. Ninguna de estas fallas producía un error,
+solo resultados plausibles pero equivocados o corridas que no terminaban; por eso el verificador incorporó un
+control para cada una. Con los tres accesos, una corrida tarda de 1 a 2~minutos, y las 120 de la producción se
+pudieron correr en serie (tabla~\ref{tab:computo}).

@@ -48,6 +48,7 @@ uniforme entre 1,1 y 1,5~m/s \parencite{li2024} y el diámetro del peatón, 0,5~
 \caption{Parámetros sin dato publicado: rangos}
 \label{tab:parametros}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llll@{}}
 \toprule
 Parámetro & Optimista & Intermedio & Pesimista \\
@@ -57,7 +58,7 @@ Descenso por las puertas (s) & 45 & 30 & 20 \\
 Demora hasta abrir las puertas (s) & 5 & 10 & 20 \\
 Proporción que llega en tren & 0,70 & 0,80 & 0,90 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \subsection{Modelo conceptual}
@@ -73,9 +74,9 @@ elegido; los molinetes son servidores paralelos, cada uno con su propia cola (fi
         excluyeron cinco días con el servicio interrumpido (menos de 40 trenes, frente a una mediana de 49).
   \item \textbf{Demanda.} Una fracción $p$ de $d_k$ viaja en tren. Cada tren lleva la demanda acumulada desde
         el tren anterior \emph{de su mismo ramal}, y su pasaje efectivo se sortea con una distribución de
-        Poisson con esa media [supuesto]. El pasaje baja por las 21 puertas, camina el andén y el hall, baja por
-        la escalera del bloque central de su lado y sigue por la plaza de transbordo y el pasillo hasta el
-        vestíbulo. El resto, $(1-p)\,d_k$, entra desde la calle con llegadas de Poisson no homogéneas. El total
+        Poisson con esa media [supuesto]. El pasaje baja por las 21 puertas, camina el andén y el hall, baja al
+        subsuelo por una de las tres bocas del bloque central (dos escaleras mecánicas y las escaleras fijas),
+        la de menor tiempo estimado, y sigue por la plaza de transbordo y el pasillo hasta el vestíbulo. El resto, $(1-p)\,d_k$, entra desde la calle con llegadas de Poisson no homogéneas. El total
         de la franja coincide con el dato, y solo se generan ingresos antes de las 09:30.
   \item \textbf{Elección y servicio.} Cada pasajero elige el molinete habilitado que minimiza el desvío lateral
         respecto de su recorrido, convertido a tiempo a 1,3~m/s, más la espera estimada (pasajeros ya

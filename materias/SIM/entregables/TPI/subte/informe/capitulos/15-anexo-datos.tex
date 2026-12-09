@@ -88,7 +88,7 @@ Trenes Argentinos respondió el 26/10/2026 \parencite{sofse2026nota}. Envió:
 \end{itemize}
 Informó además que no existen estudios de trasbordo hacia el subte. Estos datos llegaron después de la
 primera producción, la del 05/10 con un día promedio. El modelo final los usa como entradas: el plano fija los
-andenes, el hall y las escaleras mecánicas, y cada réplica toma las llegadas reales de su día. La matriz
+andenes, el hall y las escaleras del bloque central, y cada réplica toma las llegadas reales de su día. La matriz
 origen-destino se usa en la validación (anexo~\ref{anx:validacion}). SBASE prorrogó su plazo de
 respuesta y, al cierre de este informe, no había enviado el plano del subsuelo: la plaza de transbordo y el
 interior del vestíbulo siguen siendo supuestos.
@@ -150,8 +150,9 @@ acumulada es la media del pasaje del tren: la cantidad efectiva se sortea con un
 franja coincide con el dato; ventana por ventana, el ingreso se corre hacia el tren siguiente.
 
 El pasaje de cada tren baja por las 21 puertas de su lado del andén, de forma pareja durante el descenso,
-y desde ahí camina el andén y el hall, baja por la escalera del bloque central que le queda de su lado y sigue
-por la plaza de transbordo y el pasillo hasta el vestíbulo. El resto, $(1-p)\,d_k$, entra desde la
+y desde ahí camina el andén y el hall, baja al subsuelo por una de las tres bocas del bloque central (la de
+menor tiempo estimado; anexo~\ref{anx:logica}) y sigue por la plaza de transbordo y el pasillo hasta el
+vestíbulo. El resto, $(1-p)\,d_k$, entra desde la
 calle con llegadas de Poisson no homogéneas a la tasa de cada ventana. Solo se generan ingresos antes de las
 09:30.
 
@@ -168,10 +169,11 @@ Además de los rangos de la tabla~\ref{tab:parametros}, el modelo adopta estos s
         con el servicio del Roca interrumpido quedan fuera del estudio.
   \item El pasaje de cada tren es una variable de Poisson cuya media es la demanda acumulada de su ramal.
   \item El hall, el andén y las escaleras del bloque central siguen el plano de Trenes Argentinos. La plaza
-        de transbordo, el ancho del pasillo y el interior del vestíbulo son supuestos
-        (anexo~\ref{anx:recorrido}), porque SBASE no envió el plano del subsuelo.
-  \item Todo pasajero del Roca que entra al modelo baja por las escaleras mecánicas; las escaleras fijas del
-        bloque central no se modelan.
+        de transbordo, el pasillo de 8~m, la llegada de las escaleras fijas a la plaza y el interior del
+        vestíbulo son supuestos (anexo~\ref{anx:recorrido}), porque SBASE no envió el plano del subsuelo.
+  \item Todo pasajero del Roca que entra al modelo baja por una de las tres bocas del bloque central: las
+        escaleras mecánicas norte y sur o las escaleras fijas del centro. Elige la de menor tiempo estimado
+        [supuesto].
 \end{enumerate}
 El supuesto~4 reemplaza a dos versiones anteriores (perfil medio en todas las réplicas y trenes en
 horario), que la validación mostró optimistas: un atraso variable junta trenes que el horario separa.

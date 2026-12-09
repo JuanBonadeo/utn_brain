@@ -1,12 +1,12 @@
 \section{Paso 9: análisis de los datos de salida}
 \label{sec:paso9-analisis}
-% Origen: analisis_corridas.py y resultados_informe.py sobre corridas_peatonales.csv (tablas en ../generado/).
+% Origen: analisis_corridas.py y resultados_informe.py sobre corridas_produccion_final.csv (tablas en ../generado/).
 % Variación entre días, secundarias, efecto de los NAC y n*: anexo G.
 
 \textbf{Método.} Se aplica lo fijado antes de correr (sección~\ref{sec:paso7-diseno-experimentos}): para cada
 alternativa y medida se forma la diferencia apareada $Z_j$ y se construye el intervalo $t$ sobre las $n$
-diferencias \parencite{law2015}, con nivel de Bonferroni $1 - 0{,}05/9$ para las primarias. Con $n = 6$ pares,
-$t_{5;\,1-0{,}05/18} = 4{,}655$.
+diferencias \parencite{law2015}, con nivel de Bonferroni $1 - 0{,}05/\kBonferroni$ (\nivelBonferroni~\%) para
+las primarias. Con $n = \nPares$ pares, $t_{29;\,1-0{,}05/18} = \tCritico$.
 
 \subsection{Resultados por escenario}
 
@@ -14,13 +14,14 @@ La tabla~\ref{tab:resultados-escenarios} muestra la media de cada medida entre l
 
 \entradaGenerada{tabla-resultados}
 
-\textbf{Niveles absolutos.} En la situación actual (\EO{}), el pasajero típico espera unos 8~s en la cola. El
-P90 es de 19,8~s y el 5,4~\% espera más de 30~s. En el pico de 08:15 a 08:45 el P90 sube a 24,6~s. Son esperas
-cortas en promedio, coherentes con un sistema subutilizado: la utilización media de los molinetes es del
-24~\%. La cola existe, pero es transitoria: en promedio hay 15,5 personas en cola y el máximo del día llega
-a 64. El P90 de \EO{} va de 14,7 a 29,7~s según el día, pero el orden de los escenarios se
-repite los seis días: $\EIT{} < \EI{} \approx \ET{} < \EO{}$. Las secundarias bajan en el mismo orden; el
-tránsito del Roca y el tiempo de drenaje no sirven para comparar escenarios (anexo~\ref{anx:variacion}).
+\textbf{Niveles absolutos.} En la situación actual (\EO{}), la espera media es de \esperaMediaEO{}~s. El P90 es
+de \pNoventaEO{}~s y la proporción que espera más de 30~s es \propTreintaEO{}. En el pico de 08:15 a 08:45 el
+P90 sube a \picoPNoventaEO{}~s. Son esperas cortas en promedio, coherentes con un sistema subutilizado: la
+utilización media de los molinetes es \utilEO{}. La cola existe, pero es transitoria: en promedio hay \lqEO{}
+personas en cola y el máximo del día llega a \qmaxEO{}. El P90 de \EO{} va de 15,6 a 38,1~s según el día, pero
+las tres alternativas quedan por debajo de \EO{} los 30 días. Las secundarias bajan en el mismo orden que las
+primarias; el tránsito del Roca y el tiempo de drenaje no sirven para comparar escenarios
+(anexo~\ref{anx:variacion}).
 
 \subsection{Comparación con la situación actual}
 
@@ -33,31 +34,50 @@ contra \EO{} en las tres medidas primarias, con su intervalo de Bonferroni.
 \centering
 \figuraSiExiste{tpi-subte-res-forest.png}{0.85\textwidth}
 \caption{Diferencia de cada alternativa contra \EO{} en las medidas primarias, con su intervalo de confianza
-simultáneo (Bonferroni, $k = 9$). Un intervalo entero a la izquierda del cero es una mejora con evidencia
-estadística.}
+simultáneo (Bonferroni, $k = \kBonferroni$). Un intervalo entero a la izquierda del cero es una mejora con
+evidencia estadística.}
 \label{fig:forest}
 \end{figure}
 
-\textbf{Regla de decisión.} Los nueve intervalos quedan enteros por debajo de cero. Con 6 días y confianza
-conjunta de al menos el 95~\%, cada alternativa mejora las tres medidas primarias frente a \EO{}. \EI{}
-(22 molinetes) baja el P90 en 7,95~s ($-40$~\%), la proporción con espera mayor a 30~s en 4,0 puntos
-($-74$~\%) y el P90 del pico en 11,25~s ($-46$~\%); \ET{} (validación rápida), en 7,35~s ($-37$~\%), 2,9 puntos
-($-53$~\%) y 9,70~s ($-40$~\%), y \EIT{} (las dos), en 11,25~s ($-57$~\%), 5,0 puntos ($-92$~\%) y 15,20~s
-($-62$~\%). Los intervalos son anchos: el de \EI{} en el P90 va de $-15{,}8$ a $-0{,}1$~s. Lo que está
-establecido es el signo de la mejora; su tamaño, con 6 días, queda impreciso.
+\textbf{Regla de decisión.} Los nueve intervalos quedan enteros por debajo de cero. Con \nPares{} réplicas y
+confianza conjunta de al menos el 95~\%, cada alternativa mejora las tres medidas primarias frente a \EO{}.
+En el P90, la diferencia contra \EO{} es de \difPNoventaEI{}~s [\icInfPNoventaEI{}; \icSupPNoventaEI{}]
+para \EI{} (22 molinetes, \cambioPNoventaEI{}), de \difPNoventaET{}~s [\icInfPNoventaET{}; \icSupPNoventaET{}]
+para \ET{} (validación rápida, \cambioPNoventaET{}) y de \difPNoventaEIT{}~s [\icInfPNoventaEIT{};
+\icSupPNoventaEIT{}] para \EIT{} (las dos, \cambioPNoventaEIT{}). Los semianchos van de 1,9 a 3,4~s en el P90 y de 2,1 a 4,6~s en el P90 del pico: el signo
+de la mejora y el orden de las alternativas quedan establecidos, y su tamaño, con un margen de pocos segundos.
 
 \textbf{Entre alternativas.} La regla pide recomendar la de menor P90 solo si el intervalo frente a las otras
-también lo sostiene. Fuera de la familia principal, con el mismo nivel de 99,44~\%, \EIT{} tiene menor P90 que
-\EI{} ($-3{,}3$~s, IC $[-4{,}6;\,-2{,}0]$) y que \ET{} ($-3{,}9$~s, IC $[-6{,}8;\,-1{,}0]$), y entre \EI{} y
-\ET{} no hay diferencia demostrable ($-0{,}6$~s, IC $[-2{,}4;\,1{,}2]$). En la proporción mayor a 30~s y en el
-P90 del pico, los intervalos de \EIT{} contra \ET{} contienen al cero: la ventaja de \EIT{} se sostiene en el
-P90 de la franja, que es la medida principal.
+también lo sostiene. La tabla~\ref{tab:entre-alternativas} compara las alternativas de a pares, con el mismo
+$t$ apareado y Bonferroni con $k = 3$ por par (las tres primarias). Los nueve intervalos quedan enteros por
+debajo de cero: el orden es $\EIT{} < \EI{} < \ET{}$ en las tres medidas. Habilitar los 22 molinetes rinde más
+que validar rápido con los 20 actuales, y las dos medidas juntas superan a cada una por separado.
+
+\begin{table}[H]
+\centering
+\caption{Diferencias apareadas entre alternativas en las medidas primarias}
+\label{tab:entre-alternativas}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Par & P90 de espera (s) & Proporción con espera $>$ 30 s & P90 cohorte pico (s) \\
+\midrule
+\EIT{} $-$ \EI{} & \num{-4.58} [\num{-5.39}; \num{-3.77}] & \num{-0.014} [\num{-0.019}; \num{-0.009}] & \num{-6.29} [\num{-7.65}; \num{-4.93}] \\
+\EI{} $-$ \ET{}  & \num{-1.44} [\num{-2.21}; \num{-0.67}] & \num{-0.016} [\num{-0.020}; \num{-0.011}] & \num{-4.23} [\num{-5.84}; \num{-2.62}] \\
+\EIT{} $-$ \ET{} & \num{-6.02} [\num{-7.40}; \num{-4.64}] & \num{-0.030} [\num{-0.038}; \num{-0.022}] & \num{-10.52} [\num{-13.23}; \num{-7.81}] \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize Media de la diferencia e IC con Bonferroni $k = 3$ por par (\num{98.33}~\%, $t_{29} = \num{2.541}$),
+sobre los mismos 30 pares. Fuera de la familia principal de $k = \kBonferroni$.
+\end{table}
 
 \textbf{Números aleatorios comunes y réplicas.} La correlación del P90 entre \EO{} y cada alternativa es de
-0,98, y la varianza de la diferencia queda entre un 43 y un 76~\% por debajo de la de corridas independientes:
-sin números comunes, los intervalos habrían sido entre 1,3 y 2 veces más anchos (anexo~\ref{anx:nac}). Con los
-semianchos fijados, $n^{*}$ va de 87 a 338 días para los percentiles y de 20 a 54 para la proporción
-(anexo~\ref{anx:n-necesario}), cifras inalcanzables. Se decidió no agregar días: la pregunta es si cada
-alternativa mejora, y eso lo responde el signo de los nueve intervalos, que ya excluyen al cero. El tamaño de la
-mejora queda impreciso y se informa con su intervalo. Con $n = 6$, por debajo del $n_0 = 10$ planificado, el
-resultado se apoya en un $t$ crítico más exigente (4,655 con 5 grados de libertad, contra 3,622 con 9).
+0,97, y la varianza de la diferencia queda entre un 38 y un 84~\% por debajo de la de corridas independientes:
+para \EI{}, $\operatorname{Var}(D) = 21{,}2$ frente a $\operatorname{Var}(X_{\EO{}}) + \operatorname{Var}(X_{\EI{}})
+= 68{,}7$~s$^2$. Sin números comunes, los intervalos habrían sido entre 1,3 y 2,5 veces más anchos
+(anexo~\ref{anx:nac}). Para un semiancho de 1~s, $n^{*}$ va de \nNecPNoventaET{} a \nNecPicoPNoventaEIT{} días
+en los percentiles, y para 0,01 en la proporción, de \nNecPropTreintaET{} a \nNecPropTreintaEIT{}
+(anexo~\ref{anx:n-necesario}). Las 30 réplicas no alcanzan esa precisión, pero sí responden la pregunta: si
+cada alternativa mejora y en qué orden. Un tamaño más preciso pediría más réplicas.

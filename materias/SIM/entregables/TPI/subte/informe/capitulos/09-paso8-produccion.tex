@@ -1,11 +1,11 @@
 \section{Paso 8: corridas de producción}
 \label{sec:paso8-produccion}
-% Origen: experimento PeatonalCorridasApareadas, corridas_peatonales.csv y cargar_corridas.py (2026-11-10).
-% Días simulados y parámetros del experimento: anexos D y G.
+% Origen: experimentos PeatonalCorridasJuan/Matias y PeatonalRapidaJuan/Matias, juntar_corridas.py y
+% corridas_produccion_final.csv (2026-12-09). Días simulados y parámetros del experimento: anexos D y G.
 
-La producción usa el experimento \texttt{PeatonalCorridasApareadas} con la configuración de la
-tabla~\ref{tab:produccion}; los parámetros del modelo están en el anexo~\ref{anx:parametros}. Las cuatro
-corridas de una réplica comparten la semilla, el día sorteado y todas las fuentes de azar.
+La producción usa la configuración de la tabla~\ref{tab:produccion}; los parámetros del modelo están en el
+anexo~\ref{anx:parametros}. Las cuatro corridas de una réplica comparten la semilla, el día sorteado y todas las
+fuentes de azar.
 
 \begin{table}[H]
 \centering
@@ -16,27 +16,32 @@ corridas de una réplica comparten la semilla, el día sorteado y todas las fuen
 \toprule
 Elemento & Valor \\
 \midrule
-Réplicas & Diseñadas: $n_0 = 10$ días hábiles. Completadas: 6, semillas \num{20260923} a \num{20260928} \\
-Corridas & 24 de las 40 previstas: corrida $j$ con semilla $20260923 + \lfloor j/4 \rfloor$ y escenario $j \bmod 4$ (\EO{}, \EI{}, \ET{}, \EIT{}) \\
-Día de cada réplica & Sorteado con la semilla entre los 75 días hábiles de marzo a junio de 2026 con servicio normal del Roca \\
+Réplicas & 30 días hábiles por escenario, semillas 20260923 a 20260952 \\
+Corridas & 120: 4 escenarios (\EO{}, \EI{}, \ET{}, \EIT{}) $\times$ 30 semillas \\
+Día de cada réplica & Sorteado con reposición entre los 75 días hábiles de marzo a junio de 2026 con servicio normal del Roca: \nDias{} días distintos \\
 Trenes & Llegadas reales de ese día, con carga de Poisson y el total del Roca igual al 80~\% de las validaciones del día \\
 Validación & \EO{} y \EI{}: triangular (1,8; 2,4; 3,5)~s. \ET{} y \EIT{}: triangular (1,5; 1,8; 2,5)~s \\
 Demora y descarga & 10~s de apertura de puertas; descenso por 21 puertas en 30~s \\
+Acceso al subsuelo & Tres bocas en el bloque central (mecánicas norte y sur de 2,6~m, fijas de 5,2~m), elegidas por tiempo estimado \\
 Franja & Ingresos de 07:00 a 09:30; la corrida sigue hasta que sale el último pasajero (tope técnico en \num{17900}~s) \\
 Cierre por atasco & Pasadas las 09:30, si en 15~min no sale nadie y quedan a lo sumo $\max(20;\ 0{,}5~\%)$ pasajeros, se excluyen de las medidas y se informan (sección~\ref{sec:paso5-pilotos}) \\
 Ruteo peatonal & Camino más corto, sin peso de densidad (elemento Pedestrian Settings) \\
-Ejecución & Evaluaciones en paralelo, sin animación, AnyLogic~8.9.10 PLE \\
+Ejecución & En serie, de a una corrida, sin animación, AnyLogic~8.9 PLE, en dos máquinas (macOS y Windows) con cuatro experimentos del mismo modelo: \texttt{PeatonalCorridasJuan} y \texttt{PeatonalCorridasMatias} (\EO{} y \EI{}, días 1 a 15 y 16 a 30) y \texttt{PeatonalRapidaJuan} y \texttt{PeatonalRapidaMatias} (\ET{} y \EIT{}) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\textbf{Controles.} El cargador \texttt{cargar\_corridas.py} leyó 24 filas \texttt{CSV\_PEATONAL} (6 semillas con
-\EO{} y 6 pares completos por alternativa), ninguna \texttt{INCOMPLETO}. En cada corrida se cumplió la
-conservación, con entre 19 y 66 atascados (0,1 a 0,4~\% de los pasajeros, por debajo del tope de descarte), y en
-cada réplica los cuatro escenarios tuvieron el mismo día y los mismos generados. Ninguna fila se transcribió a
-mano. Los intervalos salen de \texttt{analisis\_corridas.py}, porque la planilla
-\texttt{04-resultados-corridas.xlsx} los habilita recién con 10 pares; \texttt{resultados\_informe.py} genera
-las tablas y figuras con las mismas funciones. Los seis días sorteados (del 06/03 al 05/06/2026, con 43 a 50
-trenes y entre \num{16760} y \num{20530} pasajeros generados) se listan en el anexo~\ref{anx:dias}. Cada corrida
-mueve unos \num{18000} peatones y una tanda de 10 en paralelo tardó del orden de 100 minutos: por eso se
-completaron 6 de los 10 días del diseño antes de la entrega.
+\textbf{Por qué en serie.} En paralelo, las corridas compiten por los 4~GB de memoria del experimento: una tanda
+de 10 tardaba unos 100~minutos, contra unos 170~s de una corrida sola. Con el modelo de tres accesos cada
+corrida tarda de 1 a 2~minutos, así que las 120 se corrieron en serie, repartidas entre las dos máquinas, y se
+unieron con \texttt{juntar\_corridas.py} en \texttt{corridas\_produccion\_final.csv}.
+
+\textbf{Controles.} El archivo final tiene 120 filas \texttt{CSV\_PEATONAL}: 30 semillas con los cuatro
+escenarios, ninguna \texttt{INCOMPLETO} y ningún pasajero desviado. En cada corrida se cumplió la conservación y
+en cada réplica los cuatro escenarios tuvieron el mismo día y los mismos generados. El cierre por atasco actuó en
+4 de las 120 corridas, con 2 peatones atascados en cada una (del orden del 0,01~\% de los pasajeros). Ninguna
+fila se transcribió a mano: los intervalos salen de \texttt{analisis\_corridas.py}, y
+\texttt{resultados\_informe.py} genera las tablas y figuras con las mismas funciones. Los 30 días sorteados (del
+06/03 al 30/06/2026, con 43 a 51 trenes y entre \num{16658} y \num{21043} pasajeros generados) se listan en el
+anexo~\ref{anx:dias}. Las 24 corridas que se habían hecho con el modelo de dos accesos se descartaron y se
+conservan aparte, en \texttt{corridas-descartadas/}.

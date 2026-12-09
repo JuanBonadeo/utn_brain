@@ -10,13 +10,14 @@ tabla~\ref{tab:archivos} resume qué hace cada pieza.
 \caption{Archivos del estudio}
 \label{tab:archivos}
 \small
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm} X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.0cm} X@{}}
 \toprule
 Archivo & Función \\
 \midrule
 \texttt{SubteConstitucion.alp} & Modelo de AnyLogic: capa lógica, capa peatonal y experimentos \\
 \texttt{verificar\_modelo.py} & Verificador automático: estructura, datos embebidos, geometría y funciones compiladas \\
 \texttt{datos/embeber\_dias\_sbase.py} & Embebe en el modelo los 75 días hábiles y sus llegadas reales de trenes \\
+\texttt{juntar\_corridas.py} & Une las salidas de los cuatro experimentos de producción en un solo archivo \\
 \texttt{cargar\_corridas.py} & Valida las filas de las corridas y las carga en la planilla \\
 \texttt{04-resultados-corridas.xlsx} & Planilla con las corridas e intervalos de confianza por comparación \\
 \texttt{analisis\_corridas.py} & Diferencias apareadas, Bonferroni y $n^{*}$, independiente de la planilla \\
@@ -30,9 +31,11 @@ Archivo & Función \\
 Para reproducir los resultados:
 \begin{enumerate}
   \item correr \texttt{verificar\_modelo.py} y comprobar que todos los controles den OK;
-  \item abrir el modelo en AnyLogic~8.9 PLE y ejecutar \texttt{PeatonalCorridasApareadas}, que escribe
-        \texttt{corridas\_peatonales.csv} y \texttt{corridas\_peatonales\_ventanas.csv};
-  \item cargar las corridas con \texttt{cargar\_corridas.py corridas\_peatonales.csv -{}-escribir};
+  \item abrir el modelo en AnyLogic~8.9 PLE y ejecutar los cuatro experimentos de producción
+        (\texttt{PeatonalCorridasJuan}, \texttt{PeatonalCorridasMatias}, \texttt{PeatonalRapidaJuan} y
+        \texttt{PeatonalRapidaMatias}), de a una corrida, que escriben las filas y las ventanas de cada uno;
+  \item unirlas con \texttt{juntar\_corridas.py}, que escribe \texttt{corridas\_produccion\_final.csv}, y
+        cargarlas en la planilla con \texttt{cargar\_corridas.py} y la opción \texttt{-{}-escribir};
   \item correr \texttt{analisis\_corridas.py}, \texttt{validacion\_corridas.py} y \texttt{resultados\_informe.py}.
 \end{enumerate}
 Con las mismas semillas, la demanda es idéntica en cualquier máquina; el movimiento de los peatones puede

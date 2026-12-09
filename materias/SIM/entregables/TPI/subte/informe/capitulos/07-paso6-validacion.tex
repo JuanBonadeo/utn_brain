@@ -31,13 +31,14 @@ Espera y cola & Sin observaciones publicadas & No validable \\
 
 \begin{itemize}
   \item \textbf{Caudal por ventana} (anexo~\ref{anx:caudal}). Es en parte circular, porque la demanda sale del
-        mismo perfil, y se presenta como calibración. Contra el perfil del mismo día, de 07:30 a 09:15 el caudal
-        simulado queda dentro de $\pm 13{,}3$~\% del observado; las ventanas de 07:00 y 07:15 quedan un 34 y un
-        25~\% abajo por el arranque vacío. El pico se corre hacia adelante, lo que puede subestimar la espera,
-        con el mismo efecto en los cuatro escenarios.
+        mismo perfil, y se presenta como calibración. Contra el perfil del mismo día, en las 30 réplicas de \EO{},
+        la franja completa queda un \sesgoCaudalTotal{} abajo y de 07:30 a 09:15 cada ventana queda dentro de
+        $\pm 14{,}2$~\% del observado; las ventanas de 07:00 y 07:15 quedan un 22,5 y un 29,3~\% abajo por el
+        arranque vacío. Parte del pico se corre a ventanas más tardías, lo que puede subestimar la espera, con el
+        mismo efecto en los cuatro escenarios.
   \item \textbf{Reparto entre molinetes} (anexo~\ref{anx:uso-molinetes}). Es la única comparación independiente
         de las entradas. En \EO{} se usan los 20 molinetes, coherente con los 19,5 activos de SBASE, pero el
-        coeficiente de variación de la carga es 0,30 en el modelo frente a 0,56 en la realidad. Si los molinetes
+        coeficiente de variación de la carga es \cvModeloEO{} en el modelo frente a \cvSbase{} en la realidad. Si los molinetes
         que agrega \EI{} quedaran en una posición poco atractiva, el modelo \emph{sobreestimaría} su mejora.
   \item \textbf{Trenes y volumen} (anexos~\ref{anx:trenes} y~\ref{anx:volumen}). El atraso real tiene mediana de
         $+4$~minutos y percentil 90 de $+11$, y junta trenes que el horario separa; por eso el modelo usa las
@@ -47,13 +48,14 @@ Espera y cola & Sin observaciones publicadas & No validable \\
   \item \textbf{Geometría y reproducción} (anexos~\ref{anx:geometria} y~\ref{anx:reproduccion}). El plano
         georreferenciado con OSM (escala 1,009, residuo medio de 0,8~m) mostró un recorrido de 156 a 179~m y llevó
         a caminar el andén, el hall y el pasillo. Con la versión del 05/10, una segunda máquina reprodujo la misma
-        demanda en las 60 corridas y diferencias \EI{} $-$ \EO{} que variaron menos de 0,15~s.
+        demanda en las 60 corridas y diferencias \EI{} $-$ \EO{} que variaron menos de 0,15~s. La producción final
+        se repartió entre una máquina con macOS y otra con Windows.
 \end{itemize}
 
 \textbf{Lo que no se puede validar.} No hay observaciones publicadas de la espera ni del largo de cola en
 Constitución: los molinetes registran a quien pasó, no a quien esperó. Es la limitación principal del estudio.
 Los valores absolutos de espera dependen de los supuestos de la tabla~\ref{tab:parametros} y de la geometría
-supuesta del subsuelo. La comparación entre escenarios es más robusta, porque todos comparten esos supuestos,
+supuesta del subsuelo (la plaza, el pasillo y la tercera bajada). La comparación entre escenarios es más robusta, porque todos comparten esos supuestos,
 aunque el reparto más parejo del modelo puede inflar la diferencia. En síntesis, el modelo reproduce el caudal,
 los molinetes en uso y un volumen en tren compatible con la carga del Roca, y se aparta de la realidad en dos
 puntos identificados: reparte la carga más parejo y supone la proporción que llega en tren. Las conclusiones se
