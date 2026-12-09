@@ -8,21 +8,22 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 
 | # | Error | Veces | Corrección |
 |---|---|---|---|
-| 1 | **Falta la conclusión en palabras (o es vacía)** | ×6 | Cada ítem cierra con una frase que **nombra el evento**: "La probabilidad de que pasen 10 días o más entre un accidente y el siguiente es 0,6065." No vale "la probabilidad es de 60,7 %". |
+| 1 | **Falta la conclusión en palabras (o es vacía)** | ×7 | Cada ítem cierra con una frase que **nombra el evento**: "La probabilidad de que pasen 10 días o más entre un accidente y el siguiente es 0,6065." No vale "la probabilidad es de 60,7 %". |
 | 2 | **Faltan los supuestos de la binomial** | ×3 | Escribir los "ya que": dos resultados, $\pi$ constante (y de dónde sale), independencia, $n$ fijo. |
-| 3 | **Variable con $n$ o $t$ genérico cuando el enunciado lo fija** | ×3 | Si son 20 impresoras: $Y$ = cantidad, *de las 20*, … y $Y \sim B(n=20;\ \pi)$. Sin $Y_n$. |
+| 3 | **Variable con $n$ o $t$ genérico cuando el enunciado lo fija** | ×4 | Si son 20 impresoras: $Y$ = cantidad, *de las 20*, … y $Y \sim B(n=20;\ \pi)$. Sin $Y_n$. |
 | 4 | **Evento impreciso en la definición** | ×2 | Falta "antes de", "menos de", "más de". "Atendidos en 3,5 min" ≠ "atendidos en **menos de** 3,5 min". |
 | 5 | **λ: escala, unidad o confusión con la media** | ×3 | $\lambda$ se escala al intervalo ($\lambda t$). Es una **tasa** (por minuto), no un tiempo. Si la media del tiempo es 5 min → $\lambda = 1/5 = 0{,}2$ por min, no 5. |
 | 6 | **Letras mezcladas** | ×4 | $E(X)$ cuando la variable es $T$; $P(A_1)$ por $P(A\mid V_1)$; $T$ mayúscula (v.a.) vs $t$ minúscula (longitud del intervalo): que se distingan en la letra; $P(Z < 240\text{ mm})$: **240 es un valor de $X$**, $Z$ no tiene unidades → $P(Z < z) = 0{,}10$. |
 | 7 | **Cola equivocada** (≤ en vez de ≥ o al revés) | ×2 | Garantía: $P(X<t)$ y no $P(Z>x)$; uniforme: $(x-a)/(b-a)$ es $P(X \le x)$, para "superior a" es $(b-x)/(b-a)$. Dibujar la cola antes de calcular. |
 | 8 | **No hacer control de razonabilidad** | ×2 | Un resultado de $4\times10^{-16}$ o de 0,2 cuando el promedio sugiere > 0,5 es una alarma: revisar antes de seguir. |
-| 9 | **Varianza usada como desvío** (o se suman desvíos) | ×2 | En sumas: $V(S) = n\,V(X)$ y recién después $\sigma_S = \sqrt{V(S)}$. 2021-08-24 #2a: se usó $0{,}49\cdot\sqrt{30}$ con $0{,}49 = V(X)$; lo correcto es $\sqrt{30\cdot 0{,}49} = 3{,}834$. En la $N(\ ;\ )$ va **σ**, no $\sigma^2$. 2021-08-24 #3: $\sigma_R = 3 + 2 = 5$ en vez de $\sqrt{9+4} = 3{,}6056$. **Escribir siempre la línea de $V(\cdot)$ con los cuadrados antes de sacar σ.** |
+| 9 | **Varianza mal propagada** (varianza usada como desvío, desvíos sumados, $n^2$ en vez de $n$) | ×4 | En sumas: $V(S) = n\,V(X)$ y recién después $\sigma_S = \sqrt{V(S)}$. 2021-08-24 #2a: se usó $0{,}49\cdot\sqrt{30}$ con $0{,}49 = V(X)$; lo correcto es $\sqrt{30\cdot 0{,}49} = 3{,}834$. En la $N(\ ;\ )$ va **σ**, no $\sigma^2$. 2021-08-24 #3: $\sigma_R = 3 + 2 = 5$ en vez de $\sqrt{9+4} = 3{,}6056$. **Escribir siempre la línea de $V(\cdot)$ con los cuadrados antes de sacar σ.** 2020-12-01 #3b: suma de 10 piezas con $10^2 V(Y)$; **una variable × constante → $a^2$; suma de $n$ independientes → $n$.** |
 
 ## Notación y definiciones
 
 - Definir sucesos/variables como "Prob de …" → se define el **suceso** o la **variable**, no la probabilidad.
 - El parámetro de la Poisson es $\lambda t$: escribir $X_t \sim P(\lambda t = 0{,}2\,t)$, no "$P(\lambda = 0{,}2\,t)$".
 - Paralelo: el sistema funciona si funciona **alguno** → unión ($\cup$), no intersección.
+- **Unidad de la variable nueva:** si $Y = 100X$ es un costo, $E(Y)$ va en **pesos**, no en mm; $V$ en pesos². Una $N(\ ;\ )$ de $Y$ lleva los parámetros de $Y$, no $N(\mu_X;\sigma_X)$.
 
 ## Traducción del enunciado
 
@@ -68,4 +69,4 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 ## Log
 
 - 2026-12-08: creado con los errores de U2 (lun 7) y U3 discretas/continuas (mar 8).
-- 2026-12-09: U4, error 9 (varianza usada como desvío en el TCL; desvíos sumados en la obra A+B).
+- 2026-12-09: U4, error 9 (varianza usada como desvío en el TCL; desvíos sumados en la obra A+B; $10^2$ en vez de 10 en la suma de piezas).
