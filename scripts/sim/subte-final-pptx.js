@@ -61,7 +61,7 @@ const coma = (x, d) => x.toFixed(d).replace(".", ",").replace("-", "−");
 const seg = (k, d = 1) => (Number.isNaN(crudo(k)) ? "[pend.]" : coma(crudo(k), d));
 const pct = (k, d = 1) => (Number.isNaN(crudo(k)) ? "[pend.]" : `${coma(crudo(k) * 100, d)} %`);
 const N = V && V.nPares ? V.nPares : "[N]";
-const ESC = [["E0", "EO"], ["E1", "EI"], ["E3", "ET"], ["E13", "EIT"]];
+const ESC = [["E0", "EO"], ["E1", "EI"]]; // desde el 2026-12-09 la producción compara solo E0 contra E1
 
 // ---------- presentación ----------
 const pres = new pptxgen();
@@ -154,7 +154,7 @@ const TABLA = { fontFace: FUENTE, color: COL.tinta, border: { type: "solid", pt:
   const s = pres.addSlide({ masterName: "CONTENIDO" });
   titulo(s, "El modelo de simulación", "AnyLogic, Pedestrian Library · sistema terminal");
   vinetas(s, [
-    "Del tren al molinete: andén, hall, escaleras mecánicas, pasillo, elección de cola y validación",
+    "Del tren al molinete: andén, hall, tres bajadas al subsuelo (dos escaleras mecánicas y las fijas del bloque central), pasillo, elección de cola y validación",
     "Cada réplica es un día hábil real (75 días, mar–jun 2026): validaciones de SBASE y llegadas reales de cada tren",
     "Arranca vacío a las 07:00 y termina cuando sale el último que entró antes de las 09:30",
   ], 0.45, 1.35, 3.6, 3.6, 14);
@@ -182,13 +182,11 @@ const TABLA = { fontFace: FUENTE, color: COL.tinta, border: { type: "solid", pt:
 // 5. Escenarios: original y alternativos
 {
   const s = pres.addSlide({ masterName: "CONTENIDO" });
-  titulo(s, "Escenario original y alternativos", "Los cuatro usan los mismos días y los mismos pasajeros (números aleatorios comunes)");
+  titulo(s, "Escenario original y alternativo", "Los dos usan los mismos días y los mismos pasajeros (números aleatorios comunes)");
   const filas = [
     [cab("Escenario"), cab("Molinetes"), cab("Validación (s)"), cab("Qué representa")],
     [{ text: "E0 · original", options: { bold: true } }, "20", "Triangular (1,8; 2,4; 3,5)", "Situación actual"],
     ["E1", "22", "Triangular (1,8; 2,4; 3,5)", "Habilitar los 22 del vestíbulo"],
-    ["E3", "20", "Triangular (1,5; 1,8; 2,5)", "Validación sin contacto (EMV/QR)"],
-    ["E13", "22", "Triangular (1,5; 1,8; 2,5)", "Las dos medidas juntas"],
   ];
   s.addTable(filas, { ...TABLA, x: 0.45, y: 1.4, w: 9.1, colW: [1.7, 1.2, 2.5, 3.7], fontSize: 15, rowH: 0.45 });
   s.addNotes(nota("Diapositiva 5"));
@@ -213,7 +211,7 @@ const TABLA = { fontFace: FUENTE, color: COL.tinta, border: { type: "solid", pt:
 {
   const s = pres.addSlide({ masterName: "CONTENIDO" });
   titulo(s, "Test de medias: cada alternativa contra E0",
-    `t apareado por día · Bonferroni, 9 comparaciones (confianza individual ${V && V.nivelBonferroni ? coma(parseFloat(V.nivelBonferroni), 1) : "99,4"} %)`);
+    `t apareado por día · Bonferroni, 3 medidas (confianza individual ${V && V.nivelBonferroni ? coma(parseFloat(V.nivelBonferroni), 1) : "98,3"} %)`);
   const medidas = [["PNoventa", "P90 espera (s)", 1, 1], ["PropTreinta", "Espera > 30 s (p. p.)", 100, 1],
     ["PicoPNoventa", "P90 pico (s)", 1, 1]];
   const filas = [[cab("Diferencia vs E0 [IC]"), ...medidas.map((m) => cab(m[1]))]];
@@ -232,7 +230,7 @@ const TABLA = { fontFace: FUENTE, color: COL.tinta, border: { type: "solid", pt:
   s.addText("Verde: el intervalo queda entero por debajo de 0 (mejora con evidencia estadística). " +
     "Negro: contiene al 0 (no hay evidencia de diferencia).", { x: 0.45, y: 3.55, w: 9.1, h: 0.45, fontFace: FUENTE,
     fontSize: 12, color: COL.gris, margin: 0 });
-  s.addText(LECTURA_TEST || "[PENDIENTE: lectura de los nueve intervalos con las 30 réplicas]", { x: 0.45, y: 4.05,
+  s.addText(LECTURA_TEST || "[PENDIENTE: lectura de los tres intervalos con las 30 réplicas]", { x: 0.45, y: 4.05,
     w: 9.1, h: 0.75, fontFace: FUENTE, fontSize: 16, bold: true, color: LECTURA_TEST ? COL.tinta : COL.rojo, margin: 0 });
   s.addNotes(nota("Diapositiva 7"));
 }
@@ -248,9 +246,9 @@ const TABLA = { fontFace: FUENTE, color: COL.tinta, border: { type: "solid", pt:
   s.addText("Desafíos y alcance", { x: 0.45, y: 2.75, w: 9.1, h: 0.35, fontFace: FUENTE, fontSize: 16, bold: true,
     color: COL.flujo, margin: 0 });
   vinetas(s, [
-    "La espera real no se puede medir desde Rosario: se validó el caudal contra SBASE, así que la comparación entre escenarios es más sólida que los valores absolutos",
+    "Acceso: al principio la gente se trababa en las dos escaleras mecánicas y la oleada no llegaba a los molinetes; se agregó la bajada central y el pasillo pasó de 5 a 8 m",
+    "La espera real no se puede medir desde Rosario: se validó el caudal contra SBASE, así que la comparación es más sólida que los valores absolutos",
     "80 % de las validaciones viene del Roca (supuesto) y el subsuelo no tiene plano oficial",
-    "Cada día simulado mueve unos 18.000 peatones: las 120 corridas llevaron dos máquinas en paralelo",
   ], 0.45, 3.1, 9.1, 1.9, 13);
   s.addNotes(nota("Diapositiva 8"));
 }

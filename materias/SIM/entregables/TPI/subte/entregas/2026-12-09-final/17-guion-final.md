@@ -8,7 +8,7 @@ status: "Borrador. Los corchetes se completan con las 30 réplicas. Diapositivas
 
 Consigna (07/12): se graba en vivo en Meet presentando el Google Slides. Los dos hablan y se les ve la cara.
 Más de 3:00 no se acepta. Las diapositivas siguen el orden de los puntos obligatorios: caso, sistema real,
-modelo, indicadores, escenarios (original y alternativos), indicadores por escenario, test de medias y
+modelo, indicadores, escenarios (original y alternativo), indicadores por escenario, test de medias y
 conclusiones. No mostramos AnyLogic en vivo porque no lo piden y gasta tiempo. La diapositiva 3 lleva una
 captura del modelo.
 
@@ -26,7 +26,7 @@ Constitución es la terminal del Roca. En la franja llegan 47 trenes y la gente 
 
 ## 0:43 · Juan · Diapositiva 3: modelo de simulación
 
-En AnyLogic, cada pasajero baja del tren, cruza el hall, baja las escaleras, elige un molinete y valida. Cada réplica es un día hábil real, con las validaciones de SBASE y la llegada real de cada tren. Es un sistema terminal: termina cuando sale el último que entró antes de las 9:30.
+En AnyLogic, cada pasajero baja del tren, cruza el hall, baja por una de tres bajadas, elige un molinete y valida. Cada réplica es un día hábil real, con las validaciones de SBASE y la llegada real de cada tren.
 
 ## 1:04 · Matías · Diapositiva 4: indicadores
 
@@ -34,19 +34,19 @@ Medimos tres indicadores. El primero es el percentil 90 de la espera, porque el 
 
 ## 1:21 · Juan · Diapositiva 5: escenarios
 
-El escenario original, E0, son los 20 molinetes actuales. Las alternativas son E1, que habilita 22; E3, con validación sin contacto, que es más rápida; y E13, que combina las dos. Los cuatro escenarios usan los mismos días y los mismos pasajeros.
+El escenario original, E0, son los 20 molinetes que funcionan hoy. La alternativa, E1, habilita los 22 del vestíbulo. Los dos escenarios usan los mismos días y los mismos pasajeros, así que cualquier diferencia se debe a los molinetes.
 
 ## 1:38 · Matías · Diapositiva 6: indicadores por escenario
 
-Con [30] días por escenario, el percentil 90 de la espera pasa de [19,8] segundos hoy a [11,8] con 22 molinetes, [12,4] validando más rápido y [8,5] con las dos medidas. Los que esperan más de 30 segundos bajan del [5,4] al [0,5] por ciento.
+Con [30] días por escenario, el percentil 90 de la espera pasa de [E0] segundos hoy a [E1] con 22 molinetes. Los que esperan más de 30 segundos bajan del [p E0] al [p E1] por ciento.
 
 ## 1:56 · Juan · Diapositiva 7: test de medias
 
-Para comparar usamos el test de medias apareado. Para cada día calculamos la diferencia entre la alternativa y E0, con un intervalo t corregido por Bonferroni, porque son nueve comparaciones. [RESULTADO, por ejemplo: los nueve intervalos quedan enteros por debajo de cero, así que las tres alternativas mejoran con evidencia estadística].
+Para comparar usamos el test de medias apareado. Para cada día calculamos la diferencia entre E1 y E0 y armamos un intervalo t, corregido por Bonferroni porque son tres medidas. [RESULTADO, por ejemplo: los tres intervalos quedan enteros por debajo de cero, así que E1 mejora con evidencia estadística].
 
 ## 2:17 · Matías · Diapositiva 8: conclusiones
 
-[CONCLUSIÓN: qué conviene hacer y por qué]. Lo más difícil fue que la espera real no se puede medir desde Rosario, así que la comparación entre escenarios es más sólida que los valores absolutos. Gracias.
+[CONCLUSIÓN: qué conviene hacer y por qué]. El mayor desafío fue el acceso: al principio la gente se trababa en las escaleras y la oleada no llegaba a los molinetes, así que agregamos una bajada y ensanchamos el pasillo. Gracias.
 
 ## Reloj: antes de grabar
 
