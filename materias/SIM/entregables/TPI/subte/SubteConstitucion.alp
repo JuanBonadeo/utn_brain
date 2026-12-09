@@ -45897,7 +45897,7 @@ return String.join(",", partes);]]></Body>
 				<TargetLine>
 					<Id>1801000000007</Id>
 					<Name><![CDATA[bocaCentroPlaza]]></Name>
-					<X>-272</X><Y>815</Y>
+					<X>-379</X><Y>815</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -45958,18 +45958,6 @@ return String.join(",", partes);]]></Body>
 						<Point><X>-234</X><Y>-180</Y><Z>0</Z></Point>
 						<Point><X>-209</X><Y>-180</Y><Z>0</Z></Point>
 						<Point><X>-234</X><Y>-165</Y><Z>0</Z></Point>
-						<Point><X>-234</X><Y>-150</Y><Z>0</Z></Point>
-						<Point><X>-234</X><Y>-165</Y><Z>0</Z></Point>
-						<Point><X>-209</X><Y>-150</Y><Z>0</Z></Point>
-						<Point><X>-128</X><Y>-150</Y><Z>0</Z></Point>
-						<Point><X>-153</X><Y>-150</Y><Z>0</Z></Point>
-						<Point><X>-128</X><Y>-125</Y><Z>0</Z></Point>
-						<Point><X>-128</X><Y>-4</Y><Z>0</Z></Point>
-						<Point><X>-128</X><Y>-29</Y><Z>0</Z></Point>
-						<Point><X>-153</X><Y>-4</Y><Z>0</Z></Point>
-						<Point><X>-234</X><Y>-4</Y><Z>0</Z></Point>
-						<Point><X>-209</X><Y>-4</Y><Z>0</Z></Point>
-						<Point><X>-234</X><Y>11</Y><Z>0</Z></Point>
 						<Point><X>-234</X><Y>26</Y><Z>0</Z></Point>
 						<Point><X>-234</X><Y>11</Y><Z>0</Z></Point>
 						<Point><X>-209</X><Y>26</Y><Z>0</Z></Point>
