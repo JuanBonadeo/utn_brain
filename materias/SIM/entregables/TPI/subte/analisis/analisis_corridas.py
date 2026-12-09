@@ -8,7 +8,7 @@ experimentos se juntan con juntar_corridas.py en corridas_produccion_final.csv.
 Uso: python3 analisis_corridas.py [corridas_peatonales.csv]
 Sin dependencias externas: el cuantil t se obtiene por integración numérica (Simpson) y bisección.
 """
-import math, statistics as st, sys
+import functools, math, statistics as st, sys
 from pathlib import Path
 
 MODELO = Path(__file__).resolve().parents[1]  # carpeta del .alp, donde AnyLogic escribe las corridas
@@ -27,12 +27,13 @@ MEDIDAS = [('p90', 'P90 de espera (s)', True), ('prop30', 'Proporción con esper
 
 
 def tcdf(x, v, N=20000):
-    c = math.gamma((v + 1) / 2) / (math.sqrt(v * math.pi) * math.gamma(v / 2))
+    c = math.exp(math.lgamma((v + 1) / 2) - math.lgamma(v / 2)) / math.sqrt(v * math.pi)  # lgamma: sin desborde para v > 340
     h = x / N
     s = sum((1 if i in (0, N) else 4 if i % 2 else 2) * c * (1 + (i * h) ** 2 / v) ** (-(v + 1) / 2) for i in range(N + 1))
     return 0.5 + s * h / 3
 
 
+@functools.lru_cache(maxsize=None)
 def tinv(p, v):
     lo, hi = 0.0, 20.0
     for _ in range(60):
