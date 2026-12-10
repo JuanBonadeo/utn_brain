@@ -13,7 +13,7 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 | 3 | **Variable con $n$ o $t$ genérico cuando el enunciado lo fija** | ×4 | Si son 20 impresoras: $Y$ = cantidad, *de las 20*, … y $Y \sim B(n=20;\ \pi)$. Sin $Y_n$. |
 | 4 | **Evento impreciso en la definición** | ×2 | Falta "antes de", "menos de", "más de". "Atendidos en 3,5 min" ≠ "atendidos en **menos de** 3,5 min". |
 | 5 | **λ: escala, unidad o confusión con la media** | ×3 | $\lambda$ se escala al intervalo ($\lambda t$). Es una **tasa** (por minuto), no un tiempo. Si la media del tiempo es 5 min → $\lambda = 1/5 = 0{,}2$ por min, no 5. |
-| 6 | **Letras mezcladas** | ×4 | $E(X)$ cuando la variable es $T$; $P(A_1)$ por $P(A\mid V_1)$; $T$ mayúscula (v.a.) vs $t$ minúscula (longitud del intervalo): que se distingan en la letra; $P(Z < 240\text{ mm})$: **240 es un valor de $X$**, $Z$ no tiene unidades → $P(Z < z) = 0{,}10$. |
+| 6 | **Letras mezcladas** | ×5 | U5: **α** (alfa, riesgo del intervalo) escrito como λ (lambda, tasa de Poisson); se escribe $z_{1-\alpha/2}$, no $z_{\lambda/2}$. $E(X)$ cuando la variable es $T$; $P(A_1)$ por $P(A\mid V_1)$; $T$ mayúscula (v.a.) vs $t$ minúscula (longitud del intervalo): que se distingan en la letra; $P(Z < 240\text{ mm})$: **240 es un valor de $X$**, $Z$ no tiene unidades → $P(Z < z) = 0{,}10$. |
 | 7 | **Cola equivocada** (≤ en vez de ≥ o al revés) | ×3 | Garantía: $P(X<t)$ y no $P(Z>x)$; uniforme: $(x-a)/(b-a)$ es $P(X \le x)$, para "superior a" es $(b-x)/(b-a)$. Dibujar la cola antes de calcular. |
 | 8 | **No hacer control de razonabilidad** | ×3 | Un resultado de $4\times10^{-16}$ o de 0,2 cuando el promedio sugiere > 0,5 es una alarma: revisar antes de seguir. |
 | 9 | **Varianza mal propagada** (varianza usada como desvío, desvíos sumados, $n^2$ en vez de $n$, $\sigma_S = n\sigma$) | ×6 | En sumas: $V(S) = n\,V(X)$ y recién después $\sigma_S = \sqrt{V(S)}$. 2021-08-24 #2a: se usó $0{,}49\cdot\sqrt{30}$ con $0{,}49 = V(X)$; lo correcto es $\sqrt{30\cdot 0{,}49} = 3{,}834$. En la $N(\ ;\ )$ va **σ**, no $\sigma^2$. 2021-08-24 #3: $\sigma_R = 3 + 2 = 5$ en vez de $\sqrt{9+4} = 3{,}6056$. **Escribir siempre la línea de $V(\cdot)$ con los cuadrados antes de sacar σ.** 2020-12-01 #3b: suma de 10 piezas con $10^2 V(Y)$; **una variable × constante → $a^2$; suma de $n$ independientes → $n$.** |
@@ -47,6 +47,12 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 - "Se alejan en **más** de 15 mm de 250" → **afuera** del intervalo: $P(X<235) + P(X>265)$, no $P(235 \le X \le 265)$.
 - Poner la unidad a los parámetros: $\sigma = 7{,}8027$ **mm**.
 
+## Inferencia (U5)
+
+- **Interpretación del nivel de confianza** (2021-05-18 #4b): lo aleatorio **antes** de la muestra es el **intervalo** $(\bar X \pm \varepsilon)$, y lo que puede quedar adentro o afuera es el **parámetro** $\mu$, que es fijo. Se dijo "96,7 % de chances de que el estimador puntual esté en el IC": está al revés, y además $\bar x$ es el centro del IC, así que está adentro siempre. Fórmula: "Antes de tomar la muestra, la probabilidad de que el intervalo que se va a obtener cubra a $\mu$ es $1-\alpha$. Con la muestra tomada no hay probabilidad: se tiene una confianza de $1-\alpha$ de que el intervalo cubra a $\mu$."
+- **Estimador ≠ estimación:** $\bar X$ es el estimador (variable, antes de la muestra); $\bar x = 134{,}5$ es la estimación puntual (número).
+- Truco del IC inverso: $\bar x$ = punto medio de los extremos, $\varepsilon$ = semiamplitud. **Sólo** en intervalos simétricos (μ con z o t, π aproximada); el de $\sigma^2$ con $\chi^2$ no está centrado en $s^2$.
+
 ## Calculadora
 
 - **Punto decimal**, no coma (la coma rompió $\pi = 0{,}05$ y $\lambda = 0{,}1$).
@@ -70,3 +76,4 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 
 - 2026-12-08: creado con los errores de U2 (lun 7) y U3 discretas/continuas (mar 8).
 - 2026-12-09: U4, error 9 (varianza usada como desvío en el TCL; desvíos sumados en la obra A+B; $10^2$ en vez de 10 en la suma de piezas; ej 8: $\sigma_S = 35\cdot 1$ en vez de $\sqrt{35}$; ej 9: "presupuesto insuficiente" escrito como $S<58000$ en vez de $S>58000$; ej 10: $\sigma_U = \sqrt8 + 8$ en vez de $\sqrt{8+64}$).
+- 2026-12-10: U5a. Interpretación del nivel de confianza al revés (estimador dentro del IC en vez de IC cubriendo a μ); α escrita como λ.
