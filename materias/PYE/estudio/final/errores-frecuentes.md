@@ -66,6 +66,7 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 
 - **Punto decimal**, no coma (la coma rompió $\pi = 0{,}05$ y $\lambda = 0{,}1$).
 - Verificar los parámetros que repite la línea del resultado.
+- **Modo SD (fx-82MS):** la frecuencia va con `SHIFT ,` (`;`), no con el punto. Cargar mal un punto medio no cambia $n$ (2021-02-24: 130 cargado dos veces en lugar de 130 y 190 → $\bar x = 375{,}23$ y $s = 128{,}59$ en vez de 379,66 y 120,82): además de $n$, controlar $\Sigma x$ contra la cuenta a mano o el control de razonabilidad.
 - En la web que usamos, **Exp toma la media** (5), no la tasa. Ante la duda, control de razonabilidad o calcular $1 - e^{-\lambda t}$ a mano.
 
 ## Hábitos
