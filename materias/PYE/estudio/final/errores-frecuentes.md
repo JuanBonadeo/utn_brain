@@ -54,6 +54,7 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 - **Tamaño de muestra** (2021-05-18 #4d): $n = 452{,}27$ se redondeó a 452. Se redondea **siempre hacia arriba** (453), porque con 452 el error queda apenas por encima de 3. Y si pregunta "cuántas observaciones **más**", se resta la muestra que ya se tiene: $453 - 100 = 353$.
 - **$P(Z<z)$ es $1-\alpha/2$, no $\alpha/2$** (2021-08-24 #4a): se escribió $P(Z<2{,}22)=\alpha/2=0{,}9868$. Atajo: $NC = 1-\alpha = 2\,P(Z<z)-1$.
 - **"15 muestras"** (2021-08-24 #4c): es **una** muestra de **tamaño** 15 (15 meses, 15 observaciones). $n$ es el tamaño de la muestra, no la cantidad de muestras.
+- **Hoja de fórmulas propia** (revisada el 10/12): decía $z_{0,1}=2{,}33$ → es $z_{0,01}=2{,}33$ ($z_{0,1}=1{,}28$); "si $n<30$ y $\sigma$ desconocido → t" → en la cátedra la t se usa con $\sigma$ desconocido y población normal, **para cualquier $n$**; los dos IC de $\mu$ escritos con "=" entre sí, cuando son casos distintos.
 - Truco del IC inverso: $\bar x$ = punto medio de los extremos, $\varepsilon$ = semiamplitud. **Sólo** en intervalos simétricos (μ con z o t, π aproximada); el de $\sigma^2$ con $\chi^2$ no está centrado en $s^2$.
 
 ## Calculadora
