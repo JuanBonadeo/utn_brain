@@ -51,6 +51,7 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 
 - **Interpretación del nivel de confianza** (2021-05-18 #4b): lo aleatorio **antes** de la muestra es el **intervalo** $(\bar X \pm \varepsilon)$, y lo que puede quedar adentro o afuera es el **parámetro** $\mu$, que es fijo. Se dijo "96,7 % de chances de que el estimador puntual esté en el IC": está al revés, y además $\bar x$ es el centro del IC, así que está adentro siempre. Fórmula: "Antes de tomar la muestra, la probabilidad de que el intervalo que se va a obtener cubra a $\mu$ es $1-\alpha$. Con la muestra tomada no hay probabilidad: se tiene una confianza de $1-\alpha$ de que el intervalo cubra a $\mu$."
 - **Estimador ≠ estimación:** $\bar X$ es el estimador (variable, antes de la muestra); $\bar x = 134{,}5$ es la estimación puntual (número).
+- **Tamaño de muestra** (2021-05-18 #4d): $n = 452{,}27$ se redondeó a 452. Se redondea **siempre hacia arriba** (453), porque con 452 el error queda apenas por encima de 3. Y si pregunta "cuántas observaciones **más**", se resta la muestra que ya se tiene: $453 - 100 = 353$.
 - Truco del IC inverso: $\bar x$ = punto medio de los extremos, $\varepsilon$ = semiamplitud. **Sólo** en intervalos simétricos (μ con z o t, π aproximada); el de $\sigma^2$ con $\chi^2$ no está centrado en $s^2$.
 
 ## Calculadora
@@ -76,4 +77,4 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 
 - 2026-12-08: creado con los errores de U2 (lun 7) y U3 discretas/continuas (mar 8).
 - 2026-12-09: U4, error 9 (varianza usada como desvío en el TCL; desvíos sumados en la obra A+B; $10^2$ en vez de 10 en la suma de piezas; ej 8: $\sigma_S = 35\cdot 1$ en vez de $\sqrt{35}$; ej 9: "presupuesto insuficiente" escrito como $S<58000$ en vez de $S>58000$; ej 10: $\sigma_U = \sqrt8 + 8$ en vez de $\sqrt{8+64}$).
-- 2026-12-10: U5a. Interpretación del nivel de confianza al revés (estimador dentro del IC en vez de IC cubriendo a μ); α escrita como λ.
+- 2026-12-10: U5a. Interpretación del nivel de confianza al revés (estimador dentro del IC en vez de IC cubriendo a μ); α escrita como λ. Tamaño de muestra redondeado hacia abajo y sin restar las 100 ya tomadas.
