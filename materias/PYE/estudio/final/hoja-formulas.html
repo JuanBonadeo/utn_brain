@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>PyE: hoja de fórmulas para el final</title>
+<style>
+  @page { size: A4; margin: 8mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 8.5pt; line-height: 1.3; color: #111; }
+  h1 { font-size: 12.5pt; text-align: center; margin: 0 0 2.5mm; }
+  h1 small { font-weight: normal; font-size: 8.5pt; color: #555; }
+  .page + .page { break-before: page; }
+  .p1 { zoom: .89; }
+  .p2 { zoom: .95; }
+  .grid { display: grid; width: calc(100% - 1mm); grid-template-columns: minmax(0,1fr) minmax(0,1fr); border-top: 1.2px solid #111; border-left: 1.2px solid #111; }
+  .box { border-right: 1.2px solid #111; border-bottom: 1.2px solid #111; padding: 2mm 3mm 2.3mm; break-inside: avoid; }
+  .full { grid-column: 1 / span 2; }
+  h2 { font-size: 10pt; margin: 0 0 1.2mm; }
+  h2 span { font-weight: normal; font-size: 8pt; color: #555; }
+  h3 { font-size: 8.8pt; margin: 1.8mm 0 .6mm; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { padding: .75mm 1.5mm .75mm 0; vertical-align: middle; border-bottom: .6px solid #ccc; text-align: left; }
+  th { font-size: 8pt; color: #333; border-bottom: 1px solid #777; }
+  td.l { width: 31%; font-size: 8.2pt; }
+  .t3 td, .t3 th { font-size: 8.2pt; }
+  ul { margin: 1.2mm 0 0; padding-left: 3.8mm; }
+  li { margin-bottom: .5mm; }
+  .ojo { font-size: 8.1pt; }
+  .ojo b, b.r { color: #a00; }
+  .katex { font-size: 1.02em; }
+  .mono { font-family: Menlo, Consolas, monospace; font-size: 8pt; line-height: 1.45; }
+  .tip { font-size: 8pt; color: #333; margin: 1mm 0 0; }
+</style>
+</head>
+<body>
+
+<!-- ============================ PÁGINA 1 ============================ -->
+<div class="page p1">
+<h1>Probabilidad y Estadística: hoja de fórmulas <small>(notación de la cátedra · UTN FRRo)</small></h1>
+<div class="grid">
+
+<div class="box">
+  <h2>U1 · Tratamiento de datos</h2>
+  <table>
+    <tr><th></th><th>Datos sueltos</th><th>Agrupados</th></tr>
+    <tr><td class="l">Media</td><td>\(\bar x = \dfrac{\sum x_i}{n}\)</td><td>\(\bar x = \dfrac{\sum x_k\, n_k}{n}\)</td></tr>
+    <tr><td class="l">Varianza</td><td>\(s^2 = \dfrac{\sum (x_i-\bar x)^2}{n-1}\)</td><td>\(s^2 = \dfrac{\sum (x_k-\bar x)^2 n_k}{n-1}\)</td></tr>
+  </table>
+  <table style="margin-top:.8mm">
+    <tr><td class="l">Desvío</td><td>\(s = \sqrt{s^2}\)</td></tr>
+    <tr><td class="l">Coef. de variación</td><td>\(CV = \dfrac{s}{\bar x}\cdot 100\,\%\)</td></tr>
+    <tr><td class="l">Frecuencias</td><td>\(f_k = \dfrac{n_k}{n}\), \(\quad N_k = n_1+\dots+n_k\), \(\quad F_k = \dfrac{N_k}{n}\)</td></tr>
+    <tr><td class="l">Rangos</td><td>\(R = x_{max}-x_{min}\), \(\quad RIQ = q_3-q_1\)</td></tr>
+    <tr><td class="l">Box-plot</td><td>\(LI = q_1 - 1{,}5\,RIQ\), \(\quad LS = q_3 + 1{,}5\,RIQ\)</td></tr>
+    <tr><td class="l">Transf. \(y = ax+b\)</td><td>\(\bar y = a\bar x + b\), \(\quad s_y = |a|\,s_x\)</td></tr>
+  </table>
+  <ul class="ojo">
+    <li>\(x_k\) = punto medio del intervalo. Se divide por \(n\), no por la cantidad de intervalos.</li>
+    <li><b>Posición (agrupados):</b> primer intervalo con \(F_k \ge 25\%\) → \(q_1\); \(50\%\) → \(\tilde x\); \(75\%\) → \(q_3\). Moda: intervalo de mayor \(n_k\).</li>
+    <li><b>Forma:</b> \(\hat x \lt \tilde x \lt \bar x\) → asimétrica a derecha; al revés → a izquierda.</li>
+    <li>Atípico: sólo si queda <b>fuera</b> de \([LI ; LS]\).</li>
+  </ul>
+</div>
+
+<div class="box">
+  <h2>U2 · Probabilidad</h2>
+  <table>
+    <tr><td class="l">Complemento</td><td>\(P(\bar A) = 1 - P(A)\)</td></tr>
+    <tr><td class="l">Unión</td><td>\(P(A\cup B) = P(A)+P(B)-P(A\cap B)\)</td></tr>
+    <tr><td class="l">Condicional</td><td>\(P(A\mid B) = \dfrac{P(A\cap B)}{P(B)}\)</td></tr>
+    <tr><td class="l">Multiplicación</td><td>\(P(A\cap B) = P(A\mid B)\cdot P(B)\)</td></tr>
+    <tr><td class="l">Independencia</td><td>\(P(A\cap B) = P(A)\cdot P(B)\)</td></tr>
+    <tr><td class="l">Prob. total</td><td>\(P(B) = \sum_i P(B\mid A_i)\,P(A_i)\)</td></tr>
+    <tr><td class="l">Bayes</td><td>\(P(A_j\mid B) = \dfrac{P(B\mid A_j)\,P(A_j)}{P(B)}\)</td></tr>
+    <tr><td class="l">Serie (indep.)</td><td>funcionan <b>todos</b>: \(\;p_1\cdot p_2\cdots p_n\)</td></tr>
+    <tr><td class="l">Paralelo (indep.)</td><td>funciona <b>alguno</b>: \(\;1-(1-p_1)\cdots(1-p_n)\)</td></tr>
+  </table>
+  <ul class="ojo">
+    <li>\(P(\bar A\mid B) = 1 - P(A\mid B)\): el complemento es de lo que va <b>delante</b> de la barra.</li>
+    <li>Independencia: mostrar los números (\(0{,}80 \ne 0{,}756\)), no sólo "no cumple".</li>
+  </ul>
+</div>
+
+<div class="box full">
+  <h2>U3 · Variables aleatorias <span>(general)</span></h2>
+  <table class="t3">
+    <tr><th style="width:13%"></th><th style="width:27%">Discreta</th><th style="width:32%">Continua</th><th>Propiedades (\(a, b\) constantes)</th></tr>
+    <tr><td>Probabilidad</td><td>\(p(x) = P(X=x)\), \(\;\sum p(x)=1\)</td><td>\(P(a\lt X\lt b) = \int_a^b f(x)\,dx\), \(\;P(X=x)=0\)</td><td>\(E(aX+b) = a\,E(X)+b\)</td></tr>
+    <tr><td>Acumulada</td><td>\(F(x) = \sum_{t\le x} p(t)\)</td><td>\(F(x) = \int_{-\infty}^{x} f(s)\,ds\)</td><td>\(V(aX+b) = a^2\,V(X)\)</td></tr>
+    <tr><td>Esperanza</td><td>\(\mu = E(X) = \sum x\,p(x)\)</td><td>\(\mu = E(X) = \int x\,f(x)\,dx\)</td><td>\(\sigma_{aX+b} = |a|\,\sigma_X\)</td></tr>
+    <tr><td>Varianza</td><td colspan="2">\(V(X) = E(X^2) - \mu^2\), \(\quad \sigma = \sqrt{V(X)}\)</td><td>\(V\) en unidades², \(\sigma\) en unidades</td></tr>
+  </table>
+</div>
+
+<div class="box full">
+  <h2>U3 · Modelos discretos</h2>
+  <table class="t3">
+    <tr><th style="width:16%">Modelo</th><th style="width:22%">\(P(X=k)\)</th><th style="width:22%">\(E(X)\) y \(V(X)\)</th><th>Cuándo (escribir los "ya que")</th></tr>
+    <tr><td><b>Binomial</b><br>\(X\sim Bi(n;\pi)\)</td><td>\(\binom{n}{k}\pi^k(1-\pi)^{n-k}\)</td><td>\(E = n\pi\)<br>\(V = n\pi(1-\pi)\)</td><td>cantidad de éxitos en \(n\) ensayos: dos resultados, \(\pi\) constante, ensayos independientes, \(n\) fijo</td></tr>
+    <tr><td><b>Hipergeométrica</b><br>lote \(N\), \(r\) éxitos, muestra \(n\)</td><td>\(\dfrac{\binom{r}{k}\binom{N-r}{n-k}}{\binom{N}{n}}\)</td><td>\(E = n\pi\), \(\;\pi = r/N\)<br>\(V = n\pi(1-\pi)\dfrac{N-n}{N-1}\)</td><td>se eligen \(n\) <b>sin reposición</b>: \(\pi\) no es constante. Si \(N\) es muy grande respecto de \(n\) → Binomial</td></tr>
+    <tr><td><b>Poisson</b><br>\(X_t\sim Po(\lambda t)\)</td><td>\(\dfrac{e^{-\lambda t}(\lambda t)^k}{k!}\)</td><td>\(E = V = \lambda t\)</td><td>cantidad de eventos en un intervalo de longitud \(t\). \(\lambda\) = tasa <b>por unidad</b>: se escala con \(t\). Suma de Poisson independientes → Poisson</td></tr>
+  </table>
+  <ul class="ojo">
+    <li>"Al menos \(k\)": \(P(X\ge k) = 1 - P(X\le k-1)\), mostrando el complemento. "A lo sumo \(k\)": \(P(X\le k)\). En discretas, \(P(X\lt k) \ne P(X\le k)\).</li>
+  </ul>
+</div>
+
+<div class="box full">
+  <h2>U3 · Modelos continuos</h2>
+  <table class="t3">
+    <tr><th style="width:16%">Modelo</th><th style="width:30%">Densidad y acumulada</th><th style="width:14%">\(E(X)\) y \(V(X)\)</th><th>Notas</th></tr>
+    <tr><td><b>Uniforme</b><br>\(X\sim U(a;b)\)</td><td>\(f(x) = \dfrac{1}{b-a}\), \(\quad F(x) = \dfrac{x-a}{b-a}\)</td><td>\(E = \dfrac{a+b}{2}\)<br>\(V = \dfrac{(b-a)^2}{12}\)</td><td>"mayor que \(x\)": \(P(X\gt x) = \dfrac{b-x}{b-a}\)</td></tr>
+    <tr><td><b>Exponencial</b><br>\(T\sim Exp(\lambda)\)</td><td>\(f(t) = \lambda e^{-\lambda t}\), \(\quad F(t) = 1-e^{-\lambda t}\)<br>\(P(T\gt t) = e^{-\lambda t}\)</td><td>\(E = 1/\lambda\)<br>\(V = 1/\lambda^2\)</td><td>media 5 h → \(\lambda = 0{,}2\) por hora. Sin memoria: \(P(T\gt s+t\mid T\gt s) = P(T\gt t)\).<br>\(X_t\sim Po(\lambda t) \iff T\sim Exp(\lambda)\), con \(T\) = tiempo entre eventos</td></tr>
+    <tr><td><b>Normal</b><br>\(X\sim N(\mu;\sigma)\)</td><td>\(Z = \dfrac{X-\mu}{\sigma} \sim N(0;1)\)<br>inversa: \(x = \mu + z\,\sigma\)</td><td>\(E = \mu\)<br>\(V = \sigma^2\)</td><td>En \(N(\ ;\ )\) va <b class="r">\(\sigma\)</b>, no \(\sigma^2\). Regla empírica (68 / 95 / 99,7 %) sólo para \(\mu\pm1\sigma, 2\sigma, 3\sigma\) exactos</td></tr>
+  </table>
+  <ul class="ojo">
+    <li>En continuas \(P(X\lt x) = P(X\le x)\). Dibujar la cola antes de calcular. Garantía o inversa: redondear hacia el lado que <b>cumple</b>.</li>
+  </ul>
+</div>
+
+</div>
+</div>
+
+<!-- ============================ PÁGINA 2 ============================ -->
+<div class="page p2">
+<div class="grid">
+
+<div class="box full">
+  <h2>U4 · Conjuntas, sumas de variables y TCL</h2>
+  <table class="t3">
+    <tr><td style="width:19%">Marginal (discreta)</td><td style="width:33%">\(p_X(x) = \sum_y p(x,y)\)</td><td style="width:15%">Independencia</td><td>\(p(x,y) = p_X(x)\,p_Y(y)\) <b>para todo</b> \((x,y)\)</td></tr>
+    <tr><td>Covarianza</td><td>\(Cov(X,Y) = E(XY) - E(X)\,E(Y)\)</td><td>Correlación</td><td>\(\rho = \dfrac{Cov(X,Y)}{\sigma_X\,\sigma_Y}\), \(\;-1\le\rho\le 1\)</td></tr>
+    <tr><td>Esperanza</td><td>\(E(aX+bY) = a\,E(X)+b\,E(Y)\) (siempre)</td><td>Varianza</td><td>\(V(aX\pm bY) = a^2V(X)+b^2V(Y)\pm 2ab\,Cov(X,Y)\)</td></tr>
+    <tr><td>Si son independientes</td><td>\(Cov = 0\) y \(V(X\pm Y) = V(X)+V(Y)\)</td><td>Ojo</td><td>en la resta las varianzas también <b>se suman</b>; \(Cov = 0\) no implica independencia</td></tr>
+  </table>
+  <table class="t3" style="margin-top:1.5mm">
+    <tr><th style="width:19%">\(n\) v.a. independientes,<br>cada una con \(\mu\) y \(\sigma\)</th><th style="width:40%">Suma \(S = X_1+\dots+X_n\)</th><th>Promedio \(\bar X = S/n\)</th></tr>
+    <tr><td>Esperanza y varianza</td><td>\(E(S) = n\mu\), \(\quad V(S) = n\sigma^2\), \(\quad \sigma_S = \sigma\sqrt n\)</td><td>\(E(\bar X) = \mu\), \(\quad V(\bar X) = \dfrac{\sigma^2}{n}\), \(\quad \sigma_{\bar X} = \dfrac{\sigma}{\sqrt n}\)</td></tr>
+    <tr><td>Si las \(X_i\) son <b>normales</b></td><td colspan="2">propiedad reproductiva: \(S\sim N(n\mu;\ \sigma\sqrt n)\) y \(\bar X\sim N(\mu;\ \sigma/\sqrt n)\), <b>exactas</b>, para cualquier \(n\)</td></tr>
+    <tr><td>Si no, con \(n\ge 30\)</td><td colspan="2"><b>TCL:</b> \(S \,\dot\sim\, N(n\mu;\ \sigma\sqrt n)\) y \(\bar X \,\dot\sim\, N(\mu;\ \sigma/\sqrt n)\), <b>aproximadas</b></td></tr>
+  </table>
+  <ul class="ojo">
+    <li><b>Escribir primero la línea de \(V\) con los cuadrados</b> y después \(\sigma = \sqrt V\). Nunca sumar desvíos: \(\sigma_{A+B} = \sqrt{\sigma_A^2+\sigma_B^2}\).</li>
+    <li>\(V(X+5) = V(X)\). \(\;V(10X) = 100\,V(X)\), que <b>no</b> es lo mismo que \(V(X_1+\dots+X_{10}) = 10\,V(X)\).</li>
+  </ul>
+</div>
+
+<div class="box full">
+  <h2>U5 · Parámetro, estimador y estadístico</h2>
+  <table class="t3">
+    <tr><th style="width:15%">Parámetro</th><th style="width:10%">Estimador</th><th style="width:33%">Estadístico y distribución</th><th>Cuándo</th></tr>
+    <tr><td>\(\mu\) (media)</td><td>\(\bar X\)</td><td>\(Z = \dfrac{\bar X-\mu}{\sigma/\sqrt n} \sim N(0;1)\)</td><td>\(\sigma\) <b>conocido</b> y de <b>esta</b> población. \(X\) normal (exacta) o \(n\ge30\) (TCL)</td></tr>
+    <tr><td>\(\mu\) (media)</td><td>\(\bar X\)</td><td>\(T = \dfrac{\bar X-\mu}{S/\sqrt n} \sim t_{n-1}\)</td><td>\(\sigma\) <b>desconocido</b>, se estima con \(S\). \(X\) normal: con \(n\) chico, escribir "suponiendo \(X\) normal"</td></tr>
+    <tr><td>\(\sigma^2\) (varianza)</td><td>\(S^2\)</td><td>\(\chi^2 = \dfrac{(n-1)\,S^2}{\sigma^2} \sim \chi^2_{n-1}\)</td><td>sólo si \(X\) es normal. Asimétrica, sólo valores positivos</td></tr>
+    <tr><td>\(\pi\) (proporción)</td><td>\(f_r = \dfrac{Y}{n}\)</td><td>\(Y\) = cantidad de éxitos \(\sim Bi(n;\pi)\)</td><td>exacta. Aproximada, con \(n\) grande: \(f_r \,\dot\sim\, N\!\left(\pi;\ \sqrt{\pi(1-\pi)/n}\right)\)</td></tr>
+  </table>
+  <ul class="ojo">
+    <li><b>Estimador</b> (\(\bar X\), variable) ≠ <b>estimación</b> (\(\bar x\), número) ≠ <b>estadístico</b> (\(T\), se arma con el estimador). Mayúsculas: variables. Minúsculas: valores observados.</li>
+    <li>Respuesta completa: parámetro <b>con palabras</b> (de toda la población) + estimador (de una muestra de \(n\)) + distribución con parámetros + "ya que…".</li>
+  </ul>
+</div>
+
+<div class="box">
+  <h2>U5 · Intervalos de confianza <span>(nivel \(1-\alpha\))</span></h2>
+  <table>
+    <tr><td class="l">\(\mu\), \(\sigma\) conocido</td><td>\(\bar x \pm z_{1-\alpha/2}\,\dfrac{\sigma}{\sqrt n}\)</td></tr>
+    <tr><td class="l">\(\mu\), \(\sigma\) desconocido</td><td>\(\bar x \pm t_{n-1;\,1-\alpha/2}\,\dfrac{s}{\sqrt n}\)</td></tr>
+    <tr><td class="l">\(\sigma^2\)</td><td>\(\left(\dfrac{(n-1)s^2}{\chi^2_{n-1;\,1-\alpha/2}}\ ;\ \dfrac{(n-1)s^2}{\chi^2_{n-1;\,\alpha/2}}\right)\)</td></tr>
+    <tr><td class="l">\(\pi\) (aproximado)</td><td>\(f_o \pm z_{1-\alpha/2}\sqrt{\dfrac{f_o(1-f_o)}{n}}\)</td></tr>
+    <tr><td class="l">Cota del error</td><td>\(\varepsilon = z_{1-\alpha/2}\,\dfrac{\sigma}{\sqrt n}\) (semiamplitud)</td></tr>
+    <tr><td class="l">Tamaño, media</td><td>\(n = \left(\dfrac{z\,\sigma}{\varepsilon}\right)^2\) → redondear <b class="r">hacia arriba</b></td></tr>
+    <tr><td class="l">Tamaño, proporción</td><td>\(n = \dfrac{z^2\,\pi(1-\pi)}{\varepsilon^2}\)</td></tr>
+    <tr><td class="l">Nivel a partir de \(\varepsilon\)</td><td>\(z = \dfrac{\varepsilon\sqrt n}{\sigma}\), \(\quad 1-\alpha = 2\,P(Z\lt z)-1\)</td></tr>
+    <tr><td class="l">Unilateral</td><td>todo \(\alpha\) de un lado: \(t_{n-1;\,1-\alpha}\)</td></tr>
+  </table>
+  <ul class="ojo">
+    <li>IC dado → \(\bar x\) = punto medio y \(\varepsilon\) = semiamplitud (no vale para \(\sigma^2\)).</li>
+    <li><b>Interpretación:</b> antes de la muestra, la probabilidad de que el intervalo aleatorio <b>cubra a \(\mu\)</b> es \(1-\alpha\). Una vez calculado, se tiene una confianza de \(1-\alpha\).</li>
+    <li>"¿Se puede asegurar que \(\mu \gt c\)?" Sí, sólo si <b>todo</b> el IC queda de ese lado.</li>
+  </ul>
+</div>
+
+<div class="box">
+  <h2>Percentiles y tablas</h2>
+  <table class="t3">
+    <tr><th>Nivel</th><th>Bilateral \(z_{1-\alpha/2}\)</th><th>Columna t</th><th>Unilateral \(z_{1-\alpha}\)</th><th>Columna t</th></tr>
+    <tr><td>90 %</td><td>1,6449</td><td>0,95</td><td>1,2816</td><td>0,90</td></tr>
+    <tr><td>95 %</td><td>1,9600</td><td>0,975</td><td>1,6449</td><td>0,95</td></tr>
+    <tr><td>98 %</td><td>2,3263</td><td>0,99</td><td>2,0537</td><td>app</td></tr>
+    <tr><td>99 %</td><td>2,5758</td><td>0,995</td><td>2,3263</td><td>0,99</td></tr>
+  </table>
+  <ul class="ojo">
+    <li>Escribir \(1-\alpha/2 = \dots\) (o \(1-\alpha\)) <b>antes</b> de ir a la tabla. Fila de la t y de la \(\chi^2\): <b>gl = \(n-1\)</b>.</li>
+    <li><b>Tabla t</b> (Una Tabla Estadística): columnas <b>acumuladas</b>. Es simétrica: \(t_{gl;\,0{,}025} = -\,t_{gl;\,0{,}975}\).</li>
+    <li><b>Tabla \(\chi^2\) general:</b> columnas <b>anti-acumuladas</b> (área a la derecha). El percentil 0,025 está en la columna 0,975.</li>
+    <li>Más fácil: tabla "\(\chi^2\) para intervalos de confianza", fila gl, columna del nivel → los dos valores juntos. Ej.: gl 19, 95 % → 8,9065 y 32,8523.</li>
+    <li>App: Student t, Chi-square, Binomial, con \(P(X\le x)\) o \(P(X\gt x)\). Verificar contra la tabla.</li>
+  </ul>
+</div>
+
+</div>
+</div>
+
+<!-- ============================ PÁGINA 3 ============================ -->
+<div class="page">
+<div class="grid">
+
+<div class="box full">
+  <h2>U5 · Prueba de hipótesis <span>(los 5 pasos, teórico p. 21)</span></h2>
+  <table class="t3">
+    <tr><td style="width:3%"><b>1</b></td><td>\(H_0)\ \theta = \theta_0\), siempre con "=". \(\;H_a\) = lo que se quiere <b>probar</b> (la sospecha). Las hipótesis van sobre el <b>parámetro</b> (\(\mu\), \(\sigma^2\), \(\pi\)), no sobre \(\mu_0\) ni \(\bar x\).</td></tr>
+    <tr><td><b>2</b></td><td>Estadístico con \(\theta_0\) <b>adentro</b> y su distribución <b>bajo \(H_0\)</b>. Ej.: bajo \(H_0\), \(T = \dfrac{\bar X-90}{S/\sqrt{20}} \sim t_{19}\). Todavía no se calcula nada.</td></tr>
+    <tr><td><b>3</b></td><td>\(\alpha\). Si no lo dan: "se adopta \(\alpha = 0{,}05\)". "95 % de confianza" → \(\alpha = 0{,}05\).</td></tr>
+    <tr><td><b>4</b></td><td>Valor(es) crítico(s) y región de rechazo, con <b>gráfico</b>: curva, eje, 0, crítico(s), \(\alpha\) sombreado.</td></tr>
+    <tr><td><b>5</b></td><td>Valor observado con los datos (minúsculas), ubicarlo en el gráfico, decidir y <b>concluir en contexto</b>, respondiendo la pregunta del enunciado.</td></tr>
+  </table>
+
+  <h3>Región de rechazo según \(H_a\)</h3>
+  <table class="t3">
+    <tr><th style="width:17%">El enunciado dice</th><th style="width:15%">\(H_a\)</th><th style="width:20%">Media: \(T\sim t_{n-1}\)</th><th style="width:22%">Varianza: \(\chi^2\sim\chi^2_{n-1}\)</th><th>Proporción: \(Y\sim Bi(n;\pi_0)\)</th></tr>
+    <tr><td>aumenta, mayor, supera</td><td>\(\theta \gt \theta_0\)<br>(cola derecha)</td><td>\(t_{obs} \gt t_{n-1;\,1-\alpha}\)</td><td>\(\chi^2_{obs} \gt \chi^2_{n-1;\,1-\alpha}\)</td><td>\(y_{obs} \ge y_c\); \(y_c\) = el menor con \(P(Y\ge y_c)\le\alpha\)</td></tr>
+    <tr><td>disminuye, menor, reduce</td><td>\(\theta \lt \theta_0\)<br>(cola izquierda)</td><td>\(t_{obs} \lt -\,t_{n-1;\,1-\alpha}\)</td><td>\(\chi^2_{obs} \lt \chi^2_{n-1;\,\alpha}\)</td><td>\(y_{obs} \le y_c\); \(y_c\) = el mayor con \(P(Y\le y_c)\le\alpha\)</td></tr>
+    <tr><td>cambia, distinto, difiere</td><td>\(\theta \ne \theta_0\)<br>(bilateral)</td><td>\(|t_{obs}| \gt t_{n-1;\,1-\alpha/2}\)</td><td>\(\chi^2_{obs} \lt \chi^2_{n-1;\,\alpha/2}\) o \(\chi^2_{obs} \gt \chi^2_{n-1;\,1-\alpha/2}\)</td><td>\(\alpha/2\) en cada cola</td></tr>
+  </table>
+  <p class="tip">Con \(\sigma\) conocido, igual que la media pero con \(Z\) y \(z_{1-\alpha}\) o \(z_{1-\alpha/2}\).</p>
+
+  <h3>Valores observados</h3>
+  <table class="t3">
+    <tr><td style="width:25%">\(t_{obs} = \dfrac{\bar x-\mu_0}{s/\sqrt n}\)</td><td style="width:25%">\(z_{obs} = \dfrac{\bar x-\mu_0}{\sigma/\sqrt n}\)</td><td style="width:25%">\(\chi^2_{obs} = \dfrac{(n-1)\,s^2}{\sigma_0^2}\)</td><td>\(y_{obs}\) = éxitos en la muestra</td></tr>
+  </table>
+  <ul class="ojo">
+    <li>\(s/\sqrt n\) siempre es <b>más chico</b> que \(s\): si dividís y da más grande, multiplicaste. En \(\chi^2\) va \(s^2\): si te dan el desvío, elevalo al cuadrado.</li>
+  </ul>
+
+  <h3>Casos especiales</h3>
+  <table class="t3">
+    <tr><td style="width:17%">Proporción</td><td>\(Y\) es <b>discreta</b>: \(\lt\) no es lo mismo que \(\le\). El <b>\(\alpha\) real</b> es \(P(Y\ge y_c)\) o \(P(Y\le y_c)\), y casi nunca coincide con el planteado: informarlo. Aproximación, sin app: \(Z = \dfrac{f_o-\pi_0}{\sqrt{\pi_0(1-\pi_0)/n}}\)</td></tr>
+    <tr><td>Prueba con un IC</td><td>Se rechaza \(H_0\) si el IC <b>no contiene</b> a \(\theta_0\). Bilateral con \(\alpha\) ↔ IC de nivel \(1-\alpha\). Unilateral ↔ IC unilateral, con todo \(\alpha\) de un lado.</td></tr>
+    <tr><td>Errores</td><td><b>Tipo I</b>: rechazar \(H_0\) siendo cierta (probabilidad máxima \(\alpha\)). <b>Tipo II</b>: no rechazar \(H_0\) siendo falsa (probabilidad \(\beta\)). Si se rechazó, el riesgo es de tipo I; si no, de tipo II.</td></tr>
+  </table>
+
+  <h3>Conclusión</h3>
+  <table class="t3">
+    <tr><td style="width:17%"><b>Se rechaza \(H_0\)</b></td><td>→ se afirma \(H_a\): "<b>Sí.</b> Con un nivel de significación de 0,05, hay evidencia para afirmar que la resistencia media de los cables con la nueva técnica es mayor a 90 kg."</td></tr>
+    <tr><td><b>No se rechaza \(H_0\)</b></td><td>→ no se afirma <b>nada</b>: "<b>No.</b> Con un nivel de significación de 0,05, no hay evidencia suficiente para afirmar que el tiempo medio del empleado sea distinto de 5 minutos." Nunca "se acepta \(H_0\)".</td></tr>
+  </table>
+</div>
+
+<div class="box full">
+  <h2>¿Qué uso? <span>(la pregunta decide el parámetro, y el parámetro decide todo lo demás)</span></h2>
+  <table class="t3">
+    <tr><th style="width:24%">La pregunta es sobre…</th><th style="width:30%">Estadístico</th><th style="width:22%">Tabla</th><th>Forma de los valores críticos</th></tr>
+    <tr><td>la media, con \(\sigma\) conocido</td><td>\(Z \sim N(0;1)\)</td><td>normal</td><td>simétrica: un número con \(\pm\)</td></tr>
+    <tr><td>la media, con \(\sigma\) desconocido</td><td>\(T \sim t_{n-1}\)</td><td>t de Student</td><td>simétrica: un número con \(\pm\)</td></tr>
+    <tr><td>la varianza o el desvío</td><td>\(\chi^2 \sim \chi^2_{n-1}\)</td><td>chi-cuadrado</td><td>asimétrica: dos números positivos distintos</td></tr>
+    <tr><td>una proporción o porcentaje</td><td>\(Y \sim Bi(n;\pi_0)\)</td><td>binomial (app)</td><td>valores enteros de \(Y\), con \(\alpha\) real</td></tr>
+  </table>
+  <h3>Calculadora fx-82MS, modo SD</h3>
+  <div class="mono">MODE 2 &nbsp;·&nbsp; borrar: SHIFT MODE 1 = &nbsp;·&nbsp; cargar: dato M+ &nbsp;·&nbsp; con frecuencia: dato SHIFT , frec M+ &nbsp;(punto decimal, no coma)<br>
+  control: SHIFT 1 → 3 (n), 2 (Σx) &nbsp;·&nbsp; resultados: SHIFT 2 → 1 (x̄), 3 (xσn−1 = <b>s</b>, no xσn) &nbsp;·&nbsp; salir: MODE 1</div>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>
