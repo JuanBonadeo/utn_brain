@@ -71,6 +71,7 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 - **Tabla de χ² en una prueba t** (2021-03-09 #4b): como valores críticos de la t se pusieron 3,247 y 20,4832, que son $\chi^2_{10;\,0,025}$ y $\chi^2_{10;\,0,975}$. Para la media: $\pm t_{10;\,0,975} = \pm 2{,}2281$ (la t es **simétrica**: un solo número con ±). Los dos números distintos y positivos son de la $\chi^2$ (varianza). **El estadístico del paso 2 decide la tabla.**
 - **Región de rechazo escrita al revés** (2021-03-09 #4b): "$|t_{obs}| > t_{10;0,975}$ ó $t_{10;0,025} \le t_{obs} \le t_{10;0,975}$": la segunda es la región de **no** rechazo. Escribir sólo: se rechaza $H_0$ si $t_{obs} < -2{,}2281$ o $t_{obs} > 2{,}2281$.
 - **α = 0,5** (2021-03-09 #4b): es 0,05. Un α de 0,5 rechazaría la mitad de las veces siendo $H_0$ cierta.
+- **Conclusión invertida** (2021-03-09 #4b): "como no se rechaza, podemos afirmar que es distinto a 5". Es al revés: lo que se quiere afirmar está en $H_a$, y **sólo rechazar $H_0$ permite afirmar $H_a$**. No rechazar → "**no** hay evidencia suficiente para afirmar $H_a$". Regla: rechazo ⇒ afirmo $H_a$; no rechazo ⇒ no puedo afirmar nada (ni $H_a$ ni $H_0$).
 - Truco del IC inverso: $\bar x$ = punto medio de los extremos, $\varepsilon$ = semiamplitud. **Sólo** en intervalos simétricos (μ con z o t, π aproximada); el de $\sigma^2$ con $\chi^2$ no está centrado en $s^2$.
 
 ## Calculadora
@@ -103,3 +104,4 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 - 2026-12-11: U5b ej 2a paso 1: $\mu_0$ en las hipótesis y Ha con $<$ cuando se pide probar un aumento.
 - 2026-12-11: U5b ej 2a pasos 2–5: $t_{29}$ escrito en vez de $t_{19}$ (1,6991 vs 1,7291); sin conclusión en contexto (#1 → ×10); siguen $\mu_0$ en las hipótesis y el TCL con n = 20.
 - 2026-12-11: U5b ej 3 (operario): población genérica de la oficina; $\mu_0$ como parámetro (×2); $t_{11}$ por $t_{10}$ (×2); α = 0,5; valores críticos de la χ² (3,247 / 20,4832) en la prueba t; región de rechazo con la de no rechazo; $s\sqrt n$ escrito en la fórmula (el número 0,969 estaba bien).
+- 2026-12-11: U5b ej 3b: conclusión invertida (no rechazar H0 leído como "se puede afirmar Ha").
