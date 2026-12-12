@@ -12,6 +12,7 @@
   .page + .page { break-before: page; }
   .p1 { zoom: .89; }
   .p2 { zoom: .95; }
+  .p3 { zoom: .96; }
   .grid { display: grid; width: calc(100% - 1mm); grid-template-columns: minmax(0,1fr) minmax(0,1fr); border-top: 1.2px solid #111; border-left: 1.2px solid #111; }
   .box { border-right: 1.2px solid #111; border-bottom: 1.2px solid #111; padding: 2mm 3mm 2.3mm; break-inside: avoid; }
   .full { grid-column: 1 / span 2; }
@@ -36,11 +37,11 @@
 
 <!-- ============================ PÁGINA 1 ============================ -->
 <div class="page p1">
-<h1>Probabilidad y Estadística: hoja de fórmulas <small>(notación de la cátedra · UTN FRRo)</small></h1>
+<h1>Probabilidad y Estadística: hoja de fórmulas <small>(notación de la cátedra, UTN FRRo)</small></h1>
 <div class="grid">
 
 <div class="box">
-  <h2>U1 · Tratamiento de datos</h2>
+  <h2>U1: Tratamiento de datos</h2>
   <table>
     <tr><th></th><th>Datos sueltos</th><th>Agrupados</th></tr>
     <tr><td class="l">Media</td><td>\(\bar x = \dfrac{\sum x_i}{n}\)</td><td>\(\bar x = \dfrac{\sum x_k\, n_k}{n}\)</td></tr>
@@ -48,7 +49,7 @@
   </table>
   <table style="margin-top:.8mm">
     <tr><td class="l">Desvío</td><td>\(s = \sqrt{s^2}\)</td></tr>
-    <tr><td class="l">Coef. de variación</td><td>\(CV = \dfrac{s}{\bar x}\cdot 100\,\%\)</td></tr>
+    <tr><td class="l">Coef. de variación</td><td>\(CV = \dfrac{s}{\bar x}\times 100\,\%\)</td></tr>
     <tr><td class="l">Frecuencias</td><td>\(f_k = \dfrac{n_k}{n}\), \(\quad N_k = n_1+\dots+n_k\), \(\quad F_k = \dfrac{N_k}{n}\)</td></tr>
     <tr><td class="l">Rangos</td><td>\(R = x_{max}-x_{min}\), \(\quad RIQ = q_3-q_1\)</td></tr>
     <tr><td class="l">Box-plot</td><td>\(LI = q_1 - 1{,}5\,RIQ\), \(\quad LS = q_3 + 1{,}5\,RIQ\)</td></tr>
@@ -63,17 +64,17 @@
 </div>
 
 <div class="box">
-  <h2>U2 · Probabilidad</h2>
+  <h2>U2: Probabilidad</h2>
   <table>
     <tr><td class="l">Complemento</td><td>\(P(\bar A) = 1 - P(A)\)</td></tr>
     <tr><td class="l">Unión</td><td>\(P(A\cup B) = P(A)+P(B)-P(A\cap B)\)</td></tr>
     <tr><td class="l">Condicional</td><td>\(P(A\mid B) = \dfrac{P(A\cap B)}{P(B)}\)</td></tr>
-    <tr><td class="l">Multiplicación</td><td>\(P(A\cap B) = P(A\mid B)\cdot P(B)\)</td></tr>
-    <tr><td class="l">Independencia</td><td>\(P(A\cap B) = P(A)\cdot P(B)\)</td></tr>
+    <tr><td class="l">Multiplicación</td><td>\(P(A\cap B) = P(A\mid B)\;P(B)\)</td></tr>
+    <tr><td class="l">Independencia</td><td>\(P(A\cap B) = P(A)\;P(B)\)</td></tr>
     <tr><td class="l">Prob. total</td><td>\(P(B) = \sum_i P(B\mid A_i)\,P(A_i)\)</td></tr>
     <tr><td class="l">Bayes</td><td>\(P(A_j\mid B) = \dfrac{P(B\mid A_j)\,P(A_j)}{P(B)}\)</td></tr>
-    <tr><td class="l">Serie (indep.)</td><td>funcionan <b>todos</b>: \(\;p_1\cdot p_2\cdots p_n\)</td></tr>
-    <tr><td class="l">Paralelo (indep.)</td><td>funciona <b>alguno</b>: \(\;1-(1-p_1)\cdots(1-p_n)\)</td></tr>
+    <tr><td class="l">Serie (indep.)</td><td>funcionan <b>todos</b>: \(\;p_1\times p_2\times\dots\times p_n\)</td></tr>
+    <tr><td class="l">Paralelo (indep.)</td><td>funciona <b>alguno</b>: \(\;1-(1-p_1)\times\dots\times(1-p_n)\)</td></tr>
   </table>
   <ul class="ojo">
     <li>\(P(\bar A\mid B) = 1 - P(A\mid B)\): el complemento es de lo que va <b>delante</b> de la barra.</li>
@@ -82,7 +83,7 @@
 </div>
 
 <div class="box full">
-  <h2>U3 · Variables aleatorias <span>(general)</span></h2>
+  <h2>U3: Variables aleatorias <span>(general)</span></h2>
   <table class="t3">
     <tr><th style="width:13%"></th><th style="width:27%">Discreta</th><th style="width:32%">Continua</th><th>Propiedades (\(a, b\) constantes)</th></tr>
     <tr><td>Probabilidad</td><td>\(p(x) = P(X=x)\), \(\;\sum p(x)=1\)</td><td>\(P(a\lt X\lt b) = \int_a^b f(x)\,dx\), \(\;P(X=x)=0\)</td><td>\(E(aX+b) = a\,E(X)+b\)</td></tr>
@@ -93,7 +94,7 @@
 </div>
 
 <div class="box full">
-  <h2>U3 · Modelos discretos</h2>
+  <h2>U3: Modelos discretos</h2>
   <table class="t3">
     <tr><th style="width:16%">Modelo</th><th style="width:22%">\(P(X=k)\)</th><th style="width:22%">\(E(X)\) y \(V(X)\)</th><th>Cuándo (escribir los "ya que")</th></tr>
     <tr><td><b>Binomial</b><br>\(X\sim Bi(n;\pi)\)</td><td>\(\binom{n}{k}\pi^k(1-\pi)^{n-k}\)</td><td>\(E = n\pi\)<br>\(V = n\pi(1-\pi)\)</td><td>cantidad de éxitos en \(n\) ensayos: dos resultados, \(\pi\) constante, ensayos independientes, \(n\) fijo</td></tr>
@@ -106,7 +107,7 @@
 </div>
 
 <div class="box full">
-  <h2>U3 · Modelos continuos</h2>
+  <h2>U3: Modelos continuos</h2>
   <table class="t3">
     <tr><th style="width:16%">Modelo</th><th style="width:30%">Densidad y acumulada</th><th style="width:14%">\(E(X)\) y \(V(X)\)</th><th>Notas</th></tr>
     <tr><td><b>Uniforme</b><br>\(X\sim U(a;b)\)</td><td>\(f(x) = \dfrac{1}{b-a}\), \(\quad F(x) = \dfrac{x-a}{b-a}\)</td><td>\(E = \dfrac{a+b}{2}\)<br>\(V = \dfrac{(b-a)^2}{12}\)</td><td>"mayor que \(x\)": \(P(X\gt x) = \dfrac{b-x}{b-a}\)</td></tr>
@@ -126,7 +127,7 @@
 <div class="grid">
 
 <div class="box full">
-  <h2>U4 · Conjuntas, sumas de variables y TCL</h2>
+  <h2>U4: Conjuntas, sumas de variables y TCL</h2>
   <table class="t3">
     <tr><td style="width:19%">Marginal (discreta)</td><td style="width:33%">\(p_X(x) = \sum_y p(x,y)\)</td><td style="width:15%">Independencia</td><td>\(p(x,y) = p_X(x)\,p_Y(y)\) <b>para todo</b> \((x,y)\)</td></tr>
     <tr><td>Covarianza</td><td>\(Cov(X,Y) = E(XY) - E(X)\,E(Y)\)</td><td>Correlación</td><td>\(\rho = \dfrac{Cov(X,Y)}{\sigma_X\,\sigma_Y}\), \(\;-1\le\rho\le 1\)</td></tr>
@@ -146,7 +147,7 @@
 </div>
 
 <div class="box full">
-  <h2>U5 · Parámetro, estimador y estadístico</h2>
+  <h2>U5: Parámetro, estimador y estadístico</h2>
   <table class="t3">
     <tr><th style="width:15%">Parámetro</th><th style="width:10%">Estimador</th><th style="width:33%">Estadístico y distribución</th><th>Cuándo</th></tr>
     <tr><td>\(\mu\) (media)</td><td>\(\bar X\)</td><td>\(Z = \dfrac{\bar X-\mu}{\sigma/\sqrt n} \sim N(0;1)\)</td><td>\(\sigma\) <b>conocido</b> y de <b>esta</b> población. \(X\) normal (exacta) o \(n\ge30\) (TCL)</td></tr>
@@ -161,7 +162,7 @@
 </div>
 
 <div class="box">
-  <h2>U5 · Intervalos de confianza <span>(nivel \(1-\alpha\))</span></h2>
+  <h2>U5: Intervalos de confianza <span>(nivel \(1-\alpha\))</span></h2>
   <table>
     <tr><td class="l">\(\mu\), \(\sigma\) conocido</td><td>\(\bar x \pm z_{1-\alpha/2}\,\dfrac{\sigma}{\sqrt n}\)</td></tr>
     <tr><td class="l">\(\mu\), \(\sigma\) desconocido</td><td>\(\bar x \pm t_{n-1;\,1-\alpha/2}\,\dfrac{s}{\sqrt n}\)</td></tr>
@@ -202,11 +203,11 @@
 </div>
 
 <!-- ============================ PÁGINA 3 ============================ -->
-<div class="page">
+<div class="page p3">
 <div class="grid">
 
 <div class="box full">
-  <h2>U5 · Prueba de hipótesis <span>(los 5 pasos, teórico p. 21)</span></h2>
+  <h2>U5: Prueba de hipótesis <span>(los 5 pasos, teórico p. 21)</span></h2>
   <table class="t3">
     <tr><td style="width:3%"><b>1</b></td><td>\(H_0)\ \theta = \theta_0\), siempre con "=". \(\;H_a\) = lo que se quiere <b>probar</b> (la sospecha). Las hipótesis van sobre el <b>parámetro</b> (\(\mu\), \(\sigma^2\), \(\pi\)), no sobre \(\mu_0\) ni \(\bar x\).</td></tr>
     <tr><td><b>2</b></td><td>Estadístico con \(\theta_0\) <b>adentro</b> y su distribución <b>bajo \(H_0\)</b>. Ej.: bajo \(H_0\), \(T = \dfrac{\bar X-90}{S/\sqrt{20}} \sim t_{19}\). Todavía no se calcula nada.</td></tr>
@@ -256,8 +257,13 @@
     <tr><td>una proporción o porcentaje</td><td>\(Y \sim Bi(n;\pi_0)\)</td><td>binomial (app)</td><td>valores enteros de \(Y\), con \(\alpha\) real</td></tr>
   </table>
   <h3>Calculadora fx-82MS, modo SD</h3>
-  <div class="mono">MODE 2 &nbsp;·&nbsp; borrar: SHIFT MODE 1 = &nbsp;·&nbsp; cargar: dato M+ &nbsp;·&nbsp; con frecuencia: dato SHIFT , frec M+ &nbsp;(punto decimal, no coma)<br>
-  control: SHIFT 1 → 3 (n), 2 (Σx) &nbsp;·&nbsp; resultados: SHIFT 2 → 1 (x̄), 3 (xσn−1 = <b>s</b>, no xσn) &nbsp;·&nbsp; salir: MODE 1</div>
+  <table class="t3 calc">
+    <tr><td style="width:24%">Entrar al modo SD</td><td class="mono">MODE 2</td><td style="width:24%">Control de la carga</td><td class="mono">SHIFT 1 → 3 (n), luego SHIFT 1 → 2 (Σx)</td></tr>
+    <tr><td>Borrar los datos</td><td class="mono">SHIFT MODE 1 =</td><td>Media x̄</td><td class="mono">SHIFT 2 → 1</td></tr>
+    <tr><td>Cargar un dato</td><td class="mono">dato M+</td><td>Desvío muestral <b>s</b></td><td class="mono">SHIFT 2 → 3 (xσn−1, <b>no</b> xσn)</td></tr>
+    <tr><td>Dato con frecuencia</td><td class="mono">dato SHIFT , frec M+</td><td>Volver al modo normal</td><td class="mono">MODE 1</td></tr>
+  </table>
+  <p class="tip">Punto decimal, no coma: 4.8 M+</p>
 </div>
 
 </div>
