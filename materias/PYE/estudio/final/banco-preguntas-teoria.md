@@ -128,8 +128,8 @@ Es la idea que, al pasar a la población, se convierte en la función de densida
 1. Está a $k = (85-60)/8 = 3{,}125$ desvíos de la media.
 2. Por Chebyshev, la proporción de alumnos con $|x-60| \ge 25$ es como mucho $1/3{,}125^2 \approx 0{,}1024$.
 3. Eso significa, a lo sumo, 102 alumnos.
-4. Por lo tanto, como mucho 102 sacaron 85 o más, y él queda entre los 103 mejores.
-5. 103 < 120: **su afirmación es válida**, sin conocer la forma de la distribución.
+4. Por lo tanto, como mucho 102 sacaron 85 o más, y él (que está entre ellos) queda entre los 102 mejores.
+5. 102 < 120: **su afirmación es válida**, sin conocer la forma de la distribución.
 
 ### 1.9 ¿Qué gráfico sirve para estudiar precisión y error sistemático?
 
