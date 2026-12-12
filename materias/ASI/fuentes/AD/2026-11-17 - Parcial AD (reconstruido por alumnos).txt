@@ -1,0 +1,22 @@
+Dado el proyecto "Plataforma Integral de Employee Experience (EX) y Autogestión"
+
+Dentro del banco ocurre un falla que demora la autenticación de firmas de los empleados. Debido a ese fallo los empleados no pueden otorgar prestamos.
+
+1a - Plantear el riesgo, probabilidad, impacto y severidad. Justificando.
+1b - Plantear 1 plan de contingencia y 1 de continuidad.
+
+2a - Se busca un empleado de implementación y soporte para el sistema. Definir 2 requisitos técnicos y 2 competencias duras del puesto.
+2b - Que pregunta hipotética le harías en una entrevista para evaluar como reaccionaria ante un fallo en el tramo de despliegue. Que analizarías de esa situación?
+
+3a - Supongamos que somos un emprendimiento que busca vender este sistema. Quien seria el cliente que lo compra? Quien seria el cliente que lo usaría? Cuales son las propuestas de valor para ambos?
+3b - Si se realiza un MVP, que evaluarías, como lo medirías y como se llega a establecer si es un criterio de éxito?
+3c - Antes de implementar más funcionalidades, que revisarías? Consultarías otras cosas?
+
+Multiple choice
+4 - Si muchos empleados están reportando un mismo incidente (invocando la gestión de incidentes), y luego se inicia la gestión de problemas, entonces se marcan los incidentes como resueltos ya que ambas gestiones tienen el mismo objetivo.
+
+5 - No me acuerdo
+
+6 - No me acuerdo
+
+7 - Era un ejercicio de costos donde te daba el AC, PV y EV. Vos tenias que calcular el SV y CV para determinar si la afirmación era correcta. (la afirmación era del tipo: en el proyecto se están realizando más tareas de las planificadas y por lo tanto esta adelantado, y además hay un uso eficiente de gastos).
