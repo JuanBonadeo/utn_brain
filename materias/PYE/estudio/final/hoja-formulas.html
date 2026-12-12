@@ -28,6 +28,8 @@
   .r { color: #a00; font-weight: bold; }
   .katex { font-size: 1.02em; }
   .tip { font-size: 8.3pt; color: #333; margin: 1.2mm 0 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5mm; }
+  h3 .sub { font-weight: normal; font-size: 8.2pt; color: #555; }
   .pasos { font-size: 8.4pt; margin: 0; line-height: 1.45; }
 </style>
 </head>
@@ -127,55 +129,42 @@
   <p class="tip">Parámetro con palabras + estimador + distribución con parámetros + "ya que…". <span class="r">gl = \(n-1\)</span>.</p>
 </div>
 
-<div class="box">
+<div class="box full">
   <h2>U5: Intervalos de confianza <span>(nivel \(1-\alpha\))</span></h2>
+  <div class="cols">
   <table>
     <tr><td class="l">\(\mu\), \(\sigma\) conocido</td><td>\(\bar x \pm z_{1-\alpha/2}\,\dfrac{\sigma}{\sqrt n}\)</td></tr>
     <tr><td class="l">\(\mu\), \(\sigma\) desconocido</td><td>\(\bar x \pm t_{n-1;\,1-\alpha/2}\,\dfrac{s}{\sqrt n}\)</td></tr>
     <tr><td class="l">\(\sigma^2\)</td><td>\(\left(\dfrac{(n-1)s^2}{\chi^2_{n-1;\,1-\alpha/2}}\ ;\ \dfrac{(n-1)s^2}{\chi^2_{n-1;\,\alpha/2}}\right)\)</td></tr>
     <tr><td class="l">\(\pi\) (aproximado)</td><td>\(f_o \pm z_{1-\alpha/2}\sqrt{\dfrac{f_o(1-f_o)}{n}}\)</td></tr>
+  </table>
+  <table>
     <tr><td class="l">Cota del error</td><td>\(\varepsilon = z_{1-\alpha/2}\,\sigma/\sqrt n\) (semiamplitud)</td></tr>
-    <tr><td class="l">Tamaño de muestra</td><td>\(n = \left(\frac{z\,\sigma}{\varepsilon}\right)^2\); \(\;\pi\): \(n = \frac{z^2\,\pi(1-\pi)}{\varepsilon^2}\), hacia arriba</td></tr>
-    <tr><td class="l">Nivel a partir de \(\varepsilon\)</td><td>\(z = \frac{\varepsilon\sqrt n}{\sigma}\), \(\quad 1-\alpha = 2\,P(Z\lt z)-1\)</td></tr>
+    <tr><td class="l">Tamaño, media</td><td>\(n = \left(\dfrac{z\,\sigma}{\varepsilon}\right)^2\), hacia arriba</td></tr>
+    <tr><td class="l">Tamaño, proporción</td><td>\(n = \dfrac{z^2\,\pi(1-\pi)}{\varepsilon^2}\)</td></tr>
+    <tr><td class="l">Nivel a partir de \(\varepsilon\)</td><td>\(z = \dfrac{\varepsilon\sqrt n}{\sigma}\), \(\quad 1-\alpha = 2\,P(Z\lt z)-1\)</td></tr>
   </table>
-  <p class="tip">IC dado → \(\bar x\) = punto medio, \(\varepsilon\) = semiamplitud. Unilateral: todo \(\alpha\) de un lado (\(1-\alpha\), no \(1-\alpha/2\)).</p>
-</div>
-
-<div class="box">
-  <h2>Percentiles y tablas</h2>
-  <table class="t3">
-    <tr><th>Nivel</th><th>Bilateral \(z_{1-\alpha/2}\)</th><th>Columna t</th><th>Unilateral \(z_{1-\alpha}\)</th><th>Columna t</th></tr>
-    <tr><td>90 %</td><td>1,6449</td><td>0,95</td><td>1,2816</td><td>0,90</td></tr>
-    <tr><td>95 %</td><td>1,9600</td><td>0,975</td><td>1,6449</td><td>0,95</td></tr>
-    <tr><td>98 %</td><td>2,3263</td><td>0,99</td><td>2,0537</td><td>app</td></tr>
-    <tr><td>99 %</td><td>2,5758</td><td>0,995</td><td>2,3263</td><td>0,99</td></tr>
-  </table>
-  <ul class="ojo">
-    <li><b>Tabla t:</b> columnas acumuladas. Es simétrica: \(t_{gl;\,0{,}025} = -\,t_{gl;\,0{,}975}\).</li>
-    <li><b>Tabla \(\chi^2\):</b> columnas anti-acumuladas. Más fácil: tabla "\(\chi^2\) para intervalos", fila gl, columna del nivel → los dos valores juntos.</li>
-  </ul>
-  <p class="tip">Calculadora: \(s\) = SHIFT 2 → 3 (xσn−1, no xσn).</p>
+  </div>
+  <p class="tip">IC dado → \(\bar x\) = punto medio, \(\varepsilon\) = semiamplitud. Unilateral: todo \(\alpha\) de un lado (\(1-\alpha\), no \(1-\alpha/2\)). Antes de la muestra, la probabilidad de que el intervalo aleatorio cubra a \(\mu\) es \(1-\alpha\).</p>
 </div>
 
 <div class="box full">
   <h2>U5: Prueba de hipótesis</h2>
   <p class="pasos"><b>1)</b> \(H_0)\ \theta = \theta_0\) (con "="), \(H_a\) = lo que se quiere probar. &nbsp; <b>2)</b> Estadístico con \(\theta_0\) adentro y su distribución bajo \(H_0\). &nbsp; <b>3)</b> \(\alpha\) (si no lo dan, "se adopta \(\alpha = 0{,}05\)"). &nbsp; <b>4)</b> Valor(es) crítico(s), región de rechazo y gráfico. &nbsp; <b>5)</b> Valor observado con los datos, decidir y concluir en contexto.</p>
 
-  <h3>Región de rechazo según \(H_a\)</h3>
+  <h3>Región de rechazo <span class="sub">(\(w_p\) = percentil \(p\) de la distribución del estadístico bajo \(H_0\))</span></h3>
   <table class="t3">
-    <tr><th style="width:17%">El enunciado dice</th><th style="width:14%">\(H_a\)</th><th style="width:20%">Media: \(T\sim t_{n-1}\)</th><th style="width:24%">Varianza: \(\chi^2\sim\chi^2_{n-1}\)</th><th>Proporción: \(Y\sim Bi(n;\pi_0)\)</th></tr>
-    <tr><td>aumenta, mayor, supera</td><td>\(\theta \gt \theta_0\)</td><td>\(t_{obs} \gt t_{n-1;\,1-\alpha}\)</td><td>\(\chi^2_{obs} \gt \chi^2_{n-1;\,1-\alpha}\)</td><td>\(y_{obs} \ge y_c\); \(y_c\) = el menor con \(P(Y\ge y_c)\le\alpha\)</td></tr>
-    <tr><td>disminuye, menor, reduce</td><td>\(\theta \lt \theta_0\)</td><td>\(t_{obs} \lt -\,t_{n-1;\,1-\alpha}\)</td><td>\(\chi^2_{obs} \lt \chi^2_{n-1;\,\alpha}\)</td><td>\(y_{obs} \le y_c\); \(y_c\) = el mayor con \(P(Y\le y_c)\le\alpha\)</td></tr>
-    <tr><td>cambia, distinto, difiere</td><td>\(\theta \ne \theta_0\)</td><td>\(|t_{obs}| \gt t_{n-1;\,1-\alpha/2}\)</td><td>\(\chi^2_{obs} \lt \chi^2_{n-1;\,\alpha/2}\) o \(\gt \chi^2_{n-1;\,1-\alpha/2}\)</td><td>\(\alpha/2\) en cada cola</td></tr>
+    <tr><th style="width:26%">El enunciado dice</th><th style="width:16%">\(H_a\)</th><th>Se rechaza \(H_0\) si…</th></tr>
+    <tr><td>aumenta, mayor, supera</td><td>\(\theta \gt \theta_0\)</td><td>\(w_{obs} \gt w_{1-\alpha}\) &nbsp; (todo \(\alpha\) a la derecha)</td></tr>
+    <tr><td>disminuye, menor, reduce</td><td>\(\theta \lt \theta_0\)</td><td>\(w_{obs} \lt w_{\alpha}\) &nbsp; (todo \(\alpha\) a la izquierda)</td></tr>
+    <tr><td>cambia, distinto, difiere</td><td>\(\theta \ne \theta_0\)</td><td>\(w_{obs} \lt w_{\alpha/2}\) o \(w_{obs} \gt w_{1-\alpha/2}\) &nbsp; (\(\alpha/2\) en cada cola)</td></tr>
   </table>
-  <p class="tip">Con \(\sigma\) conocido, igual que la media pero con \(Z\). Valor observado: el mismo estadístico con los datos (\(\bar x\), \(s\), \(\mu_0\), \(\sigma_0^2\)).</p>
-
-  <h3>Casos especiales</h3>
-  <table class="t3">
-    <tr><td style="width:17%">Proporción</td><td>\(Y\) es discreta: \(\lt\) no es lo mismo que \(\le\). \(\alpha\) real = \(P(Y\ge y_c)\) o \(P(Y\le y_c)\): informarlo. Sin app: \(Z = (f_o-\pi_0)\big/\sqrt{\pi_0(1-\pi_0)/n}\)</td></tr>
-    <tr><td>Prueba con un IC</td><td>se rechaza \(H_0\) si el IC no contiene a \(\theta_0\). Bilateral con \(\alpha\) ↔ IC de \(1-\alpha\); unilateral ↔ IC unilateral.</td></tr>
-    <tr><td>Errores</td><td><b>Tipo I</b>: rechazar \(H_0\) siendo cierta (prob. máx. \(\alpha\)). <b>Tipo II</b>: no rechazar \(H_0\) siendo falsa (prob. \(\beta\)).</td></tr>
-  </table>
+  <ul class="ojo">
+    <li>\(Z\) y \(T\) son simétricas: \(w_{\alpha} = -\,w_{1-\alpha}\) (un número con \(\pm\)). La \(\chi^2\) no: dos valores distintos.</li>
+    <li>Proporción: \(Y\) es discreta; el valor crítico \(y_c\) sale de la binomial y el \(\alpha\) real (\(P(Y\ge y_c)\) o \(P(Y\le y_c)\)) se informa.</li>
+    <li>Con un IC: se rechaza \(H_0\) si el intervalo no contiene a \(\theta_0\).</li>
+    <li>Error tipo I: rechazar \(H_0\) siendo cierta (prob. \(\alpha\)). Error tipo II: no rechazarla siendo falsa (prob. \(\beta\)).</li>
+  </ul>
 
   <h3>Conclusión</h3>
   <table class="t3">
