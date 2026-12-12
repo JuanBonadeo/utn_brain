@@ -1,0 +1,634 @@
+<title>Teoría PyE del final</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: barra superior fija con el progreso · columna lateral con tipo, modo y unidades · tarjeta central de pregunta; las de desarrollo se escriben y las corrige Claude */
+:root{
+  color-scheme: dark;
+  --bg:#1b1e21;
+  --panel:#24282c;
+  --panel-2:#2c3136;
+  --line:#3a4047;
+  --fg:#e6e7e3;
+  --muted:#9ca3aa;
+  --faint:#6c737b;
+  --accent:#6fc0d0;      /* la campana de Gauss en tiza celeste */
+  --accent-ink:#13262b;
+  --pen:#9db4ff;         /* lo que escribe el alumno */
+  --ok:#74c493; --ok-bg:#1f332a;
+  --bad:#e5806f; --bad-bg:#3a2522;
+  --info-bg:#262c33;
+  --f-display:"Bricolage Grotesque", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  color-scheme: light;
+  --bg:#f4f6f7; --panel:#ffffff; --panel-2:#eef1f3; --line:#d5dbe0; --fg:#1a2024; --muted:#56616b; --faint:#87929b;
+  --accent:#1c7a8c; --accent-ink:#ffffff; --pen:#2848b8;
+  --ok:#1d7a4c; --ok-bg:#e3f3ea; --bad:#b8392b; --bad-bg:#fbe9e6; --info-bg:#e8eef2;
+}}
+:root[data-theme="light"]{
+  color-scheme: light;
+  --bg:#f4f6f7; --panel:#ffffff; --panel-2:#eef1f3; --line:#d5dbe0; --fg:#1a2024; --muted:#56616b; --faint:#87929b;
+  --accent:#1c7a8c; --accent-ink:#ffffff; --pen:#2848b8;
+  --ok:#1d7a4c; --ok-bg:#e3f3ea; --bad:#b8392b; --bad-bg:#fbe9e6; --info-bg:#e8eef2;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{color:var(--fg);font:16px/1.55 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+.brand b{font:700 20px/1 var(--f-display);letter-spacing:-.01em}
+.brand span{color:var(--muted);font-size:13px}
+.stats{display:flex;gap:18px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.stat{display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+.stat .v{font:600 17px var(--f-mono);font-variant-numeric:tabular-nums}
+.stat .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.progress{height:3px;background:var(--line)}
+.progress i{display:block;height:100%;background:var(--accent);width:100%;transform-origin:left;transform:scaleX(0);transition:transform .3s}
+
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+aside{display:flex;flex-direction:column;gap:18px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px)}
+@media (max-width:860px){aside{position:static;order:2}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.box h3{margin:0 0 10px;font:600 11px/1 var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.units{display:flex;flex-direction:column;gap:4px}
+.unit{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;border:1px solid transparent;background:none;cursor:pointer;text-align:left}
+.unit:hover{background:var(--panel-2)}
+.unit .n{font:600 12px var(--f-mono);color:var(--muted)}
+.unit .t{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unit .c{font:12px var(--f-mono);color:var(--faint);font-variant-numeric:tabular-nums}
+.unit .bar{grid-column:2 / 4;height:3px;background:var(--line);border-radius:2px;overflow:hidden;display:flex}
+.unit .bar .g{background:var(--ok)} .unit .bar .r{background:var(--bad)}
+.unit[aria-pressed="false"]{opacity:.42}
+.unit[aria-pressed="false"] .t{text-decoration:line-through;text-decoration-color:var(--faint)}
+.mini-row{display:flex;gap:6px;margin-top:8px}
+.link{background:none;border:0;color:var(--accent);cursor:pointer;padding:2px 0;font-size:13px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--panel-2);padding:4px;border-radius:8px}
+.seg button{border:0;background:none;padding:7px 6px;border-radius:6px;cursor:pointer;font-size:13px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--bg);color:var(--fg);box-shadow:0 0 0 1px var(--line)}
+.seg.seg-col{grid-template-columns:1fr}
+.seg.seg-col button{text-align:left;padding-inline:10px;display:flex;justify-content:space-between;gap:8px}
+.seg.seg-col button i{font:12px var(--f-mono);font-style:normal;color:var(--faint)}
+.toggles{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;cursor:pointer}
+.tg input{appearance:none;width:34px;height:20px;border-radius:20px;background:var(--line);position:relative;cursor:pointer;flex:none;transition:background .15s}
+.tg input::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--fg);transition:transform .15s}
+.tg input:checked{background:var(--accent)} .tg input:checked::after{transform:translateX(14px);background:var(--accent-ink)}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:none;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;color:var(--muted)}
+.chip[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.btn{border:1px solid var(--line);background:var(--panel-2);border-radius:8px;padding:9px 14px;cursor:pointer;font-size:14px}
+.btn:hover{border-color:var(--faint)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{background:none}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.full{width:100%}
+
+main{min-width:0;display:flex;flex-direction:column;gap:16px}
+.exam-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--info-bg);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;font-size:14px}
+.exam-bar .clock{font:600 16px var(--f-mono);color:var(--accent);font-variant-numeric:tabular-nums}
+.exam-bar .sp{margin-left:auto;display:flex;gap:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,3vw,30px) 24px;min-width:0}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:12px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;color:var(--fg)}
+.pill.u{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--accent)}
+.pill.inv{color:var(--muted);border-style:dashed}
+.pill.star{color:var(--accent);border-color:transparent;padding-inline:2px;letter-spacing:1px}
+.pill.type{color:var(--muted)}
+.meta .num{margin-left:auto;font:13px var(--f-mono);font-variant-numeric:tabular-nums}
+.flag{background:none;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;cursor:pointer;color:var(--muted)}
+.flag[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
+.stem{font:500 clamp(18px,2.1vw,21px)/1.45 var(--f-display);margin:0 0 14px;text-wrap:pretty;letter-spacing:-.005em}
+.stem b{color:var(--accent);font-weight:700}
+code{font:.9em var(--f-mono);background:var(--panel-2);padding:1px 5px;border-radius:4px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts.vf{display:grid;grid-template-columns:1fr 1fr}
+.opt{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;text-align:left;width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel-2);cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--faint)}
+.opt .k{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font:600 13px var(--f-mono);background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.opt .tx{padding-top:3px;min-width:0}
+.opt .why{display:block;margin-top:6px;font-size:14px;color:var(--muted);line-height:1.45}
+.opt:disabled{cursor:default}
+.opt.sel{border-color:var(--accent)} .opt.sel .k{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)} .opt.ok .k{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)} .opt.bad .k{background:var(--bad);color:var(--bg);border-color:var(--bad)}
+.opt.dim{opacity:.72}
+.opt.ms .k{border-radius:5px}
+.opt.miss{border-color:var(--ok);border-style:dashed;background:none} .opt.miss .k{color:var(--ok);border-color:var(--ok)}
+.tag-miss{font-size:12px;color:var(--ok);margin-left:6px}
+.confirm-row{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.verdict{display:flex;align-items:center;gap:10px;margin-top:18px;font:700 15px var(--f-body)}
+.verdict.ok{color:var(--ok)} .verdict.bad{color:var(--bad)}
+.verdict .dot{width:9px;height:9px;border-radius:50%;background:currentColor}
+.explain{margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.explain h4{margin:0 0 6px;font:600 11px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.explain h4:not(:first-child){margin-top:14px}
+.explain p{margin:0 0 10px;max-width:72ch}
+.explain ul{margin:0 0 6px;padding-left:20px;max-width:72ch}
+.explain li{margin:2px 0}
+.explain .src{font-size:13px;color:var(--faint);margin:10px 0 0}
+.explain b{color:var(--fg)}
+textarea{width:100%;min-height:170px;font:16px/1.55 var(--f-body);color:var(--pen);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;resize:vertical;display:block}
+textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.dev-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.dev-row .hint{margin-left:auto}
+.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:18px}
+.score .big{font:600 34px/1 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--bad)}
+.score.ok .big{color:var(--ok)}
+.score p{margin:0;max-width:60ch}
+.crit{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 6px}
+.crit td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.crit td.p{width:62px;text-align:right;font:13px var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.crit td.p.full{color:var(--ok)} .crit td.p.zero{color:var(--bad)}
+.crit .c{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.model{background:var(--panel-2);border-radius:8px;padding:12px 14px;max-width:76ch}
+.self{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.thinking{margin-top:16px;color:var(--muted);font-size:14px;display:flex;gap:10px;align-items:center}
+.thinking i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.err{margin-top:14px;color:var(--bad);font-size:14px}
+.nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.nav .sp{flex:1}
+.hint{font-size:12px;color:var(--faint)}
+.hint kbd{font:11px var(--f-mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--muted)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:5px}
+.map button{height:30px;border-radius:6px;border:1px solid var(--line);background:var(--panel-2);font:11px var(--f-mono);color:var(--muted);cursor:pointer;padding:0;font-variant-numeric:tabular-nums}
+.map button.ok{background:var(--ok-bg);border-color:color-mix(in srgb,var(--ok) 50%,var(--line));color:var(--ok)}
+.map button.bad{background:var(--bad-bg);border-color:color-mix(in srgb,var(--bad) 50%,var(--line));color:var(--bad)}
+.map button.ans{border-color:var(--accent);color:var(--accent)}
+.map button.cur{outline:2px solid var(--fg);outline-offset:1px}
+.map button.fl{box-shadow:inset 0 -3px 0 var(--accent)}
+.map button.dv{border-radius:50%}
+details.mapbox summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font:600 11px var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+details.mapbox summary::-webkit-details-marker{display:none}
+details.mapbox[open] summary{margin-bottom:12px}
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.empty h2{font:600 22px var(--f-display);color:var(--fg);margin:0 0 6px}
+.result h2{font:700 clamp(26px,4vw,36px)/1.1 var(--f-display);margin:0 0 4px}
+.result .big{font:600 clamp(40px,7vw,64px)/1 var(--f-mono);color:var(--accent);font-variant-numeric:tabular-nums}
+.result .sub{color:var(--muted);margin:6px 0 18px}
+.rtable{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.rtable td,.rtable th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+.rtable th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.rtable td.r{text-align:right;font-family:var(--f-mono)}
+.wrong-list{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.wrong-list button{text-align:left;border:1px solid var(--line);background:var(--panel-2);border-radius:8px;padding:9px 12px;cursor:pointer;font-size:14px;display:flex;gap:10px}
+.wrong-list .uu{font:12px var(--f-mono);color:var(--bad);flex:none;padding-top:2px}
+.tbl-wrap{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:520px){.stats{gap:12px}.stat .v{font-size:15px}.brand span{display:none}.opt{padding:11px 12px;gap:10px}.opts.vf{grid-template-columns:1fr}}
+</style>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><b>PyE · Teoría del final</b><span>Probabilidad y Estadística · UTN FRRo · martes 15/12</span></div>
+    <div class="stats">
+      <div class="stat"><span class="v" id="st-ans">0/0</span><span class="k">respondidas</span></div>
+      <div class="stat"><span class="v" id="st-pct">—</span><span class="k">aciertos</span></div>
+      <div class="stat"><span class="v" id="st-dev">—</span><span class="k">desarrollo</span></div>
+    </div>
+  </div>
+  <div class="progress"><i id="prog"></i></div>
+</header>
+
+<div class="wrap">
+  <aside>
+    <div class="box">
+      <h3>Tipo de pregunta</h3>
+      <div class="seg seg-col" role="group" aria-label="Tipo de pregunta">
+        <button id="ty-all" aria-pressed="true">Todas</button>
+        <button id="ty-vf" aria-pressed="false">Verdadero o falso</button>
+        <button id="ty-mc" aria-pressed="false">Opción múltiple</button>
+        <button id="ty-dev" aria-pressed="false">Desarrollo</button>
+      </div>
+      <p class="hint" id="ty-hint" style="margin:10px 0 0"></p>
+    </div>
+
+    <div class="box">
+      <h3>Modo</h3>
+      <div class="seg" role="group" aria-label="Modo">
+        <button id="m-prac" aria-pressed="true">Práctica</button>
+        <button id="m-exam" aria-pressed="false">Simulacro</button>
+      </div>
+      <div class="toggles" id="prac-opts">
+        <label class="tg" for="t-shq">Mezclar preguntas <input type="checkbox" id="t-shq"></label>
+        <label class="tg" for="t-sho">Mezclar opciones <input type="checkbox" id="t-sho" checked></label>
+      </div>
+      <div id="exam-opts" hidden>
+        <p class="hint" style="margin:12px 0 10px">15 preguntas de V/F y opción múltiple repartidas entre las unidades elegidas. Ves las justificaciones recién al entregar. Las de desarrollo se practican en modo Práctica.</p>
+        <button class="btn primary full" id="exam-start">Empezar simulacro</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <h3>Unidades</h3>
+      <div class="units" id="units"></div>
+      <div class="mini-row"><button class="link" id="u-all">Todas</button><span class="hint">·</span><button class="link" id="u-none">Ninguna</button></div>
+    </div>
+
+    <div class="box" id="filter-box">
+      <h3>Mostrar</h3>
+      <div class="filters" id="filters">
+        <button class="chip" data-f="all" aria-pressed="true">Todas</button>
+        <button class="chip" data-f="todo" aria-pressed="false">Sin responder</button>
+        <button class="chip" data-f="wrong" aria-pressed="false">Falladas</button>
+        <button class="chip" data-f="flag" aria-pressed="false">Marcadas</button>
+        <button class="chip" data-f="top" aria-pressed="false">★★★ más tomadas</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <details class="mapbox" id="mapbox" open>
+        <summary><span>Mapa de preguntas</span><span class="hint" id="map-count"></span></summary>
+        <div class="map" id="map"></div>
+      </details>
+    </div>
+
+    <button class="btn ghost danger" id="reset">Borrar mi progreso</button>
+  </aside>
+
+  <main id="main"></main>
+</div>
+
+<script>
+const DATA = /*__DATA__*/[];
+const UN = {1:"Tratamiento de datos",2:"Probabilidad",3:"Variables aleatorias y modelos",4:"Conjuntas, sumas y TCL",5:"Muestreo e inferencia"};
+const ALLU = [1,2,3,4,5];
+const L = ["A","B","C","D","E","F"];
+const VF = ["Verdadero","Falso"];
+const TYPE = {mc:"Opción múltiple", vf:"Verdadero o falso", ms:"Selección múltiple · marcá todas las correctas", dev:"Desarrollo · 10 p."};
+const GRP = t => t==="dev" ? "dev" : t==="vf" ? "vf" : "mc";
+const QS = DATA.map((q,i)=>({...q, o: q.t==="vf" ? VF : q.o, idx:i}));
+const BY = Object.fromEntries(QS.map(q=>[q.id,q]));
+const KEY = "pye-teoria-final-v1";
+const $ = id => document.getElementById(id);
+function hash(s){let x=2166136261;for(const c of s){x^=c.codePointAt(0);x=Math.imul(x,16777619)}return x>>>0}
+
+function fresh(){return {mode:"prac",ty:"all",units:ALLU.slice(),shq:false,sho:true,f:"all",ans:{},dev:{},fl:{},pick:{},seed:Math.floor(Math.random()*1e9),cur:null,exam:null,examView:"q"}}
+let S = fresh();
+try{const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(fresh(),JSON.parse(raw))}catch(e){}
+for(const k of Object.keys(S.dev)) if(S.dev[k]&&S.dev[k].busy) S.dev[k].busy=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+function perm(q){const p=q.o.map((_,i)=>i); if(q.fix||q.t==="vf"||!S.sho) return p; const r=rng(hash(q.id+":"+S.seed)); for(let i=p.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]]} return p}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function fmt(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`(.+?)`/g,"<code>$1</code>").replace(/\n/g,"<br>")}
+function listLetters(arr){ if(!arr.length) return "ninguna"; return arr.length===1?arr[0]:arr.slice(0,-1).join(", ")+" y "+arr[arr.length-1] }
+const num = x => (Math.round(x*10)/10).toString().replace(".",",");
+
+function inType(q){return S.ty==="all" || GRP(q.t)===S.ty}
+function inScope(q){return inType(q) && S.units.includes(q.u)}
+function given(a){return a!==undefined && a!==null && !(Array.isArray(a)&&!a.length)}
+function correct(q,a){ if(!given(a)) return false; if(q.t==="ms") return Array.isArray(a)&&a.length===q.a.length&&q.a.every(x=>a.includes(x)); return a===q.a }
+function devDone(q){const r=S.dev[q.id]; return !!r && (typeof r.score==="number" || !!r.self)}
+function status(q){
+  if(q.t==="dev"){const r=S.dev[q.id]; if(!r) return "todo"; if(typeof r.score==="number") return r.score>=7?"ok":"bad"; if(r.self) return r.self; return "todo"}
+  const a=S.ans[q.id]; if(!given(a)) return "todo"; return correct(q,a)?"ok":"bad"}
+function pracList(){
+  let base = QS.filter(inScope);
+  const m = q => S.f==="all" || (S.f==="todo"&&status(q)==="todo") || (S.f==="wrong"&&status(q)==="bad") || (S.f==="flag"&&S.fl[q.id]) || (S.f==="top"&&q.star===3);
+  base = base.filter(q=>m(q)||q.id===S.cur);
+  if(S.shq) base = base.slice().sort((a,b)=>hash(a.id+S.seed)-hash(b.id+S.seed));
+  return base;
+}
+function examMode(){return S.mode==="exam"}
+
+/* ───── barra y columna ───── */
+function renderStats(){
+  const sel = QS.filter(inScope);
+  const auto = sel.filter(q=>q.t!=="dev"), devs = sel.filter(q=>q.t==="dev");
+  const done = sel.filter(q=>status(q)!=="todo");
+  const aDone = auto.filter(q=>given(S.ans[q.id])); const ok = aDone.filter(q=>correct(q,S.ans[q.id])).length;
+  const graded = devs.map(q=>S.dev[q.id]).filter(r=>r&&typeof r.score==="number");
+  $("st-ans").textContent = done.length+"/"+sel.length;
+  $("st-pct").textContent = aDone.length? Math.round(ok*100/aDone.length)+"%" : "—";
+  $("st-dev").textContent = graded.length? num(graded.reduce((s,r)=>s+r.score,0)/graded.length)+"/10" : "—";
+  $("prog").style.transform = "scaleX("+(sel.length? done.length/sel.length : 0)+")";
+}
+function renderUnits(){
+  $("units").innerHTML = Object.entries(UN).map(([u,t])=>{
+    u=+u; const qs=QS.filter(q=>q.u===u&&inType(q)); const ok=qs.filter(q=>status(q)==="ok").length; const bad=qs.filter(q=>status(q)==="bad").length;
+    const tot=qs.length||1;
+    return `<button class="unit" data-u="${u}" aria-pressed="${S.units.includes(u)}" title="${esc(t)}">
+      <span class="n">U${u}</span><span class="t">${esc(t)}</span><span class="c">${ok}/${qs.length}</span>
+      <span class="bar"><span class="g" style="width:${ok*100/tot}%"></span><span class="r" style="width:${bad*100/tot}%"></span></span></button>`}).join("");
+}
+function renderSide(){
+  const NAMES={all:"Todas",vf:"Verdadero o falso",mc:"Opción múltiple",dev:"Desarrollo"};
+  for(const t of ["all","vf","mc","dev"]){const n=QS.filter(q=>t==="all"||GRP(q.t)===t).length; $("ty-"+t).setAttribute("aria-pressed",S.ty===t); $("ty-"+t).innerHTML=esc(NAMES[t])+"<i>"+n+"</i>"}
+  $("ty-hint").textContent = S.ty==="dev" ? (sample ? "Escribís como en el examen y Claude te corrige con la grilla de la cátedra." : "Escribís, comparás con la respuesta modelo y te autocorregís con la grilla.") :
+    S.ty==="vf" ? "En el final el V/F siempre pide justificar: leé la justificación aunque aciertes." :
+    S.ty==="mc" ? "Los distractores son los errores típicos: leé por qué está mal cada opción." :
+    "Mezcla de los tres tipos. Las punteadas en el mapa son de desarrollo.";
+  $("m-prac").setAttribute("aria-pressed",!examMode()); $("m-exam").setAttribute("aria-pressed",examMode());
+  $("prac-opts").hidden = examMode();
+  $("exam-opts").hidden = !examMode() || !!(S.exam&&!S.exam.done);
+  $("filter-box").hidden = examMode();
+  $("t-shq").checked=S.shq; $("t-sho").checked=S.sho;
+  document.querySelectorAll("#filters .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===S.f));
+  renderUnits(); renderStats(); renderMap();
+}
+function renderMap(){
+  let ids, cur, cls;
+  if(examMode()){
+    if(!S.exam){$("map").innerHTML="";$("map-count").textContent="";return}
+    ids=S.exam.ids; cur=S.examView==="q"?ids[S.exam.pos]:null;
+    cls=id=>{const q=BY[id],a=S.exam.ans[id]; if(S.exam.done) return correct(q,a)?"ok":"bad"; return given(a)?"ans":""};
+  } else {
+    ids=pracList().map(q=>q.id); cur=S.cur;
+    cls=id=>{const s=status(BY[id]); return (s==="todo"?"":s)+(BY[id].t==="dev"?" dv":"")};
+  }
+  $("map").innerHTML = ids.map((id,i)=>`<button data-j="${i}" class="${cls(id)} ${id===cur?"cur":""} ${S.fl[id]?"fl":""}" aria-label="Pregunta ${i+1}">${i+1}</button>`).join("");
+  $("map-count").textContent = ids.length+" preguntas";
+}
+
+/* ───── tarjetas ───── */
+function metaRow(q,numTxt){
+  return `<div class="meta"><span class="pill u">U${q.u} · ${esc(UN[q.u])}</span><span class="pill type">${TYPE[q.t]}</span>${q.star?`<span class="pill star" title="Frecuencia en finales">${"★".repeat(q.star)}</span>`:""}${q.inv?`<span class="pill inv">inventada</span>`:""}
+    <button class="flag" id="flag" aria-pressed="${!!S.fl[q.id]}">${S.fl[q.id]?"★ Marcada":"☆ Marcar"}</button>
+    <span class="num">${numTxt}</span></div>`;
+}
+function card(q, chosen, reveal, numTxt, pending, ctx){
+  const p = perm(q), ms = q.t==="ms", exam = ctx==="exam";
+  const sel = ms ? ((reveal||exam) ? (Array.isArray(chosen)?chosen:[]) : (pending||[])) : null;
+  const opts = p.map((orig,k)=>{
+    let c = ms?"ms ":"", tag="";
+    if(reveal){
+      if(ms){ const isC=q.a.includes(orig), isS=sel.includes(orig);
+        c += isC&&isS?"ok":isC?"miss":isS?"bad":"dim"; if(isC&&!isS) tag=`<span class="tag-miss">te faltó marcarla</span>`; }
+      else c += orig===q.a?"ok":(orig===chosen?"bad":"dim");
+    } else if(ms ? sel.includes(orig) : chosen===orig) c+="sel";
+    const note = reveal && q.n && q.n[orig] ? `<span class="why">${fmt(q.n[orig])}</span>` : "";
+    const key = q.t==="vf" ? VF[orig][0] : L[k];
+    return `<button class="opt ${c}" data-o="${orig}" ${reveal?"disabled":""} ${ms?`aria-pressed="${sel.includes(orig)}"`:""}><span class="k">${key}</span><span class="tx">${fmt(q.o[orig])}${tag}${note}</span></button>`;
+  }).join("");
+  const letter = o => q.t==="vf" ? VF[o].toLowerCase() : L[p.indexOf(o)];
+  let verdict="", explain="", confirm="";
+  if(reveal){
+    const right = ms ? listLetters(q.a.map(letter).sort()) : letter(q.a);
+    const lbl = q.t==="vf" ? "es" : ms ? "las correctas son" : "la correcta es la";
+    if(!given(chosen)) verdict=`<div class="verdict bad"><span class="dot"></span>Sin responder · ${lbl} ${right}</div>`;
+    else if(correct(q,chosen)) verdict=`<div class="verdict ok"><span class="dot"></span>Correcta · ${q.t==="vf"?"es ":""}${right}</div>`;
+    else verdict=`<div class="verdict bad"><span class="dot"></span>Incorrecta · ${q.t==="vf"?"es "+right:"marcaste "+(ms?listLetters(chosen.map(letter).sort()):"la "+letter(chosen))+"; "+lbl+" "+right}</div>`;
+    explain=`<div class="explain"><h4>Justificación</h4><p>${fmt(q.why)}</p><p class="src">Fuente: ${esc(q.src||"")}</p></div>`;
+  } else if(ms && exam){
+    confirm=`<div class="confirm-row"><span class="hint">${sel.length} marcada${sel.length===1?"":"s"} · tocá de nuevo una opción para desmarcarla</span></div>`;
+  } else if(ms && pending!==undefined){
+    confirm=`<div class="confirm-row"><button class="btn primary" id="confirm" ${sel.length?"":"disabled"}>Confirmar respuesta</button><span class="hint">${sel.length} marcada${sel.length===1?"":"s"} · <kbd>Enter</kbd> confirma</span></div>`;
+  }
+  return `<article class="card" id="card">${metaRow(q,numTxt)}
+    <p class="stem">${fmt(q.q)}</p>
+    <div class="opts ${q.t==="vf"?"vf":""}" id="opts">${opts}</div>
+    ${confirm}${verdict}${explain}
+  </article>`;
+}
+function devCard(q, numTxt){
+  const r = S.dev[q.id] || {};
+  let out = "";
+  if(r.busy) out += `<div class="thinking"><i></i>Claude está corrigiendo con la grilla… puede tardar hasta un minuto.</div>`;
+  if(r.error) out += `<div class="err">${esc(r.error)}</div>`;
+  if(typeof r.score==="number"){
+    const ok = r.score>=7;
+    const rows = q.crit.map((c,i)=>{const g=r.crit&&r.crit[i]||{}; const got=typeof g.obtenido==="number"?g.obtenido:null;
+      return `<tr><td>${fmt(c.d)}${g.comentario?`<span class="c">${esc(g.comentario)}</span>`:""}</td><td class="p ${got===c.p?"full":got===0?"zero":""}">${got===null?"?":num(got)} / ${c.p}</td></tr>`}).join("");
+    out += `<div class="score ${ok?"ok":""}"><span class="big">${num(r.score)}/10</span><p>${esc(r.veredicto||"")}</p></div>
+      <div class="explain"><h4>Grilla</h4><div class="tbl-wrap"><table class="crit"><tbody>${rows}</tbody></table></div>
+      ${r.falta&&r.falta.length?`<h4>Qué falta o está mal</h4><ul>${r.falta.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+      ${r.bien&&r.bien.length?`<h4>Qué está bien</h4><ul>${r.bien.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+      ${r.version?`<h4>Tu respuesta, mejorada</h4><div class="model">${fmt(r.version)}</div>`:""}</div>`;
+  }
+  if(r.showCrit && typeof r.score!=="number") out += `<div class="explain"><h4>Grilla de corrección</h4><table class="crit"><tbody>${q.crit.map(c=>`<tr><td>${fmt(c.d)}</td><td class="p">${c.p} p.</td></tr>`).join("")}</tbody></table></div>`;
+  if(r.showModel){
+    out += `<div class="explain"><h4>Respuesta modelo</h4><div class="model">${fmt(q.model)}</div><p class="src">Fuente: ${esc(q.src||"")}</p></div>`;
+    if(typeof r.score!=="number") out += `<div class="self"><span class="hint">Autocorrección:</span><button class="btn ${r.self==="ok"?"primary":""}" id="self-ok">La tenía completa</button><button class="btn ${r.self==="bad"?"primary":""}" id="self-bad">Me faltaron partes</button></div>`;
+  }
+  const canGrade = !!sample && !r.busy;
+  return `<article class="card" id="card">${metaRow(q,numTxt)}
+    <p class="stem">${fmt(q.q)}</p>
+    <textarea id="dev-text" placeholder="Escribí la respuesta como en el examen: definiciones, justificación y conclusión." ${r.busy?"disabled":""}>${esc(r.text||"")}</textarea>
+    <div class="dev-row">
+      ${sample?`<button class="btn primary" id="grade" ${canGrade?"":"disabled"}>${typeof r.score==="number"?"Volver a corregir":"Corregir con Claude"}</button>`:""}
+      <button class="btn" id="show-model">${r.showModel?"Ocultar respuesta modelo":"Ver respuesta modelo"}</button>
+      ${typeof r.score!=="number"?`<button class="btn ghost" id="show-crit">${r.showCrit?"Ocultar grilla":"Ver grilla"}</button>`:""}
+      <span class="hint">${sample?"La corrección usa tu cuenta de Claude y pide permiso la primera vez.":"Corrección automática no disponible acá: compará con la modelo."}</span>
+    </div>
+    ${out}
+  </article>`;
+}
+const HINT = `<span class="hint"><kbd>A</kbd>–<kbd>E</kbd> · <kbd>V</kbd>/<kbd>F</kbd> responder · <kbd>←</kbd><kbd>→</kbd> moverse · <kbd>M</kbd> marcar</span>`;
+
+function renderPractice(){
+  const list = pracList();
+  if(!list.length){
+    const why = !S.units.length? "Elegí al menos una unidad en la columna de la izquierda." :
+      S.f==="wrong"? "No tenés preguntas falladas con estos filtros." :
+      S.f==="todo"? "Ya respondiste todas las de estos filtros. Probá «Falladas» o un simulacro." :
+      S.f==="flag"? "Todavía no marcaste preguntas. Usá «☆ Marcar» en las que quieras repasar." :
+      S.f==="top"? "No hay preguntas ★★★ con estos filtros." : "No hay preguntas.";
+    $("main").innerHTML=`<div class="card empty"><h2>Nada para mostrar</h2><p>${why}</p></div>`; return;
+  }
+  let i = list.findIndex(q=>q.id===S.cur); if(i<0){i=0;S.cur=list[0].id}
+  const q=list[i], numTxt=(i+1)+" / "+list.length;
+  let html, rev=false;
+  if(q.t==="dev"){ html=devCard(q,numTxt); rev=devDone(q)||!!(S.dev[q.id]&&S.dev[q.id].showModel); }
+  else { const ch=S.ans[q.id]; rev=given(ch); html=card(q,ch,rev,numTxt, q.t==="ms"&&!rev ? (S.pick[q.id]||[]) : undefined); }
+  $("main").innerHTML = html + `<div class="nav">
+    <button class="btn" id="prev" ${i===0?"disabled":""}>← Anterior</button>
+    ${rev?`<button class="btn ghost" id="retry">Volver a intentar</button>`:""}
+    <span class="sp"></span>${q.t==="dev"?"":HINT}
+    <button class="btn primary" id="next" ${i===list.length-1?"disabled":""}>Siguiente →</button></div>`;
+  const ta=$("dev-text"); if(ta) ta.addEventListener("input",()=>{const r=S.dev[q.id]||(S.dev[q.id]={}); r.text=ta.value; save()});
+}
+function examClock(){if(!S.exam) return "00:00"; const t=Math.floor(((S.exam.t1||Date.now())-S.exam.t0)/1000); return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+function examPool(){return QS.filter(q=>q.t!=="dev" && S.units.includes(q.u) && (S.ty==="all"||S.ty==="dev"||GRP(q.t)===S.ty))}
+function renderExam(){
+  const E=S.exam;
+  if(!E){
+    const n=examPool().length;
+    $("main").innerHTML=`<div class="card"><div class="meta"><span class="pill u">Simulacro</span><span class="pill type">V/F y opción múltiple</span></div>
+      <p class="stem">15 preguntas al azar, sin ver la justificación hasta entregar.</p>
+      <p style="color:var(--muted);margin:0 0 18px;max-width:62ch">Se reparten parejo entre las unidades marcadas a la izquierda (${n} disponibles). Podés cambiar una respuesta hasta entregar. En selección múltiple cuenta sólo si marcás exactamente las correctas.</p>
+      <button class="btn primary" id="exam-start-2" ${n?"":"disabled"}>Empezar simulacro</button></div>`; return;
+  }
+  const answered = E.ids.filter(id=>given(E.ans[id])).length;
+  if(E.done && S.examView==="res"){ renderResults(); return; }
+  const id=E.ids[E.pos], q=BY[id];
+  const bar = `<div class="exam-bar"><span class="clock" id="clock">${examClock()}</span>
+    <span>${E.done?"Revisión del simulacro":"Respondidas "+answered+"/"+E.ids.length}</span>
+    <span class="sp">${E.done?`<button class="btn" id="to-res">Ver resultados</button>`:`<button class="btn ghost" id="abandon">Abandonar</button><button class="btn primary" id="submit">Entregar</button>`}</span></div>`;
+  $("main").innerHTML = bar + card(q,E.ans[id],E.done,(E.pos+1)+" / "+E.ids.length,undefined,"exam") + `<div class="nav">
+    <button class="btn" id="prev" ${E.pos===0?"disabled":""}>← Anterior</button><span class="sp"></span>${HINT}
+    <button class="btn primary" id="next" ${E.pos===E.ids.length-1?"disabled":""}>Siguiente →</button></div>`;
+}
+function renderResults(){
+  const E=S.exam; const ok=E.ids.filter(id=>correct(BY[id],E.ans[id])).length; const tot=E.ids.length;
+  const per={}; E.ids.forEach(id=>{const q=BY[id];per[q.u]=per[q.u]||[0,0];per[q.u][1]++; if(correct(q,E.ans[id])) per[q.u][0]++});
+  const rows=Object.keys(per).sort((a,b)=>a-b).map(u=>`<tr><td>U${u} · ${esc(UN[u])}</td><td class="r">${per[u][0]}/${per[u][1]}</td></tr>`).join("");
+  const wrong=E.ids.map((id,i)=>({id,i})).filter(x=>!correct(BY[x.id],E.ans[x.id]));
+  $("main").innerHTML=`<div class="card result"><div class="meta"><span class="pill u">Simulacro entregado</span><span class="num">${examClock()}</span></div>
+    <div class="big">${ok}/${tot}</div><h2>${Math.round(ok*100/tot)}% de aciertos</h2>
+    <p class="sub">${ok===tot?"Perfecto. Probá otro simulacro o pasá a las de desarrollo.":wrong.length+" para repasar. Tocá cada una para ver la justificación."}</p>
+    <div class="tbl-wrap"><table class="rtable"><thead><tr><th>Unidad</th><th style="text-align:right">Correctas</th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${wrong.length?`<div class="wrong-list">${wrong.map(x=>`<button data-rev="${x.i}"><span class="uu">U${BY[x.id].u}</span><span>${fmt(BY[x.id].q)}</span></button>`).join("")}</div>`:""}
+    <div class="nav" style="margin-top:18px">
+      <button class="btn primary" id="rev-all">Revisar las ${tot} con justificación</button>
+      ${wrong.length?`<button class="btn" id="flag-wrong">Marcar las falladas para repasar</button>`:""}
+      <span class="sp"></span><button class="btn ghost" id="exam-new">Nuevo simulacro</button></div></div>`;
+}
+function render(){ renderSide(); examMode()? renderExam() : renderPractice(); }
+
+/* ───── corrección con Claude ───── */
+let sample = null;
+if(window.claude && window.claude.use){ window.claude.use("sample").then(s=>{ sample=s; render(); }).catch(()=>{}); }
+
+async function grade(q){
+  const r = S.dev[q.id] || (S.dev[q.id]={});
+  const ans = (r.text||"").trim();
+  if(ans.length<15){ r.error="Escribí una respuesta primero (al menos un par de oraciones)."; save(); render(); return; }
+  const grilla = q.crit.map((c,i)=>`${i+1}. (${c.p} p.) ${c.d}`).join("\n");
+  const prompt = `Sos docente de Probabilidad y Estadística (UTN FRRo, Ingeniería en Sistemas) y corregís la parte teórica de un examen final.
+Criterio de la cátedra: se premia la definición precisa, la justificación con la propiedad o el teorema que corresponde y la conclusión en el contexto. Restan los errores conceptuales típicos: confundir parámetro con estadístico, tratar a μ como aleatorio, decir "se acepta H₀", poner la varianza en lugar del desvío en N( ; ), olvidar la condición de normalidad o de n grande, usar mal los grados de libertad. Las cuentas mal hechas restan sólo en el criterio donde aparecen.
+Sé exigente pero justo: asigná a cada criterio de la grilla un puntaje entre 0 y su máximo, en pasos de 0,5. No regales puntos por texto que no está. No premies lo que no responde a la consigna.
+Escribí el feedback en castellano rioplatense, breve y directo, sin LaTeX (usá Unicode: μ, σ², X̄, √n, ≤).
+
+PREGUNTA:
+${q.q}
+
+GRILLA (suma 10):
+${grilla}
+
+RESPUESTA MODELO (referencia, no hace falta que sea igual):
+${q.model}
+
+RESPUESTA DEL ALUMNO:
+${ans}
+
+Respondé SÓLO con un objeto JSON con esta forma:
+{"criterios":[{"obtenido": número, "comentario": "por qué, en una línea"}],"veredicto":"una oración","bien":["..."],"falta":["..."],"version":"la respuesta del alumno corregida y completada, del largo de un examen"}
+"criterios" tiene exactamente ${q.crit.length} elementos, en el orden de la grilla. Listas vacías si no hay nada.`;
+  r.busy=true; r.error=null; save(); render();
+  try{
+    const out = await sample.json(prompt, {modelTier:"default"});
+    const cr = Array.isArray(out&&out.criterios) ? out.criterios : [];
+    const crit = q.crit.map((c,i)=>{const g=cr[i]||{}; let v=Number(g.obtenido); if(!isFinite(v)) v=0; v=Math.max(0,Math.min(c.p,Math.round(v*2)/2)); return {obtenido:v, comentario:String(g.comentario||"")}});
+    Object.assign(r,{busy:false, score:crit.reduce((s,c)=>s+c.obtenido,0), crit, veredicto:String(out.veredicto||""), bien:Array.isArray(out.bien)?out.bien.map(String):[], falta:Array.isArray(out.falta)?out.falta.map(String):[], version:String(out.version||""), self:null, showCrit:false});
+  }catch(e){
+    r.busy=false; const c=e&&e.code;
+    if(c==="not_granted"||c==="sampling_disabled"){ sample=null; r.error="La corrección automática no está habilitada. Usá la respuesta modelo y la grilla para autocorregirte."; }
+    else if(c==="rate_limited") r.error="Muchas correcciones seguidas. Esperá un rato y probá de nuevo.";
+    else r.error="No se pudo corregir esta vez. Probá de nuevo en un momento.";
+  }
+  save(); render();
+}
+
+/* ───── acciones ───── */
+function currentQ(){ if(examMode()){return S.exam&&S.examView==="q"?BY[S.exam.ids[S.exam.pos]]:null} return BY[S.cur]||null }
+function toggle(arr,x){return arr.includes(x)?arr.filter(y=>y!==x):[...arr,x].sort((a,b)=>a-b)}
+function answer(orig){
+  const q=currentQ(); if(!q||q.t==="dev") return;
+  if(examMode()){ const E=S.exam; if(!E||E.done) return;
+    E.ans[q.id] = q.t==="ms" ? toggle(Array.isArray(E.ans[q.id])?E.ans[q.id]:[],orig) : orig; save(); render(); return; }
+  if(given(S.ans[q.id])) return;
+  if(q.t==="ms"){ S.pick[q.id]=toggle(S.pick[q.id]||[],orig); save(); render(); return; }
+  commit(q,orig);
+}
+function commit(q,val){
+  S.ans[q.id]=val; delete S.pick[q.id]; save(); render();
+  const nx=$("next"); if(nx&&!nx.disabled) nx.focus({preventScroll:true});
+}
+function confirmMs(){ const q=currentQ(); if(!q||q.t!=="ms"||examMode()||given(S.ans[q.id])) return; const pk=S.pick[q.id]||[]; if(pk.length) commit(q,pk) }
+function move(d){
+  if(examMode()){ const E=S.exam; if(!E||S.examView!=="q") return; const n=E.pos+d; if(n<0||n>=E.ids.length) return; E.pos=n; }
+  else { const list=pracList(); const i=list.findIndex(q=>q.id===S.cur); const n=i+d; if(n<0||n>=list.length) return; S.cur=list[n].id; }
+  save(); render(); toTop();
+}
+function jump(j){
+  if(examMode()){ if(!S.exam) return; S.exam.pos=j; S.examView="q"; }
+  else { const list=pracList(); if(list[j]) S.cur=list[j].id; }
+  save(); render(); toTop();
+}
+function toTop(){const r=$("main").getBoundingClientRect(); if(r.top<70||r.top>innerHeight*.6) window.scrollTo({top:Math.max(0,scrollY+r.top-80),behavior:"smooth"})}
+function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startExam(){
+  const pool=examPool();
+  const pools=shuf(S.units.map(u=>shuf(pool.filter(q=>q.u===u).map(q=>q.id))).filter(p=>p.length));
+  if(!pools.length) return;
+  const pick=[]; while(pick.length<15 && pools.some(p=>p.length)){ for(const p of pools){ if(pick.length<15&&p.length) pick.push(p.pop()) } }
+  S.exam={ids:shuf(pick),ans:{},pos:0,t0:Date.now(),t1:null,done:false}; S.examView="q"; save(); render(); toTop();
+}
+function twoStep(btn,label,fn){
+  if(btn.dataset.armed){fn();return}
+  const old=btn.textContent; btn.dataset.armed="1"; btn.textContent=label;
+  setTimeout(()=>{ if(btn.isConnected){btn.textContent=old; delete btn.dataset.armed} },3000);
+}
+function setTy(t){ if(S.ty===t) return; S.ty=t; S.cur=null; save(); render(); }
+function devState(){const q=currentQ(); if(!q||q.t!=="dev") return null; return [q, S.dev[q.id]||(S.dev[q.id]={})]}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button"); if(!t) return;
+  if(t.classList.contains("opt")) return answer(+t.dataset.o);
+  if(t.classList.contains("unit")){const u=+t.dataset.u; S.units=S.units.includes(u)?S.units.filter(x=>x!==u):[...S.units,u].sort((a,b)=>a-b); save(); render(); return}
+  if(t.dataset.j!==undefined && t.closest("#map")) return jump(+t.dataset.j);
+  if(t.dataset.f){S.f=t.dataset.f; save(); render(); return}
+  if(t.dataset.rev!==undefined){S.exam.pos=+t.dataset.rev; S.examView="q"; save(); render(); toTop(); return}
+  switch(t.id){
+    case "prev": return move(-1);
+    case "next": return move(1);
+    case "confirm": return confirmMs();
+    case "retry": { const q=currentQ(); if(!q) return; if(q.t==="dev"){ const r=S.dev[q.id]; if(r) S.dev[q.id]={text:r.text}; } else { delete S.ans[q.id]; delete S.pick[q.id]; } save(); render(); return }
+    case "flag": { const q=currentQ(); if(q){ if(S.fl[q.id]) delete S.fl[q.id]; else S.fl[q.id]=1; save(); render()} return }
+    case "grade": { const d=devState(); if(d) grade(d[0]); return }
+    case "show-model": { const d=devState(); if(d){ d[1].showModel=!d[1].showModel; save(); render() } return }
+    case "show-crit": { const d=devState(); if(d){ d[1].showCrit=!d[1].showCrit; save(); render() } return }
+    case "self-ok": case "self-bad": { const d=devState(); if(d){ const v=t.id==="self-ok"?"ok":"bad"; d[1].self = d[1].self===v?null:v; save(); render() } return }
+    case "ty-all": return setTy("all");
+    case "ty-vf": return setTy("vf");
+    case "ty-mc": return setTy("mc");
+    case "ty-dev": return setTy("dev");
+    case "m-prac": S.mode="prac"; save(); render(); return;
+    case "m-exam": S.mode="exam"; save(); render(); return;
+    case "u-all": S.units=ALLU.slice(); save(); render(); return;
+    case "u-none": S.units=[]; save(); render(); return;
+    case "exam-start": case "exam-start-2": case "exam-new": return startExam();
+    case "abandon": return twoStep(t,"¿Seguro? Tocá otra vez",()=>{S.exam=null; save(); render()});
+    case "submit": { const E=S.exam; const left=E.ids.length-E.ids.filter(id=>given(E.ans[id])).length;
+      return twoStep(t, left? `Faltan ${left}. ¿Entregar igual?` : "¿Entregar? Tocá otra vez", ()=>{E.done=true;E.t1=Date.now();S.examView="res";save();render();toTop()}) }
+    case "to-res": S.examView="res"; save(); render(); toTop(); return;
+    case "rev-all": S.exam.pos=0; S.examView="q"; save(); render(); toTop(); return;
+    case "flag-wrong": S.exam.ids.forEach(id=>{if(!correct(BY[id],S.exam.ans[id])) S.fl[id]=1}); save(); t.textContent="Marcadas ✓"; t.disabled=true; renderSide(); return;
+    case "reset": return twoStep(t,"Se borra todo. ¿Confirmás?",()=>{const m=S.mode,ty=S.ty; S=fresh(); S.mode=m; S.ty=ty; save(); render()});
+  }
+});
+$("t-shq").addEventListener("change",e=>{S.shq=e.target.checked; save(); render()});
+$("t-sho").addEventListener("change",e=>{S.sho=e.target.checked; save(); render()});
+document.addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey) return;
+  if(e.target.closest("input,textarea,select")) return;
+  const q=currentQ(); const k=e.key.toLowerCase();
+  if(q && q.t!=="dev" && k.length===1){
+    let idx=-1;
+    if(q.t==="vf"){ if(k==="v") idx=0; if(k==="f") idx=1; }
+    else { idx="abcdef".indexOf(k); if(idx<0) idx="12345".indexOf(k); }
+    if(idx>=0 && idx<q.o.length){ e.preventDefault(); answer(perm(q)[idx]); return }
+  }
+  if(e.key==="Enter" && q && q.t==="ms" && !e.target.closest("button")){ e.preventDefault(); confirmMs(); return }
+  if(e.key==="ArrowRight"){e.preventDefault(); move(1)}
+  else if(e.key==="ArrowLeft"){e.preventDefault(); move(-1)}
+  else if(k==="m" && q){ if(S.fl[q.id]) delete S.fl[q.id]; else S.fl[q.id]=1; save(); render() }
+});
+setInterval(()=>{const c=$("clock"); if(c&&S.exam&&!S.exam.done) c.textContent=examClock()},1000);
+render();
+</script>
