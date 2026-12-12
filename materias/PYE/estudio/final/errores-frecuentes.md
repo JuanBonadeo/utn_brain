@@ -8,7 +8,7 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 
 | # | Error | Veces | Corrección |
 |---|---|---|---|
-| 1 | **Falta la conclusión en palabras (o es vacía)** | ×9 | Cada ítem cierra con una frase que **nombra el evento**: "La probabilidad de que pasen 10 días o más entre un accidente y el siguiente es 0,6065." No vale "la probabilidad es de 60,7 %". |
+| 1 | **Falta la conclusión en palabras (o es vacía)** | ×10 | Cada ítem cierra con una frase que **nombra el evento**: "La probabilidad de que pasen 10 días o más entre un accidente y el siguiente es 0,6065." No vale "la probabilidad es de 60,7 %". |
 | 2 | **Faltan los supuestos de la binomial** | ×3 | Escribir los "ya que": dos resultados, $\pi$ constante (y de dónde sale), independencia, $n$ fijo. |
 | 3 | **Variable con $n$ o $t$ genérico cuando el enunciado lo fija** | ×4 | Si son 20 impresoras: $Y$ = cantidad, *de las 20*, … y $Y \sim B(n=20;\ \pi)$. Sin $Y_n$. |
 | 4 | **Evento impreciso en la definición** | ×2 | Falta "antes de", "menos de", "más de". "Atendidos en 3,5 min" ≠ "atendidos en **menos de** 3,5 min". |
@@ -66,6 +66,8 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 - **$T$ vs $t_{obs}$ y distribución omitida** (2020-12-15 #4): se escribió "estadístico $T_{obs} = \frac{\bar x-\mu_0}{S/\sqrt n}$" sin distribución. El **estadístico** es la variable $T = \frac{\bar X-\mu_0}{S/\sqrt n} \sim t_{n-1}$ (mayúsculas); $t_{obs} = \frac{\bar x-\mu_0}{s/\sqrt n}$ es el **número** (minúsculas), y va en el paso 5. Sin la distribución no hay valor crítico.
 - **Población sin la condición del enunciado** (2020-12-15 #4): "cables producidos en la fábrica" → son los cables producidos **con la nueva técnica**; el 90 y el 5 son del proceso viejo.
 - **Hipótesis con $\mu_0$ y Ha al revés** (2020-12-15 #4a): se planteó $\mu_0 = 90$ vs $\mu_0 < 90$ cuando el enunciado dice "se aspira a que la resistencia media sea **incrementada**". Las hipótesis son sobre el **parámetro** $\mu$ ($\mu_0 = 90$ es un número fijo): $H_0)\ \mu = 90$, $H_a)\ \mu > 90$. Ha = lo que se quiere probar, **copiando la dirección del verbo del enunciado** (aumentar → $>$).
+- **Fila de la tabla t: gl = n − 1** (2020-12-15 #4a): con $n = 20$ son **19** gl ($t_{19;\,0,95} = 1{,}7291$). Se escribió $t_{29}$ y apareció 1,6991, que es $t_{29;\,0,95}$. Escribir siempre $t_{n-1;\,1-\alpha}$ completo: $t_{19;\,0,95}$.
+- **PH sin cerrar** (2020-12-15 #4a): terminó en "rechazamos H0". Falta la frase en contexto que **responde la pregunta**: "Sí. Con un nivel de significación de 0,05, hay evidencia para afirmar que la resistencia media de los cables fabricados con la nueva técnica es mayor a 90 kg."
 - Truco del IC inverso: $\bar x$ = punto medio de los extremos, $\varepsilon$ = semiamplitud. **Sólo** en intervalos simétricos (μ con z o t, π aproximada); el de $\sigma^2$ con $\chi^2$ no está centrado en $s^2$.
 
 ## Calculadora
@@ -96,3 +98,4 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 - 2026-12-11: U5b. Ej 1: T llamado estimador (es $\bar X$); faltó definir el parámetro $\mu$; $\bar x$ redondeada a 3,2. Ej 1d: $S\cdot\sqrt n$ en el denominador ($t_{obs}=0{,}092$ en vez de 3,697) y $t_{obs}$ calculado en el paso 2.
 - 2026-12-11: U5b ej 2 (a₀): TCL con n = 20 en vez de suponer normalidad; $T_{obs}$ con $\bar x$ como estadístico y sin distribución; población sin "nueva técnica"; $\approx(\ ;\ )$ sin la N.
 - 2026-12-11: U5b ej 2a paso 1: $\mu_0$ en las hipótesis y Ha con $<$ cuando se pide probar un aumento.
+- 2026-12-11: U5b ej 2a pasos 2–5: $t_{29}$ escrito en vez de $t_{19}$ (1,6991 vs 1,7291); sin conclusión en contexto (#1 → ×10); siguen $\mu_0$ en las hipótesis y el TCL con n = 20.
