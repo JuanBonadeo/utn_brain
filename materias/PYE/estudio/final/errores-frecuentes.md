@@ -23,6 +23,8 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 - Definir sucesos/variables como "Prob de …" → se define el **suceso** o la **variable**, no la probabilidad.
 - El parámetro de la Poisson es $\lambda t$: escribir $X_t \sim P(\lambda t = 0{,}2\,t)$, no "$P(\lambda = 0{,}2\,t)$".
 - Paralelo: el sistema funciona si funciona **alguno** → unión ($\cup$), no intersección.
+- **Parámetro sin definir con palabras** ×2 (U5b ej 1; 2025-05-20 #2a): antes del estimador va el parámetro: "$\mu_i$: resistencia media a la compresión de **todas** las probetas del proveedor $i$, en MPa". Sin eso, el ítem "defina parámetro de interés" queda sin responder.
+- **Dos grupos = dos poblaciones** (2025-05-20 #1a): con dos proveedores son dos poblaciones (todas las probetas del proveedor 1; todas las del proveedor 2), y la unidad elemental es la probeta.
 - **Unidad de la variable nueva:** si $Y = 100X$ es un costo, $E(Y)$ va en **pesos**, no en mm; $V$ en pesos². Una $N(\ ;\ )$ de $Y$ lleva los parámetros de $Y$, no $N(\mu_X;\sigma_X)$.
 
 ## Traducción del enunciado
@@ -30,6 +32,9 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 - "a lo sumo $k$" → $\le k$ (se escribió $\ge$ una vez).
 - "al menos $k$" → $1 - P(\le k-1)$: **mostrar el paso del complemento**.
 - **Leer bien los datos** (×2): "10 min de descanso" era uno por día, no por hora; en 2023-02-14 #1b se usó ±10 en vez de ±15. Antes de calcular, subrayar los números del enunciado y releerlos contra lo cargado en la app.
+
+- **Comparar distribuciones (box-plot o medidas)** (2025-05-20 #1b): se comparó sólo la forma. Siempre los **cuatro ejes**: centro (medianas y medias), dispersión (RIQ, $s$, rango), forma (simetría) y atípicos, cada uno con los números o lo que se lee en el gráfico.
+- **V/F sobre un individuo vs. el promedio** (2025-05-20 #1c2): "una probeta del proveedor 1 tendrá mayor resistencia que una del 2" es falso porque las distribuciones **se superponen** (C1 llega abajo hasta ~36, C2 arriba hasta ~54). Justificar con eso, no con "las muestras son aleatorias".
 
 ## Condicionales (U2)
 
@@ -58,7 +63,7 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 - **Semiamplitud mal leída** (2026-09-29 #4c): se tomó $\varepsilon = 6$ en vez de $(75{,}6-72{,}4)/2 = 1{,}6$ y salió $s = 14{,}77$ en vez de $3{,}94$. Se empezó a verificar reemplazando en el IC y se tachó: **terminar esa verificación** ($74 + 2{,}4377\cdot 14{,}77/6 = 80 \ne 75{,}6$) lo hubiera detectado.
 - **Percentil de t con α en el subíndice** ×2 (2026-09-29 #4c: $t_{35;\,0{,}02}$ → $t_{35;\,0{,}99}$; 2025-03-11 #2: el **estadístico** escrito como $T_{\alpha=0,05;\,gl=34}$). El estadístico es $T = \frac{\bar X-\mu}{S/\sqrt n} \sim t_{n-1}$; el percentil es $t_{n-1;\,1-\alpha/2}$: son cosas distintas.
 - **Columna equivocada en la tabla t** ×2. 2025-03-11 #2b: para 95 % se usó $1{,}6909$ (columna 0,95) en vez de $2{,}0322$ (0,975). 2020-12-01 #4a: para **99 %** se usó $2{,}0452$ (columna 0,975, que es la del 95 %) en vez de $2{,}7564$ (0,995). Regla: columna $= 1-\alpha/2$; 90 %→0,95, 95 %→0,975, 98 %→0,99, 99 %→0,995. **Escribir la cuenta $1-\alpha/2 = \ldots$ antes de ir a la tabla.**
-- **Distribución del estimador** (2026-09-29 #4b): se escribió $\bar X \sim N(\mu\cdot n;\ \sigma/\sqrt n)$ (la media de $\bar X$ es $\mu$; $n\mu$ es la de la **suma**) y se justificó con TCL por "$n = 36 > 30$". Con población **normal** es la **propiedad reproductiva** (exacta, cualquier $n$), y con $\sigma$ desconocido el estadístico es $T = \dfrac{\bar X-\mu}{S/\sqrt n} \sim t_{n-1}$. Supuestos: población normal y muestra aleatoria simple.
+- **Distribución del estimador** ×2 (2025-05-20 #2a: $\bar X_i = X_{i1} + \dots + X_{i25}$ sin dividir por 25: eso es la **suma**; $\bar X = \frac{1}{n}\sum X_j$) (2026-09-29 #4b): se escribió $\bar X \sim N(\mu\cdot n;\ \sigma/\sqrt n)$ (la media de $\bar X$ es $\mu$; $n\mu$ es la de la **suma**) y se justificó con TCL por "$n = 36 > 30$". Con población **normal** es la **propiedad reproductiva** (exacta, cualquier $n$), y con $\sigma$ desconocido el estadístico es $T = \dfrac{\bar X-\mu}{S/\sqrt n} \sim t_{n-1}$. Supuestos: población normal y muestra aleatoria simple.
 - **"Explique" sin justificación** (2026-09-29 #4g): no alcanza con "el IC se achica"; hay que decir por qué ($\sqrt n$ en el denominador de $\varepsilon$).
 - **T no es el estimador** (2023-02-14 #3c): se escribió "hay que usar el estimador T". El **parámetro** es $\mu$ (dureza media de **todas** las piezas del proceso), el **estimador** es $\bar X$, y $T = \dfrac{\bar X-\mu}{S/\sqrt n}$ es el **estadístico** (pivote) que se arma con $\bar X$ para hacer inferencia cuando $\sigma$ es desconocido. Respuesta completa: parámetro, estimador, distribución de $\bar X$ (o de $T$) con parámetros, y la justificación ("ya que").
 - **Pasos de la PH mezclados** (2023-02-14 #3d): en el paso 2 se calculó el valor observado. Paso 2 = **definir** el estadístico con $\mu_0$ (no $\mu$) y su distribución bajo $H_0$: $T = \dfrac{\bar X-3}{S/\sqrt{40}} \sim t_{39}$. El número $t_{obs}$ va en el paso 5, después de fijar la región de rechazo.
@@ -69,9 +74,9 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 - **Fila de la tabla t: gl = n − 1** ×2 (2020-12-15 #4a; 2021-03-09 #4: $T \sim t_{11}$ con $n = 11$ → es $t_{10}$, y después se usó $t_{10}$ en el paso 4, inconsistente): con $n = 20$ son **19** gl ($t_{19;\,0,95} = 1{,}7291$). Se escribió $t_{29}$ y apareció 1,6991, que es $t_{29;\,0,95}$. Escribir siempre $t_{n-1;\,1-\alpha}$ completo: $t_{19;\,0,95}$.
 - **PH sin cerrar** (2020-12-15 #4a): terminó en "rechazamos H0". Falta la frase en contexto que **responde la pregunta**: "Sí. Con un nivel de significación de 0,05, hay evidencia para afirmar que la resistencia media de los cables fabricados con la nueva técnica es mayor a 90 kg."
 - **Tabla de χ² en una prueba t** (2021-03-09 #4b): como valores críticos de la t se pusieron 3,247 y 20,4832, que son $\chi^2_{10;\,0,025}$ y $\chi^2_{10;\,0,975}$. Para la media: $\pm t_{10;\,0,975} = \pm 2{,}2281$ (la t es **simétrica**: un solo número con ±). Los dos números distintos y positivos son de la $\chi^2$ (varianza). **El estadístico del paso 2 decide la tabla.**
-- **Región de rechazo escrita al revés** (2021-03-09 #4b): "$|t_{obs}| > t_{10;0,975}$ ó $t_{10;0,025} \le t_{obs} \le t_{10;0,975}$": la segunda es la región de **no** rechazo. Escribir sólo: se rechaza $H_0$ si $t_{obs} < -2{,}2281$ o $t_{obs} > 2{,}2281$.
+- **Región de rechazo escrita al revés** ×2 (2025-05-20 #2c: con $H_a)\ \mu > 45$ se escribió "$t_{obs} > t_{24;\,0,95} = t_{obs} < -1{,}7109$" y se pintó la cola **izquierda**; el centro de la $t$ se rotuló $\bar x$, y es 0. La región va del lado de $H_a$: $>$ → derecha, $t_{obs} > 1{,}7109$) (2021-03-09 #4b): "$|t_{obs}| > t_{10;0,975}$ ó $t_{10;0,025} \le t_{obs} \le t_{10;0,975}$": la segunda es la región de **no** rechazo. Escribir sólo: se rechaza $H_0$ si $t_{obs} < -2{,}2281$ o $t_{obs} > 2{,}2281$.
 - **α = 0,5** (2021-03-09 #4b): es 0,05. Un α de 0,5 rechazaría la mitad de las veces siendo $H_0$ cierta.
-- **Conclusión invertida** (2021-03-09 #4b): "como no se rechaza, podemos afirmar que es distinto a 5". Es al revés: lo que se quiere afirmar está en $H_a$, y **sólo rechazar $H_0$ permite afirmar $H_a$**. No rechazar → "**no** hay evidencia suficiente para afirmar $H_a$". Regla: rechazo ⇒ afirmo $H_a$; no rechazo ⇒ no puedo afirmar nada (ni $H_a$ ni $H_0$).
+- **Conclusión invertida** ×2 (2025-05-20 #2c: con $H_a)\ \mu > 45$ se concluyó "la resistencia media es **menor** que 45" para el proveedor 2 y "no se rechaza" para el 1, que sí rechazaba con $t_{obs} = 2{,}66 > 1{,}7109$. Una prueba con $H_a$ de $>$ sólo puede concluir "es mayor" o "no hay evidencia de que sea mayor"; **nunca** "es menor") (2021-03-09 #4b): "como no se rechaza, podemos afirmar que es distinto a 5". Es al revés: lo que se quiere afirmar está en $H_a$, y **sólo rechazar $H_0$ permite afirmar $H_a$**. No rechazar → "**no** hay evidencia suficiente para afirmar $H_a$". Regla: rechazo ⇒ afirmo $H_a$; no rechazo ⇒ no puedo afirmar nada (ni $H_a$ ni $H_0$).
 - Truco del IC inverso: $\bar x$ = punto medio de los extremos, $\varepsilon$ = semiamplitud. **Sólo** en intervalos simétricos (μ con z o t, π aproximada); el de $\sigma^2$ con $\chi^2$ no está centrado en $s^2$.
 
 ## Calculadora
@@ -85,6 +90,7 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 ## Hábitos
 
 - Arrastrar **4 decimales** (0,5034, no 0,503), sobre todo si el resultado se reutiliza como $\pi$ en otro ítem.
+- **Error estándar con calculadora, no a ojo** (2025-05-20 #2c): $5{,}57/\sqrt{25} = 1{,}114$, se puso 1,15 → $t_{obs} = -4{,}652$ en vez de $-4{,}8025$.
 - No calcular lo que no se pide (V, σ) en el final: tiempo perdido y riesgo de errores.
 
 ## Checklist antes de entregar cada ítem
@@ -107,3 +113,4 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 - 2026-12-11: U5b ej 3 (operario): población genérica de la oficina; $\mu_0$ como parámetro (×2); $t_{11}$ por $t_{10}$ (×2); α = 0,5; valores críticos de la χ² (3,247 / 20,4832) en la prueba t; región de rechazo con la de no rechazo; $s\sqrt n$ escrito en la fórmula (el número 0,969 estaba bien).
 - 2026-12-11: U5b ej 3b: conclusión invertida (no rechazar H0 leído como "se puede afirmar Ha").
 - 2026-12-13: simulacro 2025-05-20 #2c: en la app se cargó 0,95 como $x$ (dio la probabilidad 0,1758) en lugar de pedir el percentil $t_{24;\,0,95}=1{,}7109$.
+- 2026-12-13: simulacro 2025-05-20 ej 1–2: dos poblaciones escritas como una; comparación de distribuciones sólo por forma; V/F del individuo justificado con "muestras aleatorias"; parámetro sin definir; $\bar X$ escrito como suma sin /25; región de rechazo y gráfico del lado izquierdo con $H_a$ de $>$; $5{,}57/5 = 1{,}15$; conclusiones invertidas ("menor que 45" con $H_a$ de $>$; no rechazo para el proveedor 1).
