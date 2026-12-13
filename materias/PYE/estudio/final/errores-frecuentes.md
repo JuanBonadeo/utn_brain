@@ -100,6 +100,7 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 3. ¿La frase del enunciado está bien traducida (≤, ≥, complemento)?
 4. ¿4 decimales?
 5. ¿Conclusión en palabras?
+6. **PH:** ¿el signo de $H_a$, el lado de la región, el signo del crítico y el gráfico dicen lo mismo? ($>$ → derecha → $+t_{n-1;\,1-\alpha}$; en la app, $P(X\le x) = 1-\alpha$). ¿La conclusión habla de $H_a$?
 
 ## Log
 
