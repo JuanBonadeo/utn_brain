@@ -1,6 +1,6 @@
-# Simulacro: final 20/05/2025, ejercicios 1 y 2 resueltos
+# Simulacro: final 20/05/2025 resuelto
 
-Resolución modelo de los ítems que corresponden a ISI (1 completo, 2a y 2c), escrita como se entrega en el final. Los valores del diagrama de caja son lecturas aproximadas del gráfico del enunciado.
+Resolución modelo escrita como se entrega en el final. Por ahora: ejercicio 1 completo, 2a y 2c (los de ISI) y 3c (no es de ISI, pero sirve antes del 3d). Los valores del diagrama de caja son lecturas aproximadas del gráfico del enunciado.
 
 ## Ejercicio 1: resistencia del cemento de dos proveedores
 
@@ -84,3 +84,30 @@ $$t_{obs,2} = \frac{39{,}65 - 45}{5{,}57/\sqrt{25}} = \frac{-5{,}35}{1{,}114} = 
 > - Con $H_a$ de ">", el crítico es $+1{,}7109$ (en la app, $P(X \le x) = 0{,}95$), no $-1{,}7109$.
 > - La $t$ está centrada en **0**, no en $\bar x$.
 > - Una prueba con $H_a: \mu > 45$ sólo puede concluir "es mayor" o "no hay evidencia de que sea mayor", **nunca** "es menor".
+
+## Ejercicio 3: interrupciones del servicio eléctrico
+
+> Se piensa que la proporción de días en los que se interrumpe el servicio de algún transformador de la ciudad es **menor al 15 %**. En una muestra de 80 días, en 10 se interrumpió el servicio.
+
+### c) Estimación para analizar lo que se piensa (no es de ISI)
+
+- **Parámetro:** $\pi$ = proporción de **todos** los días en los que se interrumpe el servicio de algún transformador de la ciudad.
+- **Estimador:** $f_r = \dfrac{Y}{n}$, con $Y$ = cantidad de días con interrupción en una muestra de $n = 80$ días.
+- **Distribución:** $Y \sim Bi(80;\ \pi)$. Como $n = 80$ es grande, por el **TCL**
+$$f_r \ \dot\sim\ N\!\left(\pi;\ \sqrt{\frac{\pi(1-\pi)}{n}}\right).$$
+  Control: $n f_r = 10 \ge 5$ y $n(1 - f_r) = 70 \ge 5$.
+
+**Estimación puntual:**
+$$f_r = \frac{10}{80} = 0{,}125.$$
+
+**Estimación por intervalo, 95 % de confianza:**
+$$\sqrt{\frac{f_r(1-f_r)}{n}} = \sqrt{\frac{0{,}125 \cdot 0{,}875}{80}} = 0{,}0370 \qquad \varepsilon = z_{0,975}\cdot 0{,}0370 = 1{,}96 \cdot 0{,}0370 = 0{,}0725$$
+$$IC_{95\%}(\pi) = 0{,}125 \pm 0{,}0725 = (0{,}0525;\ 0{,}1975).$$
+
+**Conclusión:** con una confianza del 95 %, la proporción de días con interrupción está entre 5,25 % y 19,75 %. Como el intervalo **incluye valores mayores o iguales a 0,15**, los datos **no permiten afirmar** que la proporción sea menor al 15 %. La estimación puntual (12,5 %) es menor que 15 %, pero con 80 días el error de estimación es de ±7,25 puntos.
+
+**Variante unilateral** (se corresponde con la prueba unilateral con $\alpha = 0{,}05$ del ítem d). Como lo que se piensa tiene dirección ("menor a"), la cota superior del 95 % es
+$$\pi < 0{,}125 + z_{0,95}\cdot 0{,}0370 = 0{,}125 + 1{,}645 \cdot 0{,}0370 = 0{,}1858.$$
+También incluye 0,15, así que la conclusión es la misma.
+
+> **Para el 3d:** es la versión prueba de hipótesis de lo mismo y tiene que dar una conclusión coherente con esta. La cátedra la resuelve con la binomial exacta: $Y \sim Bi(80;\ 0{,}15)$ bajo $H_0$, valor crítico $y_c$ y $\alpha$ real. $H_a$ tiene "<", así que la región de rechazo va a la **izquierda**.
