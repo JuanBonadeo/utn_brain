@@ -79,6 +79,7 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 - **Punto decimal**, no coma (la coma rompió $\pi = 0{,}05$ y $\lambda = 0{,}1$).
 - Verificar los parámetros que repite la línea del resultado.
 - **Modo SD (fx-82MS):** la frecuencia va con `SHIFT ,` (`;`), no con el punto. Cargar mal un punto medio no cambia $n$ (2021-02-24: 130 cargado dos veces en lugar de 130 y 190 → $\bar x = 375{,}23$ y $s = 128{,}59$ en vez de 379,66 y 120,82): además de $n$, controlar $\Sigma x$ contra la cuenta a mano o el control de razonabilidad.
+- **App de distribuciones: percentil vs probabilidad** (2025-05-20 #2c): para el crítico de la t se cargó 0,95 en el campo $x$ con «P(X ≥ x)», y la app devolvió una **probabilidad** (0,1758), no el percentil. Para un **valor crítico** hay que usar el cálculo inverso (dar la probabilidad y que devuelva $x$): $t_{24;\,0,95} = 1{,}7109$. Regla: 0,95 o 0,05 son **probabilidades**; nunca van en el campo $x$. Control: el crítico de una t al 5 % unilateral está entre 1,64 y 1,8 para gl ≥ 10.
 - En la web que usamos, **Exp toma la media** (5), no la tasa. Ante la duda, control de razonabilidad o calcular $1 - e^{-\lambda t}$ a mano.
 
 ## Hábitos
@@ -105,3 +106,4 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 - 2026-12-11: U5b ej 2a pasos 2–5: $t_{29}$ escrito en vez de $t_{19}$ (1,6991 vs 1,7291); sin conclusión en contexto (#1 → ×10); siguen $\mu_0$ en las hipótesis y el TCL con n = 20.
 - 2026-12-11: U5b ej 3 (operario): población genérica de la oficina; $\mu_0$ como parámetro (×2); $t_{11}$ por $t_{10}$ (×2); α = 0,5; valores críticos de la χ² (3,247 / 20,4832) en la prueba t; región de rechazo con la de no rechazo; $s\sqrt n$ escrito en la fórmula (el número 0,969 estaba bien).
 - 2026-12-11: U5b ej 3b: conclusión invertida (no rechazar H0 leído como "se puede afirmar Ha").
+- 2026-12-13: simulacro 2025-05-20 #2c: en la app se cargó 0,95 como $x$ (dio la probabilidad 0,1758) en lugar de pedir el percentil $t_{24;\,0,95}=1{,}7109$.
