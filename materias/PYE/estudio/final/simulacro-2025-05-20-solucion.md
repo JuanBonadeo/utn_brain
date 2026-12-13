@@ -1,6 +1,6 @@
 # Simulacro: final 20/05/2025 resuelto
 
-Resolución modelo escrita como se entrega en el final. Por ahora: ejercicio 1 completo, 2a y 2c (los de ISI) y 3c (no es de ISI, pero sirve antes del 3d). Los valores del diagrama de caja son lecturas aproximadas del gráfico del enunciado.
+Resolución modelo escrita como se entrega en el final. Por ahora: ejercicio 1 completo, 2a y 2c (los de ISI), 3c (no es de ISI, pero sirve antes del 3d) y ejercicio 4 completo. Los valores del diagrama de caja son lecturas aproximadas del gráfico del enunciado.
 
 ## Ejercicio 1: resistencia del cemento de dos proveedores
 
@@ -111,3 +111,58 @@ $$\pi < 0{,}125 + z_{0,95}\cdot 0{,}0370 = 0{,}125 + 1{,}645 \cdot 0{,}0370 = 0{
 También incluye 0,15, así que la conclusión es la misma.
 
 > **Para el 3d:** es la versión prueba de hipótesis de lo mismo y tiene que dar una conclusión coherente con esta. La cátedra la resuelve con la binomial exacta: $Y \sim Bi(80;\ 0{,}15)$ bajo $H_0$, valor crítico $y_c$ y $\alpha$ real. $H_a$ tiene "<", así que la región de rechazo va a la **izquierda**.
+
+## Ejercicio 4: longitud y peso de los componentes
+
+> Longitud normal con media 45 mm; el 10 % de los componentes mide más de 46 mm. Peso uniforme en (50 g; 60 g). Longitud y peso son independientes. Cajas de 50 componentes.
+
+**Variables:**
+
+- $L$ = longitud de un componente elegido al azar, en mm. $L \sim N(\mu = 45;\ \sigma)$, con $\sigma$ desconocido.
+- $W$ = peso de un componente elegido al azar, en gramos. $W \sim U(50;\ 60)$.
+
+### a) Desviación estándar de la longitud
+
+El dato es $P(L > 46) = 0{,}10$, o sea $P(L \le 46) = 0{,}90$. Estandarizando:
+$$P\!\left(Z \le \frac{46 - 45}{\sigma}\right) = 0{,}90 \ \Rightarrow\ \frac{1}{\sigma} = z_{0,90} = 1{,}2816 \ \Rightarrow\ \sigma = \frac{1}{1{,}2816} = 0{,}7803 \text{ mm}.$$
+
+La desviación estándar de la longitud es **0,7803 mm**, así que $L \sim N(45;\ 0{,}7803)$.
+
+Control de razonabilidad: 46 está a $1/0{,}7803 = 1{,}28$ desvíos de la media, y por encima de $\mu + 1{,}28\sigma$ queda el 10 %.
+
+### b) Peso promedio y porcentaje que pesa más de 55 g
+
+$$E(W) = \frac{a + b}{2} = \frac{50 + 60}{2} = 55 \text{ g}.$$
+
+El peso promedio de los componentes es **55 gramos**.
+
+$$P(W > 55) = \frac{60 - 55}{60 - 50} = \frac{5}{10} = 0{,}5.$$
+
+El **50 %** de los componentes pesa más de 55 gramos. Tiene sentido: en la uniforme la media coincide con la mediana, y 55 está en el centro del intervalo.
+
+### c) Más de 55 g y longitud mayor a 45 mm
+
+Como la longitud y el peso son **independientes**, la probabilidad de la intersección es el producto:
+$$P(W > 55 \,\cap\, L > 45) = P(W > 55)\cdot P(L > 45) = 0{,}5 \cdot 0{,}5 = 0{,}25.$$
+
+- $P(W > 55) = 0{,}5$ sale del ítem b.
+- $P(L > 45) = 0{,}5$ porque 45 es la media de una normal, que es simétrica.
+
+La probabilidad de que un componente elegido al azar pese más de 55 g y mida más de 45 mm es **0,25**.
+
+### d) Distribución del peso total de una caja
+
+$T = W_1 + W_2 + \dots + W_{50}$ = peso total de los 50 componentes de una caja, en gramos.
+
+- **Supuesto:** los pesos de los componentes son independientes y tienen todos la distribución $U(50;\ 60)$.
+- **Esperanza:** $E(T) = 50 \cdot E(W) = 50 \cdot 55 = 2750$ g.
+- **Varianza:** $V(W) = \dfrac{(b-a)^2}{12} = \dfrac{(60-50)^2}{12} = 8{,}3333$ g². Por independencia, $V(T) = 50 \cdot V(W) = 416{,}6667$ g², así que $\sigma_T = \sqrt{416{,}6667} = 20{,}4124$ g.
+- **Distribución:** los $W_i$ son uniformes, no normales, así que no vale la propiedad reproductiva. Como es una suma de $n = 50 \ge 30$ variables independientes con la misma distribución, por el **Teorema Central del Límite**:
+$$T \ \dot\sim\ N(2750 \text{ g};\ 20{,}4124 \text{ g}) \quad \text{(aproximada).}$$
+
+El peso total de los componentes de una caja tiene distribución **aproximadamente normal**, con media 2750 g y desvío 20,41 g.
+
+> **Trampas del ejercicio 4:**
+> - En la $N(\ ;\ )$ va el **desvío** 20,41, no la varianza 416,67.
+> - $V(T) = 50\,V(W)$, no $50^2\,V(W)$: es una suma de 50 variables, no una variable por 50.
+> - Para T se usa el TCL, no la propiedad reproductiva, porque el peso es uniforme. Y hay que decir que la normal es **aproximada**.
