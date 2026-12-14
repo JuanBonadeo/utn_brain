@@ -12,6 +12,11 @@
   th { background: #eee; font-size: 10pt; }
   td:first-child { font-weight: bold; }
   .katex { font-size: 1.05em; }
+  .abajo { display: grid; grid-template-columns: 1fr 2fr; gap: 10mm; margin-top: 8mm; }
+  h2 { font-size: 12pt; margin: 0 0 3mm; }
+  h2 span { font-weight: normal; font-size: 10pt; color: #555; }
+  ol { margin: 0; padding-left: 6mm; line-height: 1.9; }
+  .abajo td:first-child { font-weight: normal; }
 </style>
 </head>
 <body>
@@ -53,6 +58,28 @@
     <td>\(f_o \pm z_{1-\alpha/2}\sqrt{\dfrac{f_o(1-f_o)}{n}}\)</td>
   </tr>
 </table>
+
+<div class="abajo">
+  <div>
+    <h2>Prueba de hipótesis: 5 pasos</h2>
+    <ol>
+      <li>Hipótesis</li>
+      <li>Estadístico</li>
+      <li>Nivel de significación \(\alpha\)</li>
+      <li>Región de rechazo</li>
+      <li>Decisión y conclusión</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Región de rechazo <span>(\(Z\) o \(T\))</span></h2>
+    <table>
+      <tr><th style="width:20%">\(H_a\)</th><th style="width:18%">Lado</th><th style="width:34%">Se rechaza \(H_0\) si</th><th>App</th></tr>
+      <tr><td>\(\theta \gt \theta_0\)</td><td>derecha</td><td>\(z_{obs} \gt z_{1-\alpha}\)</td><td>\(1-\alpha\)</td></tr>
+      <tr><td>\(\theta \lt \theta_0\)</td><td>izquierda</td><td>\(z_{obs} \lt -z_{1-\alpha}\)</td><td>\(\alpha\)</td></tr>
+      <tr><td>\(\theta \ne \theta_0\)</td><td>las dos</td><td>\(|z_{obs}| \gt z_{1-\alpha/2}\)</td><td>\(1-\alpha/2\)</td></tr>
+    </table>
+  </div>
+</div>
 
 </body>
 </html>
