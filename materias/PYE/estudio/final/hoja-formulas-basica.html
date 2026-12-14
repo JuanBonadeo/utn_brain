@@ -21,7 +21,7 @@
   h2 { font-size: 12pt; margin: 0 0 3mm; }
   h2 span { font-weight: normal; font-size: 10pt; color: #555; }
   ol { margin: 0; padding-left: 6mm; line-height: 1.9; }
-  .abajo td:first-child { font-weight: normal; }
+  .abajo td:first-child, .vp td:first-child { font-weight: normal; }
 </style>
 </head>
 <body>
@@ -125,6 +125,14 @@
     </table>
   </div>
 </div>
+
+<h2 style="margin-top:6mm">Valor-p <span>(se rechaza \(H_0\) si valor-p \(\le \alpha\))</span></h2>
+<table class="vp">
+  <tr><th style="width:20%">\(H_a\)</th><th style="width:40%">Con \(Z\) o \(T\)</th><th>Con \(Y\) (proporción)</th></tr>
+  <tr><td>\(\theta \gt \theta_0\)</td><td>\(P(Z \ge z_{obs})\)</td><td>\(P(Y \ge y_{obs})\)</td></tr>
+  <tr><td>\(\theta \lt \theta_0\)</td><td>\(P(Z \le z_{obs})\)</td><td>\(P(Y \le y_{obs})\)</td></tr>
+  <tr><td>\(\theta \ne \theta_0\)</td><td>\(2\,P(Z \ge |z_{obs}|)\)</td><td>\(2 \times\) la cola más chica</td></tr>
+</table>
 
 </div>
 
