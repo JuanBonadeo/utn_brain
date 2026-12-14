@@ -4,91 +4,69 @@
 <meta charset="utf-8">
 <title>PyE: hoja de fórmulas básica</title>
 <style>
-  @page { size: A4 landscape; margin: 10mm; }
-  body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.35; color: #111; }
+  @page { size: A4 landscape; margin: 12mm; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 11pt; line-height: 1.4; color: #111; }
+  h1 { font-size: 15pt; margin: 0 0 5mm; }
+  h1.otra { margin-top: 9mm; }
   .page + .page { break-before: page; }
-  h1 { font-size: 13pt; margin: 0 0 2mm; }
-  h2 { font-size: 11pt; margin: 0 0 1.5mm; }
-  h2 span { font-weight: normal; font-size: 9pt; color: #555; }
+  .apretada th, .apretada td { padding: 2.2mm 2.5mm; }
+  .apretada h1.otra { margin-top: 7mm; }
   table { border-collapse: collapse; width: 100%; }
-  th, td { border: 1px solid #111; padding: 1.1mm 2mm; text-align: left; vertical-align: middle; }
-  th { background: #eee; font-size: 9pt; }
+  th, td { border: 1px solid #111; padding: 3mm 2.5mm; text-align: left; vertical-align: middle; }
+  th { background: #eee; font-size: 10pt; }
   td:first-child { font-weight: bold; }
-  .sec { margin-bottom: 3mm; }
-  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
-  .katex { font-size: 1.03em; }
-  /* página de U5 */
-  .u5 { font-size: 11pt; line-height: 1.4; }
-  .u5 th, .u5 td { padding: 2.6mm 2.5mm; }
-  .u5 th { font-size: 10pt; }
-  .abajo { display: grid; grid-template-columns: 1fr 2fr; gap: 10mm; margin-top: 7mm; }
+  .katex { font-size: 1.05em; }
+  .abajo { display: grid; grid-template-columns: 1fr 2fr; gap: 10mm; margin-top: 8mm; }
+  h2 { font-size: 12pt; margin: 0 0 3mm; }
+  h2 span { font-weight: normal; font-size: 10pt; color: #555; }
   ol { margin: 0; padding-left: 6mm; line-height: 1.9; }
   .abajo td:first-child { font-weight: normal; }
 </style>
 </head>
 <body>
 
-<!-- ======================= PÁGINA 1: U1 a U4 ======================= -->
 <div class="page">
-<h1>Probabilidad y Estadística: lo básico</h1>
+<h1>U1: Tratamiento de datos</h1>
+<table>
+  <tr><th style="width:18%">Medida</th><th style="width:41%">Datos sueltos</th><th>Agrupados</th></tr>
+  <tr><td>Media</td><td>\(\bar x = \dfrac{\sum x_i}{n}\)</td><td>\(\bar x = \dfrac{\sum x_k\, n_k}{n}\)</td></tr>
+  <tr><td>Varianza</td><td>\(s^2 = \dfrac{\sum (x_i-\bar x)^2}{n-1}\)</td><td>\(s^2 = \dfrac{\sum (x_k-\bar x)^2\, n_k}{n-1}\)</td></tr>
+  <tr><td>Desvío y CV</td><td colspan="2">\(s = \sqrt{s^2}\) &nbsp;&nbsp;&nbsp;&nbsp; \(CV = \dfrac{s}{\bar x}\cdot 100\,\%\)</td></tr>
+  <tr><td>Box-plot</td><td colspan="2">\(RIQ = q_3-q_1\) &nbsp;&nbsp;&nbsp;&nbsp; atípico si \(x \lt q_1-1{,}5\,RIQ\) o \(x \gt q_3+1{,}5\,RIQ\)</td></tr>
+</table>
 
-<div class="dos sec">
-  <div>
-    <h2>U1: Tratamiento de datos</h2>
-    <table>
-      <tr><th style="width:24%"></th><th>Datos sueltos</th><th>Agrupados</th></tr>
-      <tr><td>Media</td><td>\(\bar x = \dfrac{\sum x_i}{n}\)</td><td>\(\bar x = \dfrac{\sum x_k\, n_k}{n}\)</td></tr>
-      <tr><td>Varianza</td><td>\(s^2 = \dfrac{\sum (x_i-\bar x)^2}{n-1}\)</td><td>\(s^2 = \dfrac{\sum (x_k-\bar x)^2 n_k}{n-1}\)</td></tr>
-      <tr><td>Desvío y CV</td><td colspan="2">\(s = \sqrt{s^2}\) &nbsp;&nbsp;&nbsp; \(CV = \dfrac{s}{\bar x}\cdot 100\,\%\)</td></tr>
-      <tr><td>Box-plot</td><td colspan="2">\(RIQ = q_3-q_1\); &nbsp;atípico si \(\lt q_1-1{,}5\,RIQ\) o \(\gt q_3+1{,}5\,RIQ\)</td></tr>
-    </table>
-  </div>
-  <div>
-    <h2>U2: Probabilidad</h2>
-    <table>
-      <tr><td style="width:30%">Condicional</td><td>\(P(A\mid B) = \dfrac{P(A\cap B)}{P(B)}\)</td></tr>
-      <tr><td>Prob. total</td><td>\(P(B) = \sum_i P(B\mid A_i)\,P(A_i)\)</td></tr>
-      <tr><td>Bayes</td><td>\(P(A_j\mid B) = \dfrac{P(B\mid A_j)\,P(A_j)}{P(B)}\)</td></tr>
-      <tr><td>Independencia</td><td>\(P(A\cap B) = P(A)\,P(B)\)</td></tr>
-    </table>
-  </div>
+<h1 class="otra">U2: Probabilidad</h1>
+<table>
+  <tr><th style="width:18%">Concepto</th><th>Fórmula</th></tr>
+  <tr><td>Condicional</td><td>\(P(A\mid B) = \dfrac{P(A\cap B)}{P(B)}\)</td></tr>
+  <tr><td>Prob. total</td><td>\(P(B) = \sum_i P(B\mid A_i)\,P(A_i)\)</td></tr>
+  <tr><td>Bayes</td><td>\(P(A_j\mid B) = \dfrac{P(B\mid A_j)\,P(A_j)}{P(B)}\)</td></tr>
+  <tr><td>Independencia</td><td>\(P(A\cap B) = P(A)\,P(B)\)</td></tr>
+</table>
 </div>
 
-<div class="sec">
-  <h2>U3: Modelos de probabilidad</h2>
-  <table>
-    <tr><th style="width:15%">Modelo</th><th style="width:33%">Probabilidad</th><th style="width:13%">\(E(X)\)</th><th style="width:15%">\(V(X)\)</th><th>Qué cuenta o mide</th></tr>
-    <tr><td>\(Bi(n;\pi)\)</td><td>\(P(X=k) = \binom{n}{k}\pi^k(1-\pi)^{n-k}\)</td><td>\(n\pi\)</td><td>\(n\pi(1-\pi)\)</td><td>éxitos en \(n\) ensayos</td></tr>
-    <tr><td>\(Po(\lambda t)\)</td><td>\(P(X=k) = \dfrac{e^{-\lambda t}(\lambda t)^k}{k!}\)</td><td>\(\lambda t\)</td><td>\(\lambda t\)</td><td>eventos en un intervalo \(t\)</td></tr>
-    <tr><td>\(U(a;b)\)</td><td>\(F(x) = \dfrac{x-a}{b-a}\)</td><td>\(\dfrac{a+b}{2}\)</td><td>\(\dfrac{(b-a)^2}{12}\)</td><td>valor al azar en \((a;b)\)</td></tr>
-    <tr><td>\(Exp(\lambda)\)</td><td>\(F(t) = 1-e^{-\lambda t}\)</td><td>\(\dfrac{1}{\lambda}\)</td><td>\(\dfrac{1}{\lambda^2}\)</td><td>tiempo entre eventos</td></tr>
-    <tr><td>\(N(\mu;\sigma)\)</td><td>\(Z = \dfrac{X-\mu}{\sigma} \sim N(0;1)\)</td><td>\(\mu\)</td><td>\(\sigma^2\)</td><td>en \(N(\ ;\ )\) va el desvío</td></tr>
-  </table>
+<div class="page apretada">
+<h1>U3: Modelos de probabilidad</h1>
+<table>
+  <tr><th style="width:14%">Modelo</th><th style="width:32%">Probabilidad</th><th style="width:12%">\(E(X)\)</th><th style="width:14%">\(V(X)\)</th><th>Qué cuenta o mide</th></tr>
+  <tr><td>\(Bi(n;\pi)\)</td><td>\(P(X=k) = \binom{n}{k}\pi^k(1-\pi)^{n-k}\)</td><td>\(n\pi\)</td><td>\(n\pi(1-\pi)\)</td><td>éxitos en \(n\) ensayos</td></tr>
+  <tr><td>\(Po(\lambda t)\)</td><td>\(P(X=k) = \dfrac{e^{-\lambda t}(\lambda t)^k}{k!}\)</td><td>\(\lambda t\)</td><td>\(\lambda t\)</td><td>eventos en un intervalo \(t\)</td></tr>
+  <tr><td>\(U(a;b)\)</td><td>\(F(x) = \dfrac{x-a}{b-a}\)</td><td>\(\dfrac{a+b}{2}\)</td><td>\(\dfrac{(b-a)^2}{12}\)</td><td>valor al azar en \((a;b)\)</td></tr>
+  <tr><td>\(Exp(\lambda)\)</td><td>\(F(t) = 1-e^{-\lambda t}\)</td><td>\(\dfrac{1}{\lambda}\)</td><td>\(\dfrac{1}{\lambda^2}\)</td><td>tiempo entre eventos</td></tr>
+  <tr><td>\(N(\mu;\sigma)\)</td><td>\(Z = \dfrac{X-\mu}{\sigma} \sim N(0;1)\)</td><td>\(\mu\)</td><td>\(\sigma^2\)</td><td>en \(N(\ ;\ )\) va el desvío</td></tr>
+</table>
+
+<h1 class="otra">U4: Sumas de variables aleatorias</h1>
+<table>
+  <tr><th style="width:18%">Concepto</th><th style="width:46%">Fórmula</th><th>Cuándo</th></tr>
+  <tr><td>Esperanza</td><td>\(E(aX+bY+c) = a\,E(X)+b\,E(Y)+c\)</td><td>siempre</td></tr>
+  <tr><td>Varianza</td><td>\(V(aX\pm bY) = a^2V(X)+b^2V(Y)\pm 2ab\,Cov(X,Y)\)</td><td>\(Cov = 0\) si son independientes</td></tr>
+  <tr><td>Suma de \(n\)</td><td>\(S = X_1+\dots+X_n \sim N(n\mu;\ \sigma\sqrt n)\)</td><td rowspan="2">independientes: exacta si \(X\) es normal; aprox. (TCL) si \(n\ge30\)</td></tr>
+  <tr><td>Promedio de \(n\)</td><td>\(\bar X = \dfrac{S}{n} \sim N\!\left(\mu;\ \dfrac{\sigma}{\sqrt n}\right)\)</td></tr>
+</table>
 </div>
 
-<div class="dos">
-  <div>
-    <h2>U4: Combinación lineal</h2>
-    <table>
-      <tr><td style="width:26%">Esperanza</td><td>\(E(aX+bY+c) = a\,E(X)+b\,E(Y)+c\)</td></tr>
-      <tr><td>Varianza</td><td>\(V(aX\pm bY) = a^2V(X)+b^2V(Y)\pm 2ab\,Cov\)</td></tr>
-      <tr><td>Covarianza</td><td>\(Cov(X,Y) = E(XY)-E(X)\,E(Y)\)</td></tr>
-    </table>
-  </div>
-  <div>
-    <h2>U4: Suma y promedio de \(n\) independientes</h2>
-    <table>
-      <tr><th style="width:24%"></th><th>Suma \(S\)</th><th>Promedio \(\bar X\)</th></tr>
-      <tr><td>Esperanza</td><td>\(n\mu\)</td><td>\(\mu\)</td></tr>
-      <tr><td>Desvío</td><td>\(\sigma\sqrt n\)</td><td>\(\sigma/\sqrt n\)</td></tr>
-      <tr><td>Distribución</td><td colspan="2">normal: exacta si \(X\) es normal; aprox. por TCL si \(n\ge30\)</td></tr>
-    </table>
-  </div>
-</div>
-</div>
-
-<!-- ======================= PÁGINA 2: U5 ======================= -->
-<div class="page u5">
+<div class="page">
 <h1>U5: Inferencia</h1>
 
 <table>
@@ -148,6 +126,7 @@
     </table>
   </div>
 </div>
+
 </div>
 
 </body>
