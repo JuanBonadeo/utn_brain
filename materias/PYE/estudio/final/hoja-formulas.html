@@ -31,6 +31,8 @@
   .cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5mm; }
   h3 .sub { font-weight: normal; font-size: 8.2pt; color: #555; }
   .pasos { font-size: 8.4pt; margin: 0; line-height: 1.45; }
+  .page.u5 { zoom: .9; }
+  .u5 h1 { margin-bottom: 1.5mm; }
 </style>
 </head>
 <body>
@@ -113,65 +115,146 @@
 </div>
 </div>
 
-<!-- ============================ PÁGINA 2: U5 ============================ -->
-<div class="page">
+<!-- ============================ PÁGINA 2: U5 estimación ============================ -->
+<div class="page u5">
+<h1>U5 (1/2): distribuciones muestrales y estimación</h1>
 <div class="grid">
 
 <div class="box full">
-  <h2>U5: Parámetro, estimador y estadístico</h2>
-  <table class="t3">
-    <tr><th style="width:13%">Parámetro</th><th style="width:9%">Estimador</th><th style="width:27%">Estadístico</th><th style="width:30%">Cuándo</th><th>Tabla y críticos</th></tr>
-    <tr><td>media \(\mu\)</td><td>\(\bar X\)</td><td>\(Z = \dfrac{\bar X-\mu}{\sigma/\sqrt n} \sim N(0;1)\)</td><td>\(\sigma\) conocido y de <b>esta</b> población; \(X\) normal o \(n\ge30\)</td><td>normal: un número con \(\pm\)</td></tr>
-    <tr><td>media \(\mu\)</td><td>\(\bar X\)</td><td>\(T = \dfrac{\bar X-\mu}{S/\sqrt n} \sim t_{n-1}\)</td><td>\(\sigma\) desconocido; "suponiendo \(X\) normal"</td><td>t de Student: un número con \(\pm\)</td></tr>
-    <tr><td>varianza \(\sigma^2\)</td><td>\(S^2\)</td><td>\(\chi^2 = \dfrac{(n-1)\,S^2}{\sigma^2} \sim \chi^2_{n-1}\)</td><td>sólo si \(X\) es normal</td><td>chi-cuadrado: dos números positivos distintos</td></tr>
-    <tr><td>proporción \(\pi\)</td><td>\(f_r = \dfrac{Y}{n}\)</td><td>\(Y\) = cantidad de éxitos \(\sim Bi(n;\pi)\)</td><td>exacta; con \(n\) grande, \(f_r \,\dot\sim\, N\!\left(\pi;\ \sqrt{\pi(1-\pi)/n}\right)\)</td><td>binomial (app): enteros, con \(\alpha\) real</td></tr>
-  </table>
-  <p class="tip">Parámetro con palabras + estimador + distribución con parámetros + "ya que…". <span class="r">gl = \(n-1\)</span>.</p>
-</div>
-
-<div class="box full">
-  <h2>U5: Intervalos de confianza <span>(nivel \(1-\alpha\))</span></h2>
+  <h2>Planteo <span>(lo piden en casi todos los finales)</span></h2>
   <div class="cols">
-  <table>
-    <tr><td class="l">\(\mu\), \(\sigma\) conocido</td><td>\(\bar x \pm z_{1-\alpha/2}\,\dfrac{\sigma}{\sqrt n}\)</td></tr>
-    <tr><td class="l">\(\mu\), \(\sigma\) desconocido</td><td>\(\bar x \pm t_{n-1;\,1-\alpha/2}\,\dfrac{s}{\sqrt n}\)</td></tr>
-    <tr><td class="l">\(\sigma^2\)</td><td>\(\left(\dfrac{(n-1)s^2}{\chi^2_{n-1;\,1-\alpha/2}}\ ;\ \dfrac{(n-1)s^2}{\chi^2_{n-1;\,\alpha/2}}\right)\)</td></tr>
-    <tr><td class="l">\(\pi\) (aproximado)</td><td>\(f_o \pm z_{1-\alpha/2}\sqrt{\dfrac{f_o(1-f_o)}{n}}\)</td></tr>
+  <table class="t3">
+    <tr><td style="width:24%"><b>Unidad elem.</b></td><td>sobre qué se mide: una probeta, una solicitud, un día</td></tr>
+    <tr><td><b>Población</b></td><td><b>todas</b> las unidades, con la condición del enunciado ("con la nueva técnica"). Dos grupos = <b>dos</b> poblaciones.</td></tr>
   </table>
-  <table>
-    <tr><td class="l">Cota del error</td><td>\(\varepsilon = z_{1-\alpha/2}\,\sigma/\sqrt n\) (semiamplitud)</td></tr>
-    <tr><td class="l">Tamaño, media</td><td>\(n = \left(\dfrac{z\,\sigma}{\varepsilon}\right)^2\), hacia arriba</td></tr>
-    <tr><td class="l">Tamaño, proporción</td><td>\(n = \dfrac{z^2\,\pi(1-\pi)}{\varepsilon^2}\)</td></tr>
-    <tr><td class="l">Nivel a partir de \(\varepsilon\)</td><td>\(z = \dfrac{\varepsilon\sqrt n}{\sigma}\), \(\quad 1-\alpha = 2\,P(Z\lt z)-1\)</td></tr>
+  <table class="t3">
+    <tr><td style="width:20%"><b>Variable</b></td><td>en <b>cada</b> unidad: \(X\) = resistencia de una probeta. Proporción: \(X=1\) si cumple, \(0\) si no; \(X\sim Be(\pi)\).</td></tr>
+    <tr><td><b>Parámetro</b></td><td>con palabras: \(\mu\) = media de <b>todas</b> las…; \(\pi\) = proporción de <b>todas</b> las… <span class="r">Con \(n\) o "en la muestra" es un estadístico.</span></td></tr>
   </table>
   </div>
-  <p class="tip">IC dado → \(\bar x\) = punto medio, \(\varepsilon\) = semiamplitud. Unilateral: todo \(\alpha\) de un lado (\(1-\alpha\), no \(1-\alpha/2\)). Antes de la muestra, la probabilidad de que el intervalo aleatorio cubra a \(\mu\) es \(1-\alpha\).</p>
 </div>
 
 <div class="box full">
-  <h2>U5: Prueba de hipótesis</h2>
-  <p class="pasos"><b>1)</b> \(H_0)\ \theta = \theta_0\) (con "="), \(H_a\) = lo que se quiere probar. &nbsp; <b>2)</b> Estadístico con \(\theta_0\) adentro y su distribución bajo \(H_0\). &nbsp; <b>3)</b> \(\alpha\) (si no lo dan, "se adopta \(\alpha = 0{,}05\)"). &nbsp; <b>4)</b> Valor(es) crítico(s), región de rechazo y gráfico. &nbsp; <b>5)</b> Valor observado con los datos, decidir y concluir en contexto.</p>
-
-  <h3>Región de rechazo <span class="sub">(\(w_p\) = percentil \(p\) de la distribución del estadístico bajo \(H_0\))</span></h3>
+  <h2>Parámetro, estimador y distribución <span>(teórico U5 2024, p. 9 y 16)</span></h2>
   <table class="t3">
-    <tr><th style="width:26%">El enunciado dice</th><th style="width:16%">\(H_a\)</th><th>Se rechaza \(H_0\) si…</th></tr>
-    <tr><td>aumenta, mayor, supera</td><td>\(\theta \gt \theta_0\)</td><td>\(w_{obs} \gt w_{1-\alpha}\) &nbsp; (todo \(\alpha\) a la derecha)</td></tr>
-    <tr><td>disminuye, menor, reduce</td><td>\(\theta \lt \theta_0\)</td><td>\(w_{obs} \lt w_{\alpha}\) &nbsp; (todo \(\alpha\) a la izquierda)</td></tr>
-    <tr><td>cambia, distinto, difiere</td><td>\(\theta \ne \theta_0\)</td><td>\(w_{obs} \lt w_{\alpha/2}\) o \(w_{obs} \gt w_{1-\alpha/2}\) &nbsp; (\(\alpha/2\) en cada cola)</td></tr>
+    <tr><th style="width:10%">Parámetro</th><th style="width:21%">Estimador → estimación</th><th style="width:33%">Distribución</th><th>"ya que…" (supuestos)</th></tr>
+    <tr><td>\(\mu\)</td><td>\(\hat\mu = \bar X = \frac{1}{n}\sum X_i\) → \(\bar x\)</td><td>\(\bar X\sim N\!\left(\mu;\ \dfrac{\sigma}{\sqrt n}\right)\)</td><td>\(X\) normal: propiedad reproductiva, <b>exacta</b>, cualquier \(n\). Si no, \(n\ge30\): TCL, aproximada. Muestra aleatoria (indep.).</td></tr>
+    <tr><td>\(\mu\), \(\sigma\) desc.</td><td>\(\bar X\), con \(S\) → \(s\)</td><td>\(T = \dfrac{\bar X-\mu}{S/\sqrt n}\sim t_{n-1}\)</td><td>"suponiendo \(X\) normal" (con \(n\lt30\) no hay TCL).</td></tr>
+    <tr><td>\(\sigma^2\)</td><td>\(\hat\sigma^2 = S^2\) → \(s^2\)</td><td>\(\chi^2 = \dfrac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}\)</td><td><b>sólo</b> si \(X\) es normal.</td></tr>
+    <tr><td>\(\pi\)</td><td>\(\hat\pi = f_r = \dfrac{Y}{n}\) → \(f_o\)</td><td>\(Y = X_1+\dots+X_n\sim Bi(n;\pi)\) &nbsp;(exacta)<br>\(n\) grande: \(f_r\,\dot\sim\,N\!\left(\pi;\ \sqrt{\pi(1-\pi)/n}\right)\)</td><td>2 resultados, \(\pi\) constante, independientes, \(n\) fijo. Aprox.: \(nf_o\ge5\) y \(n(1-f_o)\ge5\).</td></tr>
   </table>
-  <ul class="ojo">
-    <li>\(Z\) y \(T\) son simétricas: \(w_{\alpha} = -\,w_{1-\alpha}\) (un número con \(\pm\)). La \(\chi^2\) no: dos valores distintos.</li>
-    <li>Proporción: \(Y\) es discreta; el valor crítico \(y_c\) sale de la binomial y el \(\alpha\) real (\(P(Y\ge y_c)\) o \(P(Y\le y_c)\)) se informa.</li>
-    <li>Con un IC: se rechaza \(H_0\) si el intervalo no contiene a \(\theta_0\).</li>
-    <li>Error tipo I: rechazar \(H_0\) siendo cierta (prob. \(\alpha\)). Error tipo II: no rechazarla siendo falsa (prob. \(\beta\)).</li>
-  </ul>
+  <p class="tip">\(E(\bar X) = \mu\), \(D(\bar X) = \sigma/\sqrt n\) (error estándar); \(E(f_r) = \pi\), \(D(f_r) = \sqrt{\pi(1-\pi)/n}\). <span class="r">\(\bar X\) divide por \(n\); sin dividir es la suma.</span> En \(N(\ ;\ )\) va el desvío.</p>
+</div>
 
-  <h3>Conclusión</h3>
-  <table class="t3">
-    <tr><td style="width:17%">Se rechaza \(H_0\)</td><td>"Con un nivel de significación de ___, hay evidencia para afirmar que [parámetro en contexto] es [mayor / menor / distinto] a ___."</td></tr>
-    <tr><td>No se rechaza \(H_0\)</td><td>"Con un nivel de significación de ___, <b>no</b> hay evidencia suficiente para afirmar que …" <span class="r">No afirma nada: nunca "se acepta \(H_0\)".</span></td></tr>
+<div class="box full">
+  <h2>Probabilidades sobre el estimador <span>(antes de tomar la muestra)</span></h2>
+  <table>
+    <tr><td class="l" style="width:22%">Media</td><td>\(P(\bar X \le c) = P\!\left(Z \le \dfrac{c-\mu}{\sigma/\sqrt n}\right)\); &nbsp; error: \(P(|\bar X-\mu|\lt\varepsilon) = 2\,P\!\left(Z\lt\dfrac{\varepsilon\sqrt n}{\sigma}\right)-1\)</td></tr>
+    <tr><td class="l">Varianza</td><td>\(P(S^2 \gt c) = P\!\left(\chi^2_{n-1} \gt \dfrac{(n-1)\,c}{\sigma^2}\right)\)</td></tr>
+    <tr><td class="l">Proporción</td><td>\(P(f_r \le c) = P(Y \le n c)\) con \(Y\sim Bi(n;\pi)\) (app, enteros)</td></tr>
   </table>
 </div>
+
+<div class="box full">
+  <h2>Intervalos de confianza <span>(nivel \(1-\alpha\))</span></h2>
+  <table class="t3">
+    <tr><th style="width:15%">Parámetro</th><th style="width:43%">Bilateral</th><th>Unilateral (todo \(\alpha\) de un lado)</th></tr>
+    <tr><td>\(\mu\), \(\sigma\) conocido</td><td>\(\bar x \pm z_{1-\alpha/2}\,\dfrac{\sigma}{\sqrt n}\)</td><td rowspan="2">inf.: \(\left(\bar x - w_{1-\alpha}\,\dfrac{\sigma}{\sqrt n}\ ;\ +\infty\right)\)<br>sup.: \(\left(-\infty\ ;\ \bar x + w_{1-\alpha}\,\dfrac{\sigma}{\sqrt n}\right)\)<br>con \(w = z\); si \(\sigma\) desc., \(t_{n-1}\) y \(s\)</td></tr>
+    <tr><td>\(\mu\), \(\sigma\) desc.</td><td>\(\bar x \pm t_{n-1;\,1-\alpha/2}\,\dfrac{s}{\sqrt n}\)</td></tr>
+    <tr><td>\(\sigma^2\)</td><td>\(\left(\dfrac{(n-1)s^2}{\chi^2_{n-1;\,1-\alpha/2}}\ ;\ \dfrac{(n-1)s^2}{\chi^2_{n-1;\,\alpha/2}}\right)\) &nbsp; (no centrado en \(s^2\))</td><td>inf.: \(\dfrac{(n-1)s^2}{\chi^2_{n-1;\,1-\alpha}}\) &nbsp; sup.: \(\dfrac{(n-1)s^2}{\chi^2_{n-1;\,\alpha}}\)</td></tr>
+    <tr><td>\(\pi\) (aprox.)</td><td>\(f_o \pm z_{1-\alpha/2}\sqrt{\dfrac{f_o(1-f_o)}{n}}\)</td><td>inf.: \(f_o - z_{1-\alpha}\sqrt{f_o(1-f_o)/n}\) &nbsp; sup.: \(f_o + z_{1-\alpha}\sqrt{f_o(1-f_o)/n}\)</td></tr>
+  </table>
+  <div class="cols" style="margin-top:1mm">
+  <table>
+    <tr><td class="l">Columna de la tabla</td><td>90 %→0,95 · 95 %→0,975 · 98 %→0,99 · 99 %→0,995 <b>(\(1-\alpha/2\))</b></td></tr>
+    <tr><td class="l">IC dado \((a;b)\)</td><td>\(\bar x = \dfrac{a+b}{2}\), \(\ \varepsilon = \dfrac{b-a}{2}\), \(\ s = \dfrac{\varepsilon\sqrt n}{t_{n-1;\,1-\alpha/2}}\)</td></tr>
+    <tr><td class="l">Nivel a partir de \(\varepsilon\)</td><td>\(z = \dfrac{\varepsilon\sqrt n}{\sigma}\), \(\ 1-\alpha = 2\,P(Z\lt z)-1\)</td></tr>
+  </table>
+  <table>
+    <tr><td class="l">Tamaño, media</td><td>\(n = \left(\dfrac{z_{1-\alpha/2}\,\sigma}{\varepsilon}\right)^2\)</td></tr>
+    <tr><td class="l">Tamaño, proporción</td><td>\(n = \dfrac{z_{1-\alpha/2}^2\,\pi(1-\pi)}{\varepsilon^2}\); \(\pi\) = \(f_o\) piloto, o \(0{,}5\) si no hay dato</td></tr>
+    <tr><td class="l">Siempre</td><td><b>hacia arriba</b>; "¿cuántas <b>más</b>?" → restar la \(n\) que ya se tiene</td></tr>
+  </table>
+  </div>
+  <p class="tip"><b>Interpretación:</b> antes de la muestra, el intervalo aleatorio (extremos aleatorios) tiene probabilidad \(1-\alpha\) de cubrir al parámetro (fijo). Con la muestra tomada no hay probabilidad: "con una confianza del 95 %, [parámetro en contexto] está entre ___ y ___". Mayor \(n\) → menor \(\varepsilon\) (\(\sqrt n\) en el denominador); mayor confianza → mayor \(\varepsilon\).</p>
+</div>
+
+</div>
+</div>
+
+<!-- ============================ PÁGINA 3: U5 prueba de hipótesis ============================ -->
+<div class="page u5">
+<h1>U5 (2/2): prueba de hipótesis</h1>
+<div class="grid">
+
+<div class="box full">
+  <h2>Los 5 pasos <span>(qué se escribe en cada uno)</span></h2>
+  <table class="t3">
+    <tr><td style="width:15%"><b>1) Hipótesis</b></td><td>\(H_0)\ \theta = \theta_0\) &nbsp; \(H_a)\) = lo que se quiere probar, con la dirección del verbo del enunciado. Sobre el <b>parámetro</b> (\(\mu\), \(\pi\)), nunca sobre \(\mu_0\) ni \(\bar x\).</td></tr>
+    <tr><td><b>2) Estadístico</b></td><td>la variable, con \(\theta_0\) adentro, y su distribución <b>bajo \(H_0\)</b> (tabla de abajo). Todavía sin números de la muestra.</td></tr>
+    <tr><td><b>3) \(\alpha\)</b></td><td>el dado; si no, "se adopta \(\alpha = 0{,}05\)".</td></tr>
+    <tr><td><b>4) Región de rechazo</b></td><td>lado según \(H_a\), valor(es) crítico(s), región escrita y <b>gráfico</b> (curva o barras, con la región pintada).</td></tr>
+    <tr><td><b>5) Decisión</b></td><td>valor observado, ¿cae en la región?, se rechaza / no se rechaza \(H_0\) y <b>conclusión en contexto</b> que responde la pregunta:</td></tr>
+  </table>
+  <table class="t3">
+    <tr><td style="width:15%">Se rechaza \(H_0\)</td><td>"Con un nivel de significación de ___, hay evidencia para afirmar que [parámetro con palabras] es [mayor / menor / distinto] a ___."</td></tr>
+    <tr><td>No se rechaza \(H_0\)</td><td>"Con un nivel de significación de ___, <b>no</b> hay evidencia suficiente para afirmar que …" <span class="r">No prueba \(H_0\): nunca "se acepta \(H_0\)".</span></td></tr>
+  </table>
+</div>
+
+<div class="box full">
+  <h2>Estadístico y valor observado</h2>
+  <table class="t3">
+    <tr><th style="width:15%">Caso</th><th style="width:30%">Paso 2: estadístico bajo \(H_0\)</th><th style="width:27%">Paso 5: valor observado</th><th>Críticos</th></tr>
+    <tr><td>\(\mu\), \(\sigma\) conocido</td><td>\(Z = \dfrac{\bar X-\mu_0}{\sigma/\sqrt n}\sim N(0;1)\)</td><td>\(z_{obs} = \dfrac{\bar x-\mu_0}{\sigma/\sqrt n}\)</td><td>\(z\): simétrica, un número con \(\pm\)</td></tr>
+    <tr><td>\(\mu\), \(\sigma\) desc.</td><td>\(T = \dfrac{\bar X-\mu_0}{S/\sqrt n}\sim t_{n-1}\)</td><td>\(t_{obs} = \dfrac{\bar x-\mu_0}{s/\sqrt n}\)</td><td>\(t_{n-1}\): simétrica, <span class="r">gl = \(n-1\)</span></td></tr>
+    <tr><td>\(\sigma^2\)</td><td>\(\chi^2 = \dfrac{(n-1)S^2}{\sigma_0^2}\sim\chi^2_{n-1}\)</td><td>\(\chi^2_{obs} = \dfrac{(n-1)s^2}{\sigma_0^2}\)</td><td>\(\chi^2\): dos números positivos distintos</td></tr>
+    <tr><td>\(\pi\)</td><td>\(Y\) = cantidad de éxitos en la muestra; \(Y\sim Bi(n;\pi_0)\)</td><td>\(y_{obs}\) = éxitos observados</td><td>binomial en la app, enteros, \(\alpha\) real</td></tr>
+  </table>
+  <p class="tip">Mayúsculas = variables (pasos 2 y 4), minúsculas = números (paso 5). <span class="r">Error estándar: \(s/\sqrt n\) con calculadora, no a ojo.</span> La \(Z\) para proporción (\(\frac{f_r-\pi_0}{\sqrt{\pi_0(1-\pi_0)/n}}\)) sólo como control: la cátedra usa la binomial.</p>
+</div>
+
+<div class="box full">
+  <h2>Región de rechazo y qué cargar en la app <span>("Value x from P(X ≤ x)")</span></h2>
+  <table class="t3">
+    <tr><th style="width:19%">El enunciado dice</th><th style="width:10%">\(H_a\)</th><th style="width:13%">Lado</th><th style="width:23%">\(Z\), \(T\): se rechaza si…</th><th>App: probabilidad a cargar</th></tr>
+    <tr><td>aumenta, mayor, supera</td><td>\(\theta \gt \theta_0\)</td><td>derecha</td><td>\(w_{obs} \gt w_{1-\alpha}\) (crítico +)</td><td>\(1-\alpha\) (0,95)</td></tr>
+    <tr><td>disminuye, menor, reduce</td><td>\(\theta \lt \theta_0\)</td><td>izquierda</td><td>\(w_{obs} \lt -w_{1-\alpha}\) (crítico −)</td><td>\(\alpha\) (0,05)</td></tr>
+    <tr><td>cambia, distinto, difiere</td><td>\(\theta \ne \theta_0\)</td><td>las dos colas</td><td>\(|w_{obs}| \gt w_{1-\alpha/2}\)</td><td>\(1-\alpha/2\) (0,975)</td></tr>
+  </table>
+  <ul class="ojo">
+    <li><b>\(\chi^2\)</b> (no simétrica): derecha \(\chi^2_{obs}\gt\chi^2_{n-1;\,1-\alpha}\); izquierda \(\chi^2_{obs}\lt\chi^2_{n-1;\,\alpha}\); bilateral \(\chi^2_{n-1;\,\alpha/2}\) y \(\chi^2_{n-1;\,1-\alpha/2}\).</li>
+    <li><b>0,95 y 0,05 son probabilidades:</b> nunca van en el campo \(x\). El p-valor sí: \(x = w_{obs}\) en \(P(X\ge x)\) (derecha) o \(P(X\le x)\) (izquierda); bilateral ×2. Se rechaza si p-valor \(\le\alpha\).</li>
+  </ul>
+
+  <h3>Proporción: valor crítico con la binomial \(Bi(n;\pi_0)\) <span class="sub">(\(Y\) discreta → no da justo \(\alpha\))</span></h3>
+  <table class="t3">
+    <tr><td style="width:19%">\(H_a)\ \pi \gt \pi_0\)</td><td>\(RR = \{Y \ge y_c\}\), \(y_c\) = el <b>menor</b> entero con \(P(Y\ge y_c)\le\alpha\). App: percentil \(1-\alpha\) <b>+ 1</b>; verificar \(P(Y\ge y_c) = 1-P(Y\le y_c-1)\).</td></tr>
+    <tr><td>\(H_a)\ \pi \lt \pi_0\)</td><td>\(RR = \{Y \le y_c\}\), \(y_c\) = el <b>mayor</b> entero con \(P(Y\le y_c)\le\alpha\). App: percentil \(\alpha\) <b>− 1</b> (salvo que dé justo); verificar con \(P(X\le x)\).</td></tr>
+    <tr><td>\(H_a)\ \pi \ne \pi_0\)</td><td>\(Y\le y_1\) o \(Y\ge y_2\), con \(\alpha/2\) en cada cola.</td></tr>
+    <tr><td>Siempre</td><td>informar \(\alpha_{real}\) = probabilidad de la región bajo \(H_0\) (queda \(\le\alpha\)). Gráfico con <b>barras</b>, no curva. Centro: \(n\pi_0\).</td></tr>
+  </table>
+</div>
+
+<div class="box">
+  <h2>Control de coherencia <span>(antes de escribir la conclusión)</span></h2>
+  <p class="pasos">\(H_a\) → flecha (\(\gt\) derecha, \(\lt\) izquierda) → probabilidad en la app → signo del crítico (\(\gt\): positivo) → lado pintado en el gráfico → ¿el observado cae ahí? → conclusión <b>sobre \(H_a\)</b>.</p>
+  <ul class="ojo">
+    <li>Con \(H_a\) de \(\gt\) sólo se concluye "es mayor" o "no hay evidencia de que sea mayor". <span class="r">Nunca "es menor".</span></li>
+    <li>Estimación del lado de \(H_a\) (\(f_o\gt\pi_0\)) no alcanza: puede ser azar.</li>
+  </ul>
+</div>
+
+<div class="box">
+  <h2>Relación con el IC y errores</h2>
+  <ul class="ojo" style="margin-top:0">
+    <li>Bilateral ↔ IC bilateral al \(1-\alpha\): se rechaza si \(\theta_0\) <b>no</b> está en el IC.</li>
+    <li>\(H_a\) con \(\gt\) ↔ cota <b>inferior</b>: se rechaza si cota inf. \(\gt\theta_0\). \(H_a\) con \(\lt\) ↔ cota <b>superior</b>: se rechaza si cota sup. \(\lt\theta_0\).</li>
+    <li>Tipo I: rechazar \(H_0\) siendo cierta, prob. \(\alpha\). Tipo II: no rechazarla siendo falsa, prob. \(\beta\).</li>
+  </ul>
+</div>
+
+
 
 </div>
 </div>
