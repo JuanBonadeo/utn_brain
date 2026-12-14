@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <title>PyE: hoja de fórmulas básica</title>
 <style>
-  @page { size: A4 landscape; margin: 12mm; }
-  body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 11pt; line-height: 1.4; color: #111; }
-  h1 { font-size: 15pt; margin: 0 0 5mm; }
-  h1.otra { margin-top: 9mm; }
+  @page { size: A4; margin: 7mm; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.3; color: #111; }
+  h1 { font-size: 13pt; margin: 0 0 2.5mm; }
+  h1.otra { margin-top: 4mm; }
+  .u5t td:nth-child(n+2) { white-space: nowrap; }
+  .u5t { font-size: 9.6pt; }
+  .u5t td { padding: 2.4mm 1.6mm; }
   .page + .page { break-before: page; }
-  .apretada th, .apretada td { padding: 2.2mm 2.5mm; }
-  .apretada h1.otra { margin-top: 7mm; }
   table { border-collapse: collapse; width: 100%; }
-  th, td { border: 1px solid #111; padding: 3mm 2.5mm; text-align: left; vertical-align: middle; }
-  th { background: #eee; font-size: 10pt; }
+  th, td { border: 1px solid #111; padding: 1.4mm 2mm; text-align: left; vertical-align: middle; }
+  th { background: #eee; font-size: 9pt; }
   td:first-child { font-weight: bold; }
   .katex { font-size: 1.05em; }
-  .abajo { display: grid; grid-template-columns: 1fr 2fr; gap: 10mm; margin-top: 8mm; }
+  .abajo { display: grid; grid-template-columns: 1fr 2fr; gap: 8mm; margin-top: 6mm; }
   h2 { font-size: 12pt; margin: 0 0 3mm; }
   h2 span { font-weight: normal; font-size: 10pt; color: #555; }
   ol { margin: 0; padding-left: 6mm; line-height: 1.9; }
@@ -43,10 +44,8 @@
   <tr><td>Bayes</td><td>\(P(A_j\mid B) = \dfrac{P(B\mid A_j)\,P(A_j)}{P(B)}\)</td></tr>
   <tr><td>Independencia</td><td>\(P(A\cap B) = P(A)\,P(B)\)</td></tr>
 </table>
-</div>
 
-<div class="page apretada">
-<h1>U3: Modelos de probabilidad</h1>
+<h1 class="otra">U3: Modelos de probabilidad</h1>
 <table>
   <tr><th style="width:14%">Modelo</th><th style="width:32%">Probabilidad</th><th style="width:12%">\(E(X)\)</th><th style="width:14%">\(V(X)\)</th><th>Qué cuenta o mide</th></tr>
   <tr><td>\(Bi(n;\pi)\)</td><td>\(P(X=k) = \binom{n}{k}\pi^k(1-\pi)^{n-k}\)</td><td>\(n\pi\)</td><td>\(n\pi(1-\pi)\)</td><td>éxitos en \(n\) ensayos</td></tr>
@@ -58,7 +57,7 @@
 
 <h1 class="otra">U4: Sumas de variables aleatorias</h1>
 <table>
-  <tr><th style="width:18%">Concepto</th><th style="width:46%">Fórmula</th><th>Cuándo</th></tr>
+  <tr><th style="width:17%">Concepto</th><th style="width:53%">Fórmula</th><th>Cuándo</th></tr>
   <tr><td>Esperanza</td><td>\(E(aX+bY+c) = a\,E(X)+b\,E(Y)+c\)</td><td>siempre</td></tr>
   <tr><td>Varianza</td><td>\(V(aX\pm bY) = a^2V(X)+b^2V(Y)\pm 2ab\,Cov(X,Y)\)</td><td>\(Cov = 0\) si son independientes</td></tr>
   <tr><td>Suma de \(n\)</td><td>\(S = X_1+\dots+X_n \sim N(n\mu;\ \sigma\sqrt n)\)</td><td rowspan="2">independientes: exacta si \(X\) es normal; aprox. (TCL) si \(n\ge30\)</td></tr>
@@ -69,7 +68,7 @@
 <div class="page">
 <h1>U5: Inferencia</h1>
 
-<table>
+<table class="u5t">
   <tr><th style="width:12%">Parámetro</th><th style="width:9%">Estimador</th><th style="width:15%">Distribución</th><th style="width:20%">Estadístico</th><th style="width:17%">Valor observado</th><th>IC \((1-\alpha)\)</th></tr>
   <tr>
     <td>Media \(\mu\)<br>(\(\sigma\) conocido)</td>
@@ -100,7 +99,7 @@
     <td>\(f_r = \dfrac{Y}{n}\)</td>
     <td>\(Y \sim Bi(n;\ \pi)\)</td>
     <td>\(Y \sim Bi(n;\ \pi_0)\)</td>
-    <td>\(y_{obs}\) = éxitos en la muestra</td>
+    <td>\(y_{obs}\) = éxitos<br>en la muestra</td>
     <td>\(f_o \pm z_{1-\alpha/2}\sqrt{\dfrac{f_o(1-f_o)}{n}}\)</td>
   </tr>
 </table>
