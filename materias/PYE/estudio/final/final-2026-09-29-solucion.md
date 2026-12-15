@@ -81,9 +81,13 @@ $$E(X) = 18\ \text{h} \qquad V(X) = \frac{1}{\lambda^2} = 324\ \text{h}^2 \qquad
 
 $$P(X > 24) = 1 - F(24) = e^{-24/18} = e^{-1{,}3333} = 0{,}2636$$
 
-### c) Una falla durante las primeras 10 horas
+### c) Que ocurra una falla durante las primeras 10 horas
+
+"Que ocurra una falla en las primeras 10 h" = el tiempo hasta la falla es de **a lo sumo 10 h**. Equivale a que haya **al menos una** falla en esas 10 h, no exactamente una:
 
 $$P(X \le 10) = F(10) = 1 - e^{-10/18} = 1 - 0{,}5738 = 0{,}4262$$
+
+> **Otra forma (Poisson).** $X_{10}$ = número de fallas en 10 h, $X_{10} \sim P(\lambda t = 10/18 = 0{,}5556)$. Entonces $P(X_{10} \ge 1) = 1 - P(X_{10} = 0) = 1 - e^{-0{,}5556} = 0{,}4262$, lo mismo. **No** es $P(X_{10} = 1) = 0{,}3189$: eso deja afuera los casos con 2 o más fallas.
 
 ![Áreas de b) y c) bajo la densidad exponencial](../../figs/final-2026-09-29-exponencial.png)
 
