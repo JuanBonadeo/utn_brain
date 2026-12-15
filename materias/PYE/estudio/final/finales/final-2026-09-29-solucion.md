@@ -31,7 +31,7 @@ Un dato es atípico si es **menor** que 63 o **mayor** que 151:
 
 **No hay valores atípicos.** Los bigotes van hasta el mínimo (82) y el máximo (151).
 
-![Box-plot de los tiempos de respuesta](../../figs/final-2026-09-29-boxplot.png)
+![Box-plot de los tiempos de respuesta](../../../figs/final-2026-09-29-boxplot.png)
 
 > **Ojo:** el máximo coincide exactamente con el límite superior. La regla dice "mayor que", así que 151 no es atípico. Escribilo explícito: es el detalle que el ejercicio está probando.
 
@@ -89,7 +89,7 @@ $$P(X \le 10) = F(10) = 1 - e^{-10/18} = 1 - 0{,}5738 = 0{,}4262$$
 
 > **Otra forma (Poisson).** $X_{10}$ = número de fallas en 10 h, $X_{10} \sim P(\lambda t = 10/18 = 0{,}5556)$. Entonces $P(X_{10} \ge 1) = 1 - P(X_{10} = 0) = 1 - e^{-0{,}5556} = 0{,}4262$, lo mismo. **No** es $P(X_{10} = 1) = 0{,}3189$: eso deja afuera los casos con 2 o más fallas.
 
-![Áreas de b) y c) bajo la densidad exponencial](../../figs/final-2026-09-29-exponencial.png)
+![Áreas de b) y c) bajo la densidad exponencial](../../../figs/final-2026-09-29-exponencial.png)
 
 ### d) Afirmación del técnico
 
@@ -215,7 +215,7 @@ $$T = \frac{\bar X - 70}{S/\sqrt{36}} \ \overset{H_0}{\sim}\ t_{35}$$
 
 $$RR = \{\, t > t_{35;\,0,99} = 2{,}4377 \,\}$$
 
-<p style="text-align:center"><img src="../../figs/final-2026-09-29-region-t35.png" alt="Región de rechazo con t35" style="width:78%"></p>
+<p style="text-align:center"><img src="../../../figs/final-2026-09-29-region-t35.png" alt="Región de rechazo con t35" style="width:78%"></p>
 
 **Paso 5. Decisión y conclusión:**
 

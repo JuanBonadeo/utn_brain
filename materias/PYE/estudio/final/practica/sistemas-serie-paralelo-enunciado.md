@@ -6,7 +6,7 @@ Dos ejercicios cortos de final: uno en serie y uno en paralelo, en el que hay qu
 
 En un circuito eléctrico se conectan en serie tres elementos que trabajan en forma independiente. Las probabilidades de falla de cada elemento en un período de tiempo de amplitud $t$ son 0,10; 0,15 y 0,20, respectivamente. Halle la probabilidad de que no haya corriente en el circuito. (No habrá corriente en el circuito cuando al menos un elemento falle en dicho período de tiempo.)
 
-![Tres elementos en serie](../../figs/final-2016-03-10-serie.png)
+![Tres elementos en serie](../../../figs/final-2016-03-10-serie.png)
 
 **Ítem extra.** Si los mismos tres elementos se conectaran **en paralelo**, ¿cuál sería la probabilidad de que no haya corriente? Compare con el resultado anterior.
 
@@ -14,7 +14,7 @@ En un circuito eléctrico se conectan en serie tres elementos que trabajan en fo
 
 Para cortar el flujo de agua cuando éste alcanza cierto nivel de profundidad en un estanque, se usa un interruptor cuya confiabilidad es 0,90 (probabilidad de que funcione en $[0, t)$). Se conecta en paralelo otro interruptor cuya confiabilidad es desconocida. Determine cuál debería ser la mínima confiabilidad del segundo interruptor si se desea que la confiabilidad del sistema sea de por lo menos 0,98. Suponga que los interruptores funcionan independientemente.
 
-![Dos interruptores en paralelo](../../figs/final-2016-08-16-paralelo.png)
+![Dos interruptores en paralelo](../../../figs/final-2016-08-16-paralelo.png)
 
 ## Para no trabarse
 

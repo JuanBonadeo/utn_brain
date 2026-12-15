@@ -52,7 +52,7 @@ Los sucesos $V_1, V_2, V_3$ forman una **partición** de $S$: son excluyentes do
 
 ### Diagrama de árbol
 
-![Árbol resuelto](../../figs/final-2021-08-24-arbol-resuelto.png)
+![Árbol resuelto](../../../figs/final-2021-08-24-arbol-resuelto.png)
 
 *[Control: las ramas de cada nodo suman 1, y las seis intersecciones del final también: $0{,}030 + 0{,}270 + 0{,}030 + 0{,}170 + 0{,}020 + 0{,}480 = 1$.]*
 

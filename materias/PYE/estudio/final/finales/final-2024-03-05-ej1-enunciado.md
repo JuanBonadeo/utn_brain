@@ -27,7 +27,7 @@ No están en el final original.
 
 ## Árbol para completar
 
-![Árbol para completar](../../figs/final-2024-03-05-arbol-blanco.png)
+![Árbol para completar](../../../figs/final-2024-03-05-arbol-blanco.png)
 
 
 <div style="page-break-before: always"></div>
@@ -57,7 +57,7 @@ Los sucesos $T$ y $\bar T$ forman una **partición** del espacio muestral $S$: $
 
 ### Diagrama de árbol
 
-![Árbol resuelto](../../figs/final-2024-03-05-arbol-resuelto.png)
+![Árbol resuelto](../../../figs/final-2024-03-05-arbol-resuelto.png)
 
 *[Control: las ramas que salen de un mismo nodo suman 1, y las cuatro intersecciones del final también.]*
 

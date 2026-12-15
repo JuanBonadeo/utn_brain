@@ -102,7 +102,7 @@ En la cola derecha, $y_c$ = percentil + 1. Confirmalo siempre calculando $P(Y \g
 
 **5. El gráfico.** Como $Y$ es discreta se dibujan **barras** (la función de probabilidad), no una curva. Se pintan las barras de la región de rechazo, se marca $y_c$ y se ubica $y_{obs}$:
 
-![Distribución de Y bajo H0 con la región de rechazo Y ≥ 22 y el valor observado 21](../../figs/proporcion-timeouts-ph-binomial.png)
+![Distribución de Y bajo H0 con la región de rechazo Y ≥ 22 y el valor observado 21](../../../figs/proporcion-timeouts-ph-binomial.png)
 
 **6. Control de coherencia** (ítem 6 del checklist): $H_a$ con $>$ → región a la derecha → $y_c$ por encima de $n\pi_0 = 15$ → $y_{obs} = 21 < 22$, cae del lado de no rechazo → la conclusión **no** afirma $H_a$. Una prueba con $H_a$ de $>$ sólo puede concluir "es mayor" o "no hay evidencia de que sea mayor", nunca "es menor".
 

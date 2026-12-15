@@ -37,7 +37,7 @@ Uniforme                                       6          5             ← en a
 Cada día de estudio tiene tres bloques:
 - **(A) Teoría y fórmulas, 90 min:** leer el tema en el resumen y pasar las fórmulas a la hoja, que se va completando día a día.
 - **(B) Práctica, 90 min:** ejercicios de finales viejos, sin mirar la solución.
-- **(C) Preguntas de teoría, 30 min:** las del [banco](banco-preguntas-teoria.md) que corresponden al tema del día. Tapar la respuesta, contestar y comparar.
+- **(C) Preguntas de teoría, 30 min:** las del [banco](teoria/banco-preguntas-teoria.md) que corresponden al tema del día. Tapar la respuesta, contestar y comparar.
 
 Así la teoría se va estudiando junto con cada unidad y no queda toda para el final.
 
@@ -90,7 +90,7 @@ Así la teoría se va estudiando junto con cada unidad y no queda toda para el f
 Día completo de feriado. Las continuas se recortan a lo que más entra.
 
 **Mañana — U3 discretas (~3 h)**
-- **(A) Teoría, 20 min:** `Material teórico V.A.D 2023.pdf` (en `archivo/…/3 - Variables aleatorias…/`), pp. 7–9 (Binomial y sus supuestos) y 12–13 (Poisson y cambio de escala). Hoja: [u3-discretas-sprint](u3-discretas-sprint.md).
+- **(A) Teoría, 20 min:** `Material teórico V.A.D 2023.pdf` (en `archivo/…/3 - Variables aleatorias…/`), pp. 7–9 (Binomial y sus supuestos) y 12–13 (Poisson y cambio de escala). Hoja: [u3-discretas-sprint](practica/u3-discretas-sprint.md).
 - **(B) Ejercicios, en este orden:**
   1. 2024-03-05 #2: está en el sprint.
   2. 2021-09-28 #2: está en el sprint.
@@ -115,7 +115,7 @@ Día completo de feriado. Las continuas se recortan a lo que más entra.
 
 - **Estado al cierre (Mar 8):**
   - **Discretas, completas:** sprint ej. 1 y 2, 2020-12-15 #2, 2021-03-09 #2 (a y b) y 2021-08-24 #2b con E y V.
-  - **Continuas, completas:** las 5 de [u3-continuas-practica](u3-continuas-practica.md) (2021-03-09 #1, 2023-02-14 #1a-b, 2020-12-01 #2, 2023-02-14 #2 y la uniforme de la práctica extra).
+  - **Continuas, completas:** las 5 de [u3-continuas-practica](practica/u3-continuas-practica.md) (2021-03-09 #1, 2023-02-14 #1a-b, 2020-12-01 #2, 2023-02-14 #2 y la uniforme de la práctica extra).
   - **No se hicieron:** 2021-05-18 #2 y 2021-02-24 #2. Quedan como repaso, si hay tiempo.
   - **Banco de teoría U2/U3: no se hizo.** Pasa al miércoles o a la revisión del Dom 13.
   - Se creó [errores-frecuentes](errores-frecuentes.md), que se repasa antes de cada tanda. Los más repetidos: conclusión vacía (×5), letras mezcladas (×4), λ y supuestos de la binomial (×3) y cola equivocada (×2).

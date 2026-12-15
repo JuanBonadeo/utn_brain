@@ -6,7 +6,7 @@ Nombre y apellido: ______________________________________
 
 En un proceso de producción, una de las características más importantes es la dureza de las piezas. En la empresa desean saber si el proceso cumple ciertas especificaciones en relación a la dureza y a tal fin toman una muestra aleatoria de 40 piezas y miden la dureza en cada una de ellas. Con los datos se obtiene lo siguiente.
 
-![Histograma de la dureza](../../figs/final-2023-11-28-histograma-dureza.png)
+![Histograma de la dureza](../../../figs/final-2023-11-28-histograma-dureza.png)
 
 - Media de la muestra: 3,200479
 - Desvío de la muestra: 0,343

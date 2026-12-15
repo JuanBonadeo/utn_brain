@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Genera el artifact de práctica de teoría de PYE y el banco en markdown
-// a partir de materias/PYE/estudio/final/banco-practica.json.
+// a partir de materias/PYE/estudio/final/teoria/banco-practica.json.
 //   node scripts/pye/practica-teoria.js
 const fs = require("fs");
 const path = require("path");
 
 const root = path.join(__dirname, "..", "..");
-const dir = path.join(root, "materias", "PYE", "estudio", "final");
+const dir = path.join(root, "materias", "PYE", "estudio", "final", "teoria");
 const src = path.join(dir, "banco-practica.json");
 const tpl = path.join(__dirname, "practica-teoria.template.html");
 

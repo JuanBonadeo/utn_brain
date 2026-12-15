@@ -73,7 +73,7 @@ $$t_{obs,1} = \frac{47{,}97 - 45}{5{,}58/\sqrt{25}} = \frac{2{,}97}{1{,}116} = 2
 - **Proveedor 2:**
 $$t_{obs,2} = \frac{39{,}65 - 45}{5{,}57/\sqrt{25}} = \frac{-5{,}35}{1{,}114} = -4{,}8025 < 1{,}7109 \ \Rightarrow\ \text{no se rechaza } H_0.$$
 
-![Distribución de T bajo H0 con la región de rechazo y los dos valores observados](../../figs/final-2025-05-20-ph-t24.png)
+![Distribución de T bajo H0 con la región de rechazo y los dos valores observados](../../../figs/final-2025-05-20-ph-t24.png)
 
 **Conclusiones en contexto:**
 
