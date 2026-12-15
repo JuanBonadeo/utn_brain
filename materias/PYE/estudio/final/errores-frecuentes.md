@@ -52,6 +52,7 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 - **Regla empírica**: sólo para $\mu \pm k\sigma$ con $k = 1, 2, 3$ exactos, y es aproximada. Si el enunciado da una distancia en unidades (15 mm) y no es un múltiplo exacto de $\sigma$ ($15/7{,}8027 = 1{,}92$), se calcula con la normal. Se usó una vez con 15 mm ≈ 2σ.
 - "Se alejan en **más** de 15 mm de 250" → **afuera** del intervalo: $P(X<235) + P(X>265)$, no $P(235 \le X \le 265)$.
 - Poner la unidad a los parámetros: $\sigma = 7{,}8027$ **mm**.
+- **Promedio vs. un componente vs. suma** (final 2026-09-29 #3b): "peso **promedio** entre 12,3 y 12,7" dio 19,74 %, que es $P(12{,}3<X<12{,}7)$ de **un** componente ($z = \pm 0{,}25$ con $\sigma = 0{,}8$). El promedio es $\bar X \sim N(12{,}5;\ 0{,}8/\sqrt{40} = 0{,}1265)$ → $z = \pm 1{,}581$ → **0,8862**. Si se usa la suma $S \sim N(500;\ 0{,}8\sqrt{40})$, los límites también se multiplican por 40: $P(492 < S < 508)$. **Control:** la variable, la media, el desvío y los límites tienen que estar en la misma escala (un componente ≈ 12,5; promedio ≈ 12,5 con desvío chico; suma ≈ 500).
 
 ## Inferencia (U5)
 
@@ -124,3 +125,4 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 - 2026-12-14: parcial 3 del 01/12/2026, ej 1: población sin "con el nuevo tratamiento" (×3); $\bar X \approx (\mu;\ \sigma/\sqrt n)$ sin la $N$; $S/\sqrt{35}$ en el paso 2; cota inferior del IC unilateral sumando ($539{,}45$ en vez de $522{,}55$) sin control; interpretación con "$\mu$ varía" y "cubre al dato"; e) sin la segunda parte (qué se pierde) y f) sin hacer. La PH del c) quedó bien: hipótesis, crítico 1,6896, región a la derecha, gráfico, $t_{obs} = 2{,}2$ y conclusión sobre $H_a$.
 - 2026-12-14: parcial 3 del 01/12/2026, ej 2 a–b: población sin "con las mejoras" (×4); evento "tiene defectos" sin "al menos un defecto funcional"; "proporción media"; $Y$ "en un lote de $n$" en vez de la muestra de 80; en a) faltó la distribución **bajo $H_0$**, $Bi(80;\ 0{,}10)$. b) bien: $P(Y\le 2) = 0{,}0107$ con frase.
 - 2026-12-15: final 2026-09-29 #2c: "una falla en las primeras 10 h" leída como exactamente una ($P(X_{10}=1)=0{,}3189$) en vez de al menos una ($0{,}4262$). El planteo con Poisson $X_t \sim P(\lambda t)$ y $\lambda t = 10/18$ estaba bien.
+- 2026-12-15: final 2026-09-29 #3b: 19,74 % (probabilidad de **un** componente) en vez de 0,8862 para el **promedio**; mezcla de escalas entre $X$, $\bar X$ y $S$.
