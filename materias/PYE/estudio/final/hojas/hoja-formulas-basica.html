@@ -95,12 +95,18 @@
     <td>\(\left(\dfrac{(n-1)s^2}{\chi^2_{n-1;\,1-\alpha/2}}\ ;\ \dfrac{(n-1)s^2}{\chi^2_{n-1;\,\alpha/2}}\right)\)</td>
   </tr>
   <tr>
-    <td>Proporción \(\pi\)</td>
-    <td>\(f_r = \dfrac{Y}{n}\)</td>
+    <td>Proporción \(\pi\)<br>(exacta)</td>
+    <td rowspan="2">\(f_r = \dfrac{Y}{n}\)</td>
     <td>\(Y \sim Bi(n;\ \pi)\)</td>
     <td>\(Y \sim Bi(n;\ \pi_0)\)</td>
     <td>\(y_{obs}\) = éxitos<br>en la muestra</td>
-    <td>\(f_o \pm z_{1-\alpha/2}\sqrt{\dfrac{f_o(1-f_o)}{n}}\)</td>
+    <td rowspan="2">\(f_o \pm z_{1-\alpha/2}\sqrt{\dfrac{f_o(1-f_o)}{n}}\)</td>
+  </tr>
+  <tr>
+    <td>Proporción \(\pi\)<br>(\(n\) grande, TCL)</td>
+    <td>\(f_r \,\dot\sim\, N\!\left(\pi;\ \sqrt{\dfrac{\pi(1-\pi)}{n}}\right)\)</td>
+    <td>\(Z = \dfrac{f_r-\pi_0}{\sqrt{\pi_0(1-\pi_0)/n}} \,\dot\sim\, N(0;1)\)</td>
+    <td>\(z_{obs} = \dfrac{f_o-\pi_0}{\sqrt{\pi_0(1-\pi_0)/n}}\)</td>
   </tr>
 </table>
 

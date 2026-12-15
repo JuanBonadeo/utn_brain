@@ -6,16 +6,17 @@
 <style>
   @page { size: A4 landscape; margin: 12mm; }
   body { margin: 0; font-family: Arial, Helvetica, sans-serif; font-size: 11pt; line-height: 1.4; color: #111; }
-  h1 { font-size: 15pt; margin: 0 0 5mm; }
+  h1 { font-size: 15pt; margin: 0 0 3mm; }
   table { border-collapse: collapse; width: 100%; }
-  th, td { border: 1px solid #111; padding: 3mm 2.5mm; text-align: left; vertical-align: middle; }
+  th, td { border: 1px solid #111; padding: 2mm 2.2mm; text-align: left; vertical-align: middle; }
   th { background: #eee; font-size: 10pt; }
   td:first-child { font-weight: bold; }
+  table:first-of-type td:nth-child(n+2) { white-space: nowrap; }
   .katex { font-size: 1.05em; }
-  .abajo { display: grid; grid-template-columns: 1fr 2fr; gap: 10mm; margin-top: 8mm; }
+  .abajo { display: grid; grid-template-columns: 1fr 2fr; gap: 10mm; margin-top: 5mm; }
   h2 { font-size: 12pt; margin: 0 0 3mm; }
   h2 span { font-weight: normal; font-size: 10pt; color: #555; }
-  ol { margin: 0; padding-left: 6mm; line-height: 1.9; }
+  ol { margin: 0; padding-left: 6mm; line-height: 1.6; }
   .abajo td:first-child { font-weight: normal; }
 </style>
 </head>
@@ -50,12 +51,18 @@
     <td>\(\left(\dfrac{(n-1)s^2}{\chi^2_{n-1;\,1-\alpha/2}}\ ;\ \dfrac{(n-1)s^2}{\chi^2_{n-1;\,\alpha/2}}\right)\)</td>
   </tr>
   <tr>
-    <td>Proporción \(\pi\)</td>
-    <td>\(f_r = \dfrac{Y}{n}\)</td>
+    <td>Proporción \(\pi\)<br>(exacta)</td>
+    <td rowspan="2">\(f_r = \dfrac{Y}{n}\)</td>
     <td>\(Y \sim Bi(n;\ \pi)\)</td>
     <td>\(Y \sim Bi(n;\ \pi_0)\)</td>
     <td>\(y_{obs}\) = éxitos en la muestra</td>
-    <td>\(f_o \pm z_{1-\alpha/2}\sqrt{\dfrac{f_o(1-f_o)}{n}}\)</td>
+    <td rowspan="2">\(f_o \pm z_{1-\alpha/2}\sqrt{\dfrac{f_o(1-f_o)}{n}}\)</td>
+  </tr>
+  <tr>
+    <td>Proporción \(\pi\)<br>(\(n\) grande, TCL)</td>
+    <td>\(f_r \,\dot\sim\, N\!\left(\pi;\ \sqrt{\dfrac{\pi(1-\pi)}{n}}\right)\)</td>
+    <td>\(Z = \dfrac{f_r-\pi_0}{\sqrt{\pi_0(1-\pi_0)/n}} \,\dot\sim\, N(0;1)\)</td>
+    <td>\(z_{obs} = \dfrac{f_o-\pi_0}{\sqrt{\pi_0(1-\pi_0)/n}}\)</td>
   </tr>
 </table>
 
