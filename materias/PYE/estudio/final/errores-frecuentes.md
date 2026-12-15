@@ -31,6 +31,7 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 
 - "a lo sumo $k$" → $\le k$ (se escribió $\ge$ una vez).
 - "al menos $k$" → $1 - P(\le k-1)$: **mostrar el paso del complemento**.
+- **"Que ocurra una falla en las primeras $t$ horas" = al menos una**, no exactamente una (final 2026-09-29 #2c): con Poisson es $P(X_{10} \ge 1) = 1 - e^{-10/18} = 0{,}4262$, no $P(X_{10} = 1) = 0{,}3189$. Con la exponencial dada en el enunciado es directo: $P(T \le 10)$. Las dos dan lo mismo porque "la primera falla llega antes de 10 h" ⇔ "en 10 h hay al menos una falla".
 - **Leer bien los datos** (×2): "10 min de descanso" era uno por día, no por hora; en 2023-02-14 #1b se usó ±10 en vez de ±15. Antes de calcular, subrayar los números del enunciado y releerlos contra lo cargado en la app.
 
 - **Comparar distribuciones (box-plot o medidas)** (2025-05-20 #1b): se comparó sólo la forma. Siempre los **cuatro ejes**: centro (medianas y medias), dispersión (RIQ, $s$, rango), forma (simetría) y atípicos, cada uno con los números o lo que se lee en el gráfico.
@@ -122,3 +123,4 @@ Registro de los errores que aparecen al corregir ejercicios. Se actualiza en cad
 - 2026-12-14: duda conceptual: se leyó "cae en la región de rechazo" como "no se pudo demostrar lo que se quería" (conclusión invertida → ×3).
 - 2026-12-14: parcial 3 del 01/12/2026, ej 1: población sin "con el nuevo tratamiento" (×3); $\bar X \approx (\mu;\ \sigma/\sqrt n)$ sin la $N$; $S/\sqrt{35}$ en el paso 2; cota inferior del IC unilateral sumando ($539{,}45$ en vez de $522{,}55$) sin control; interpretación con "$\mu$ varía" y "cubre al dato"; e) sin la segunda parte (qué se pierde) y f) sin hacer. La PH del c) quedó bien: hipótesis, crítico 1,6896, región a la derecha, gráfico, $t_{obs} = 2{,}2$ y conclusión sobre $H_a$.
 - 2026-12-14: parcial 3 del 01/12/2026, ej 2 a–b: población sin "con las mejoras" (×4); evento "tiene defectos" sin "al menos un defecto funcional"; "proporción media"; $Y$ "en un lote de $n$" en vez de la muestra de 80; en a) faltó la distribución **bajo $H_0$**, $Bi(80;\ 0{,}10)$. b) bien: $P(Y\le 2) = 0{,}0107$ con frase.
+- 2026-12-15: final 2026-09-29 #2c: "una falla en las primeras 10 h" leída como exactamente una ($P(X_{10}=1)=0{,}3189$) en vez de al menos una ($0{,}4262$). El planteo con Poisson $X_t \sim P(\lambda t)$ y $\lambda t = 10/18$ estaba bien.
